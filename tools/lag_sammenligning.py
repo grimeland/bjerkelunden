@@ -1,4 +1,4 @@
-"""Setter bildene av variantene sammen til ett ark per kamera, og lager småbilder til nettvisningen.
+"""Setter bildene av variantene sammen til ett ark per kamera, .
 
     pip install pillow
     python3 tools/lag_sammenligning.py
@@ -35,12 +35,6 @@ def main():
         ark = ark.resize((b * kol * 3 // 4, h * rader * 3 // 4)) if kol == 2 else ark.resize((b * kol // 2, h * rader // 2))
         ark.save(ROT / "rapport" / f"sammenligning_{kam}.jpg", quality=85)
         print(f"rapport/sammenligning_{kam}.jpg")
-    (ROT / "web" / "bilder").mkdir(parents=True, exist_ok=True)
-    for v in ["dagens"] + VARIANTER:
-        bilde = Image.open(ROT / "renders" / f"{v}_oversikt_glass.jpg")
-        bilde.thumbnail((640, 360))
-        bilde.save(ROT / "web" / "bilder" / f"{v}.jpg", quality=82)
-    print("web/bilder/")
 
 
 if __name__ == "__main__":

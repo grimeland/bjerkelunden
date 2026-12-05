@@ -296,171 +296,186 @@
     "speil": true
    },
    {
+    "bilde": "storfuru",
+    "x": 18.585,
+    "y": 13.908,
+    "z": 1.029,
+    "hoyde": 4.097,
+    "bredde": 5.654,
+    "anker": 0.36,
+    "speil": false
+   },
+   {
+    "bilde": "storfuru",
+    "x": -7.531,
+    "y": -12.874,
+    "z": 2.362,
+    "hoyde": 4.026,
+    "bredde": 5.557,
+    "anker": 0.36,
+    "speil": false
+   },
+   {
+    "bilde": "storfuru",
+    "x": -13.788,
+    "y": 17.514,
+    "z": 3.36,
+    "hoyde": 4.903,
+    "bredde": 6.766,
+    "anker": 0.36,
+    "speil": false
+   },
+   {
+    "bilde": "storfuru",
+    "x": 14.088,
+    "y": 19.951,
+    "z": 1.595,
+    "hoyde": 4.399,
+    "bredde": 6.07,
+    "anker": 0.36,
+    "speil": true
+   },
+   {
+    "bilde": "storfuru",
+    "x": 18.919,
+    "y": 19.826,
+    "z": 1.357,
+    "hoyde": 4.57,
+    "bredde": 6.307,
+    "anker": 0.36,
+    "speil": true
+   },
+   {
+    "bilde": "storfuru",
+    "x": 8.88,
+    "y": -12.772,
+    "z": 1.607,
+    "hoyde": 3.888,
+    "bredde": 5.365,
+    "anker": 0.36,
+    "speil": true
+   },
+   {
+    "bilde": "storfuru",
+    "x": 16.016,
+    "y": 16.544,
+    "z": 1.796,
+    "hoyde": 4.89,
+    "bredde": 6.749,
+    "anker": 0.36,
+    "speil": false
+   },
+   {
+    "bilde": "storfuru",
+    "x": 19.197,
+    "y": 8.985,
+    "z": 0.892,
+    "hoyde": 3.962,
+    "bredde": 5.468,
+    "anker": 0.36,
+    "speil": true
+   },
+   {
+    "bilde": "storfuru",
+    "x": -10.221,
+    "y": 19.737,
+    "z": 2.502,
+    "hoyde": 3.755,
+    "bredde": 5.182,
+    "anker": 0.36,
+    "speil": true
+   },
+   {
+    "bilde": "storfuru",
+    "x": -2.935,
+    "y": -13.359,
+    "z": 2.004,
+    "hoyde": 3.482,
+    "bredde": 4.805,
+    "anker": 0.36,
+    "speil": false
+   },
+   {
+    "bilde": "storfuru",
+    "x": 16.543,
+    "y": -13.391,
+    "z": 1.036,
+    "hoyde": 3.898,
+    "bredde": 5.379,
+    "anker": 0.36,
+    "speil": false
+   },
+   {
+    "bilde": "storfuru",
+    "x": 18.797,
+    "y": 4.722,
+    "z": 0.813,
+    "hoyde": 3.817,
+    "bredde": 5.267,
+    "anker": 0.36,
+    "speil": true
+   },
+   {
     "bilde": "krokfuru",
-    "x": 18.7,
-    "y": 13.826,
-    "z": 0.415,
-    "hoyde": 1.725,
-    "bredde": 2.623,
+    "x": -0.952,
+    "y": 20.344,
+    "z": 2.189,
+    "hoyde": 1.745,
+    "bredde": 2.652,
     "anker": 0.6,
     "speil": false
    },
    {
     "bilde": "krokfuru",
-    "x": -9.25,
-    "y": 17.666,
-    "z": 2.746,
-    "hoyde": 2.157,
-    "bredde": 3.279,
+    "x": 14.268,
+    "y": 2.187,
+    "z": 1.418,
+    "hoyde": 2.221,
+    "bredde": 3.377,
     "anker": 0.6,
     "speil": true
+   },
+   {
+    "bilde": "krokfuru",
+    "x": 7.296,
+    "y": -8.712,
+    "z": 1.532,
+    "hoyde": 1.915,
+    "bredde": 2.911,
+    "anker": 0.6,
+    "speil": true
+   },
+   {
+    "bilde": "krokfuru",
+    "x": 9.939,
+    "y": 16.946,
+    "z": 1.414,
+    "hoyde": 1.992,
+    "bredde": 3.028,
+    "anker": 0.6,
+    "speil": true
+   },
+   {
+    "bilde": "krokfuru",
+    "x": -6.123,
+    "y": 18.991,
+    "z": 1.868,
+    "hoyde": 1.503,
+    "bredde": 2.284,
+    "anker": 0.6,
+    "speil": true
+   },
+   {
+    "bilde": "krokfuru",
+    "x": 3.45,
+    "y": -8.647,
+    "z": 1.73,
+    "hoyde": 1.871,
+    "bredde": 2.844,
+    "anker": 0.6,
+    "speil": false
    }
   ],
-  "kulisser": [
-   {
-    "bilde": "skogkant",
-    "x": -16.85,
-    "y": -9.723,
-    "z": -1.022,
-    "hoyde": 12.0,
-    "bredde": 16.516,
-    "anker": 0.5,
-    "speil": false,
-    "nx": 1,
-    "ny": 0
-   },
-   {
-    "bilde": "skogkant",
-    "x": -16.85,
-    "y": 3.61,
-    "z": -0.869,
-    "hoyde": 12.0,
-    "bredde": 18.911,
-    "anker": 0.5,
-    "speil": true,
-    "nx": 1,
-    "ny": 0
-   },
-   {
-    "bilde": "skogkant",
-    "x": -16.85,
-    "y": 16.943,
-    "z": -0.703,
-    "hoyde": 12.0,
-    "bredde": 17.034,
-    "anker": 0.5,
-    "speil": false,
-    "nx": 1,
-    "ny": 0
-   },
-   {
-    "bilde": "skogkant",
-    "x": 21.95,
-    "y": -9.723,
-    "z": -2.662,
-    "hoyde": 12.0,
-    "bredde": 18.242,
-    "anker": 0.5,
-    "speil": false,
-    "nx": -1,
-    "ny": 0
-   },
-   {
-    "bilde": "skogkant",
-    "x": 21.95,
-    "y": 3.61,
-    "z": -2.691,
-    "hoyde": 12.0,
-    "bredde": 17.082,
-    "anker": 0.5,
-    "speil": true,
-    "nx": -1,
-    "ny": 0
-   },
-   {
-    "bilde": "skogkant",
-    "x": 21.95,
-    "y": 16.943,
-    "z": -2.666,
-    "hoyde": 12.0,
-    "bredde": 18.551,
-    "anker": 0.5,
-    "speil": false,
-    "nx": -1,
-    "ny": 0
-   },
-   {
-    "bilde": "skogkant",
-    "x": -10.783,
-    "y": -15.79,
-    "z": -1.016,
-    "hoyde": 12.0,
-    "bredde": 17.962,
-    "anker": 0.5,
-    "speil": false,
-    "nx": 0,
-    "ny": 1
-   },
-   {
-    "bilde": "skogkant",
-    "x": 2.55,
-    "y": -15.79,
-    "z": -1.19,
-    "hoyde": 12.0,
-    "bredde": 17.177,
-    "anker": 0.5,
-    "speil": true,
-    "nx": 0,
-    "ny": 1
-   },
-   {
-    "bilde": "skogkant",
-    "x": 15.883,
-    "y": -15.79,
-    "z": -2.205,
-    "hoyde": 12.0,
-    "bredde": 16.871,
-    "anker": 0.5,
-    "speil": false,
-    "nx": 0,
-    "ny": 1
-   },
-   {
-    "bilde": "skogkant",
-    "x": -10.783,
-    "y": 23.01,
-    "z": -0.671,
-    "hoyde": 12.0,
-    "bredde": 18.283,
-    "anker": 0.5,
-    "speil": false,
-    "nx": 0,
-    "ny": -1
-   },
-   {
-    "bilde": "skogkant",
-    "x": 2.55,
-    "y": 23.01,
-    "z": -1.015,
-    "hoyde": 12.0,
-    "bredde": 16.594,
-    "anker": 0.5,
-    "speil": true,
-    "nx": 0,
-    "ny": -1
-   },
-   {
-    "bilde": "skogkant",
-    "x": 15.883,
-    "y": 23.01,
-    "z": -2.215,
-    "hoyde": 12.0,
-    "bredde": 17.008,
-    "anker": 0.5,
-    "speil": false,
-    "nx": 0,
-    "ny": -1
-   }
-  ]
+  "kulisser": []
  }
 }

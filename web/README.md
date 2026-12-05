@@ -7,12 +7,17 @@ Statisk side som viser modellen i nettleseren. Ingen byggesteg.
 - `bilder/`: småbilder til kortene
 - `vendor/`: three.js 0.170 (MIT-lisens)
 
+## Stil
+
+Nettvisningen er en illustrasjon, ikke et fotorealistisk bilde: aksonometri uten perspektiv, varmt papir som bakgrunn, lys pastell i terrenget, varmt kveldslys, høydekurver hver 25 cm, svarte figurer for målestokk og en målestokk på 5 m. Skogen står som enkelttrær rundt kanten av landbiten.
+
 ## Oppdater modellen
 
 ```
 python blender/bygg.py --web          # skriver web/modell/
 python blender/bygg.py --render       # bilder til rapport og kort
-python3 tools/lag_sammenligning.py    # skriver web/bilder/
+python3 tools/lag_sammenligning.py    # sammenligningsark til rapporten
+python3 tools/lag_web_bilder.py       # småbilder til kortene, fotografert fra nettvisningen
 ```
 
 ## Se den lokalt
@@ -32,7 +37,7 @@ Importer repoet, og sett **Root Directory** til `web`. Framework Preset: Other. 
 
 - **Snitt:** kutter modellen på tvers eller langs. «Se rett på snittet» gir et flatt snittbilde uten perspektiv.
 - **Sol:** dato og klokkeslett. Himmelretningen til hytta er ikke lagt inn, så skyggene er ikke riktige ennå.
-- **Vis:** skru av og på vegetasjon, terreng og skygger.
-- **Kamera:** faste utsyn.
+- **Vis:** skru av og på vegetasjon, terreng, høydekurver, personer, festepunkt og skygger.
+- **Kamera:** aksonometri, perspektiv og faste utsyn.
 
 Mål og nivåer kan ikke endres i nettleseren. De endres i `params/` og bygges på nytt med Blender.

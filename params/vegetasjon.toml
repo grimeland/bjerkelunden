@@ -16,6 +16,8 @@ hoye_fri_sone = 1300     # cm fra hytte og dagens platting
 lave_furuer = 2          # krokete kystfuruer, 4–7 m, bak og på sidene
 lave_fri_sone = 850
 min_avstand = 350        # cm mellom stammer
+nett_hoye_furuer = 16    # nettvisningen har enkelttrær i stedet for kulisser
+nett_lave_furuer = 7
 
 [kulisser]
 hoyde = 1200             # cm
