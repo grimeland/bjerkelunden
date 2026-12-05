@@ -22,7 +22,7 @@ def _eksporter(objekter, fil):
         bpy.ops.export_scene.gltf(**felles)
 
 
-def eksporter_web(colls, var_colls, tall, terreng, P):
+def eksporter_web(colls, var_colls, tall, terreng, P, lampe=None):
     ut = ROT / "web" / "modell"
     ut.mkdir(parents=True, exist_ok=True)
     alle = [colls[n] for n in colls] + list(var_colls.values())
@@ -31,7 +31,7 @@ def eksporter_web(colls, var_colls, tall, terreng, P):
     grupper = {
         "terreng": list(colls["10_TERRENG"].objects),
         "hytte": list(colls["20_HYTTE_UTE"].objects) + list(colls["32_BOD"].objects),
-        "inne": list(colls["21_HYTTE_INNE"].objects),
+        "inne": [o for o in colls["21_HYTTE_INNE"].objects if o.type == "MESH"],
         "vegetasjon": list(colls["40_VEGETASJON"].objects),
         "dagens": list(colls["30_EKSISTERENDE"].objects),
         "eiendom": list(colls["15_EIENDOM"].objects),
@@ -50,6 +50,7 @@ def eksporter_web(colls, var_colls, tall, terreng, P):
         "varianter": tall,
         "antatte_maal": len(P.alle_antatte()),
         "eiendom": {"gnr": P("eiendom.gnr"), "bnr": P("eiendom.bnr"), "fnr": P("eiendom.fnr"), "type": "punktfeste"},
+        "lampe": list(lampe) if lampe else None,
     }
     (ut / "modell.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
     return storrelse

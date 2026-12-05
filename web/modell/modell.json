@@ -313,11 +313,16 @@
    ]
   }
  ],
- "antatte_maal": 79,
+ "antatte_maal": 81,
  "eiendom": {
   "gnr": 63,
   "bnr": 4,
   "fnr": 125,
   "type": "punktfeste"
- }
+ },
+ "lampe": [
+  2.4499999999999997,
+  2.3249999999999997,
+  1.975
+ ]
 }

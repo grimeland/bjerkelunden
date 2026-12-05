@@ -53,3 +53,7 @@ hoyde  = { verdi = 50,  status = "antatt", kilde = "ramme, anslag" }
 lengde = { verdi = 160, status = "antatt", kilde = "loest moebel, bare volum" }
 bredde = { verdi = 80,  status = "antatt", kilde = "" }
 hoyde  = { verdi = 75,  status = "antatt", kilde = "" }
+
+[lampe]
+diameter            = { verdi = 75,  status = "antatt", kilde = "stor Akari-papirlampe i taket over bordet (Erlend 05.12.2026). Anslag" }
+underkant_over_gulv = { verdi = 160, status = "antatt", kilde = "anslag" }
