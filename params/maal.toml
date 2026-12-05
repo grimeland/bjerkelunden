@@ -33,6 +33,17 @@ lengde            = { verdi = 722, status = "antatt", kilde = "Erlend 05.12.2026
 start_fra_pipegavl = { verdi = 0,  status = "antatt", kilde = "fra bilde: starter omtrent ved hjoernet mot pipegavlen" }
 gulv_til_overkant = { verdi = 18,  status = "antatt", kilde = "ett trinn ned fra gulvet" }
 
+# Oval stein paa berget ved ytterhjoernet av dagens platting, brukt som trinn ned.
+# Erlend 05.12.2026: gjenkjennelig detalj som skal med. Hjoernet er antatt aa vaere
+# enden mot pipegavlen, der plattingen ligger hoeyest over berget. Alle maal er anslag.
+[trinnstein]
+x        = { verdi = -260, status = "antatt", kilde = "midt i steinen, 25 cm utenfor plattingkanten" }
+y        = { verdi = -20,  status = "antatt", kilde = "midt i steinen, like utenfor enden mot pipegavlen" }
+lengde   = { verdi = 70,   status = "antatt", kilde = "anslag" }
+bredde   = { verdi = 45,   status = "antatt", kilde = "anslag" }
+hoyde    = { verdi = 22,   status = "antatt", kilde = "synlig over berget, anslag. Om lag halvveis opp til plattingen" }
+rotasjon = { verdi = 30, enhet = "grader", status = "antatt", kilde = "lengderetning i forhold til X-aksen" }
+
 # Variant A: tegningen slik den er.
 [platting_a]
 total_lengde      = { verdi = 1510, status = "maalt", kilde = "tegning" }

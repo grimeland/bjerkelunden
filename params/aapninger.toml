@@ -80,13 +80,13 @@ hoyde = 110
 type = "tofloyet"
 
 [[aapning]]
-navn = "badevindu"          # Erlend 05.12: samme vindu som soveromsvinduet. Speilet plassering er anslått
+navn = "badevindu"          # Erlend 05.12 (foto av gavlen): tydelig mindre enn soveromsvinduet, ett fag. Målene er anslått
 vegg = "soveromsgavl"
-fra = 310
-bredde = 120
-brystning = 90
-hoyde = 110
-type = "tofloyet"
+fra = 340
+bredde = 70
+brystning = 100
+hoyde = 100
+type = "vindu"
 
 [[aapning]]
 navn = "hemsvindu"

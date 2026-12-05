@@ -86,6 +86,35 @@ def sylinder(navn, senter, radius, akse, lengde, coll, mat=None, segmenter=48):
     return _ferdig(navn, bm, coll, mat)
 
 
+def ellipsoide(navn, senter, halvakser, rotasjon_z, coll, mat=None, segmenter=24, ringer=12):
+    """Ellipsoide (f.eks. en stein) med halvakser (a, b, c), dreid 'rotasjon_z' radianer om Z."""
+    bm = bmesh.new()
+    cx, cy, cz = senter
+    a, b, c = halvakser
+    cr, sr = math.cos(rotasjon_z), math.sin(rotasjon_z)
+    ringer_v = []
+    for i in range(1, ringer):
+        phi = math.pi * i / ringer
+        ring = []
+        for j in range(segmenter):
+            th = 2 * math.pi * j / segmenter
+            x, y, z = a * math.sin(phi) * math.cos(th), b * math.sin(phi) * math.sin(th), c * math.cos(phi)
+            ring.append(bm.verts.new((cx + x * cr - y * sr, cy + x * sr + y * cr, cz + z)))
+        ringer_v.append(ring)
+    topp = bm.verts.new((cx, cy, cz + c))
+    bunn = bm.verts.new((cx, cy, cz - c))
+    for j in range(segmenter):
+        k = (j + 1) % segmenter
+        bm.faces.new((topp, ringer_v[0][j], ringer_v[0][k]))
+        bm.faces.new((bunn, ringer_v[-1][k], ringer_v[-1][j]))
+        for r0, r1 in zip(ringer_v, ringer_v[1:]):
+            bm.faces.new((r0[j], r1[j], r1[k], r0[k]))
+    ob = _ferdig(navn, bm, coll, mat)
+    for p in ob.data.polygons:
+        p.use_smooth = True
+    return ob
+
+
 def trekk_fra(ob, kuttere):
     """Boolsk differanse. Kutterne slettes etterpå."""
     for k in kuttere:

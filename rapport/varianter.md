@@ -15,7 +15,9 @@ Laget automatisk av `blender/bygg.py`. Ikke rediger for hånd.
 | B | 82,1 | 1,29 | 31,8 | 67,3 |
 | C | 82,1 | 0,81 | 16,4 | 21,8 |
 | D | 49,4 | 0,93 | 8,7 | 7,9 |
-| E | 86,3 | 1,12 | 19,6 | 40,0 |
+| E | 85,9 | 1,12 | 19,6 | 40,0 |
+| F | 86,2 | 1,13 | 11,0 | 40,3 |
+| G | 82,1 | 1,13 | 19,1 | 40,6 |
 
 Areal over 0,5 m er den delen som regnes med i bebygd areal (BYA).
 
@@ -67,9 +69,29 @@ Buet kant foran glassveggen etter skissen, og lett avrundede hjørner bak
 
 | Felt | Areal (m²) | Overkant (m fra gulv) | Største høyde (m) | Ut fra vegg (m) | Rekkverk (m) | Regel |
 |---|---|---|---|---|---|---|
-| venstre | 44,4 | -0,18 | 0,45 | 7,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
+| venstre | 44,0 | -0,18 | 0,45 | 7,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
 | foran | 7,6 | -0,18 | 0,81 | 1,50 | 3,9 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
 | bak | 34,3 | -0,18 | 1,12 | 4,00 | 15,7 | Søknadspliktig |
+
+### Variant F
+
+Amfitrapp rundt hjørnet bak, ned mot snekkerbua, og buet kant foran glassveggen
+
+| Felt | Areal (m²) | Overkant (m fra gulv) | Største høyde (m) | Ut fra vegg (m) | Rekkverk (m) | Regel |
+|---|---|---|---|---|---|---|
+| venstre | 44,0 | -0,18 | 0,45 | 7,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
+| foran | 7,6 | -0,18 | 0,81 | 1,50 | 3,9 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
+| bak | 34,6 | -0,18 | 1,13 | 6,80 | 7,1 | Søknadspliktig |
+
+### Variant G
+
+Mammas forslag: trapp opp fra stien til plattingen foran hoveddøra bak
+
+| Felt | Areal (m²) | Overkant (m fra gulv) | Største høyde (m) | Ut fra vegg (m) | Rekkverk (m) | Regel |
+|---|---|---|---|---|---|---|
+| venstre | 39,6 | -0,18 | 0,45 | 6,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
+| foran | 7,6 | -0,18 | 0,81 | 1,50 | 3,9 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
+| bak | 34,9 | -0,18 | 1,13 | 4,00 | 15,2 | Søknadspliktig |
 
 Regelkolonnen følger de generelle reglene i plandokumentet. Lokal plan og strandsonen
 i Fredrikstad kan være strengere, og må avklares før bygging.
@@ -140,9 +162,15 @@ Disse må bekreftes. Listen skal være tom før variantene vurderes.
 | `hytte.takutstikk_gavl` | 30 cm | anslag fra bilder |
 | `pipe.dybde` | 45 cm | hvor langt pipa stikker ut fra gavlen |
 | `pipe.over_mone` | 70 cm | anslag |
-| `dagens_platting.lengde` | 870 cm | fra bilde: gaar langs hele glassveggen og ca. 1,5 m forbi soveromsgavlen. Maalet 520 paa skissen passer ikke |
+| `dagens_platting.lengde` | 722 cm | Erlend 05.12.2026: stikker ikke ut forbi soveromsgavlen. Slutter ved hjoernet, ikke maalt |
 | `dagens_platting.start_fra_pipegavl` | 0 cm | fra bilde: starter omtrent ved hjoernet mot pipegavlen |
 | `dagens_platting.gulv_til_overkant` | 18 cm | ett trinn ned fra gulvet |
+| `trinnstein.x` | -260 cm | midt i steinen, 25 cm utenfor plattingkanten |
+| `trinnstein.y` | -20 cm | midt i steinen, like utenfor enden mot pipegavlen |
+| `trinnstein.lengde` | 70 cm | anslag |
+| `trinnstein.bredde` | 45 cm | anslag |
+| `trinnstein.hoyde` | 22 cm | synlig over berget, anslag. Om lag halvveis opp til plattingen |
+| `trinnstein.rotasjon` | 30 grader | lengderetning i forhold til X-aksen |
 | `platting_a.dekketykkelse` | 25 cm | bjelkelag og bord, anslag |
 | `orientering.pipegavl_mot_forkant` | 1 ja/nei | de 150 cm foran pipegavlen ligger ved forkanten der 600+510+400 er maalt |
 | `orientering.venstre_felt_ved_glassvegg` | 1 ja/nei | venstre felt stikker 6 m ut fra glassveggen |
@@ -164,5 +192,9 @@ Disse må bekreftes. Listen skal være tom før variantene vurderes.
 | `georef.rotasjon` | 0 grader | leses av ortofoto |
 | `georef.breddegrad` | 59.1906 grader | adressepunkt |
 | `georef.lengdegrad` | 10.8255 grader | adressepunkt |
+| `kledning.synlig_bordbredde` | 14.5 cm | anslag fra bilde av veggen ved vinduet, 05.12.2026 |
+| `kledning.listbredde` | 9.5 cm | anslag fra samme bilde: sidebord ved vinduet |
+| `kledning.hjornebord` | 9.5 cm | anslag fra samme bilde |
+| `kledning.rund_list` | 7 cm | valgt: rund list rundt det runde vinduet |
 
 I tillegg er alle dører og vinduer i `params/aapninger.toml` plassert etter bilder.

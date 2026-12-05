@@ -203,6 +203,16 @@ def bygg_hytte(P, aapninger, colls, mats, terreng):
     geo.prisme_xz("Tak", [(-o, e), (B / 2, hr), (B + o, e), (B + o, e + tt), (B / 2, hr + tt), (-o, e + tt)],
                   -og, L + og, ute, mats["takpapp"])
 
+    # Mørke trebord langs takkanten: vindskier på gavlene og dekkbord langs raftet.
+    # Erlend 05.12.2026: grå takflate, mørke bord rundt kanten. Bordene er anslått 2,5 x 20 cm.
+    bt, bh = 0.025, 0.20
+    vindski = [(-o, e + tt - bh), (B / 2, hr + tt - bh), (B + o, e + tt - bh),
+               (B + o, e + tt + 0.01), (B / 2, hr + tt + 0.01), (-o, e + tt + 0.01)]
+    geo.prisme_xz("Vindski_pipegavl", vindski, -og - bt, -og, ute, mats["vindski"])
+    geo.prisme_xz("Vindski_soveromsgavl", vindski, L + og, L + og + bt, ute, mats["vindski"])
+    geo.boks("Takkant_glassvegg", -o - bt, -o, -og - bt, L + og + bt, e + tt - bh, e + tt + 0.01, ute, mats["vindski"])
+    geo.boks("Takkant_bakvegg", B + o, B + o + bt, -og - bt, L + og + bt, e + tt - bh, e + tt + 0.01, ute, mats["vindski"])
+
     # Takrenner langs begge langsider, med nedløp i enden mot soveromsgavlen.
     # Plasseringen av nedløpene er antatt.
     r = geo.Samler()
@@ -251,6 +261,15 @@ def bygg_dagens(P, aapninger, colls, mats, terreng):
     s = geo.Samler()
     trapp(s, (B, midt), (1, 0), 1.0, 0.0, terreng)
     s.ferdig("Dagens_trapp_bak", eks, mats["terrasse_graanet"])
+
+    # Trinnsteinen: oval stein på berget ved ytterhjørnet, brukt som trinn ned fra plattingen.
+    # Den ligger delvis nedsenket, så bare 'hoyde' er synlig over berget.
+    sx, sy = P("trinnstein.x"), P("trinnstein.y")
+    sl, sb, sh = P("trinnstein.lengde"), P("trinnstein.bredde"), P("trinnstein.hoyde")
+    z_berg = float(terreng.z(sx, sy))
+    c = sh * 0.75                                   # halvakse i høyden; en firedel ligger under berget
+    geo.ellipsoide("Trinnstein", (sx, sy, z_berg + sh - c), (sl / 2, sb / 2, c),
+                   math.radians(P("trinnstein.rotasjon")), eks, mats["stein"])
     return {"dagens_poly": hjorner, "dagens_topp": topp}
 
 
