@@ -50,6 +50,26 @@ def avrund(poly, hjorner, radius, ledd=14):
     return ut
 
 
+def buet_felt(P, b, ledd=24):
+    """Feltet foran glassveggen med S-buet ytterkant, etter skisse.
+
+    Veggen ligger langs Y. Den brede delen ligger ved pipegavlen.
+    """
+    y0 = -P("platting_a.foran_pipegavl")
+    lengde, bred, smal = b["lengde"] / 100, b["dybde_bred"] / 100, b["dybde_smal"] / 100
+    u0, u1 = b["rett_bred"] / 100, lengde - b["rett_smal"] / 100     # buen går mellom disse
+    h = (u1 - u0) * 0.66                                              # hvor myk buen er
+    p0, p1, p2, p3 = (u1, smal), (u1 - h, smal), (u0 + h, bred), (u0, bred)
+    poly = [(-bred, y0), (0, y0), (0, y0 + lengde), (-smal, y0 + lengde)]
+    for k in range(ledd + 1):
+        t = k / ledd
+        a, c, d, e = (1 - t) ** 3, 3 * (1 - t) ** 2 * t, 3 * (1 - t) * t ** 2, t ** 3
+        u = a * p0[0] + c * p1[0] + d * p2[0] + e * p3[0]
+        v = a * p0[1] + c * p1[1] + d * p2[1] + e * p3[1]
+        poly.append((-v, y0 + u))
+    return poly, bred
+
+
 def trapp(s, start, retning, bredde, z_topp, terreng, z_til=None):
     """Trinn fra z_topp og ned. Ned til terreng hvis z_til ikke er gitt.
 
@@ -168,9 +188,12 @@ def bygg_variant(navn, v, P, aapninger, coll, mats, terreng):
     dor = next(å for å in aapninger if å["navn"] == "kjokkendor")
     dor_midt = dor["fra"] / 100 + dor["bredde"] / 200
 
+    venstre_ut = P("platting_a.felt_venstre")
+    if v.get("venstre_bue"):
+        polys["venstre"], venstre_ut = buet_felt(P, v["venstre_bue"])
     felt = [
         {"navn": "venstre", "poly": polys["venstre"], "topp": nivaa(v["venstre"], P),
-         "utstikk": P("platting_a.felt_venstre")},
+         "utstikk": venstre_ut},
         {"navn": "foran", "poly": polys["foran"], "topp": nivaa(v["foran"], P),
          "utstikk": P("platting_a.foran_pipegavl")},
     ]
