@@ -1,0 +1,97 @@
+# Dører og vinduer. Alt her er tolket fra bilder og må måles.
+#
+# vegg:  glassvegg | pipegavl | bakvegg | soveromsgavl
+# fra:   avstand i cm langs veggen. For glassvegg og bakvegg måles det fra
+#        pipegavlen. For gavlene måles det fra glassveggen.
+# brystning: gulv til underkant åpning. hoyde: høyde på åpningen.
+# type:  dor | dobbel_dor | vindu | tofloyet | rundt
+
+[[aapning]]
+navn = "fast_vindu_stue"
+vegg = "glassvegg"
+fra = 60
+bredde = 140
+brystning = 40
+hoyde = 170
+type = "vindu"
+
+[[aapning]]
+navn = "dobbel_glassdor_stue"
+vegg = "glassvegg"
+fra = 240
+bredde = 180
+brystning = 0
+hoyde = 210
+type = "dobbel_dor"
+
+[[aapning]]
+navn = "glassdor_soverom"
+vegg = "glassvegg"
+fra = 560
+bredde = 90
+brystning = 0
+hoyde = 210
+type = "dor"
+
+[[aapning]]
+navn = "hoyt_vindu_over_benk"
+vegg = "pipegavl"
+fra = 50
+bredde = 150
+brystning = 150
+hoyde = 50
+type = "vindu"
+
+[[aapning]]
+navn = "rundt_vindu_kjokken"
+vegg = "pipegavl"
+fra = 370
+bredde = 60
+brystning = 130
+hoyde = 60
+type = "rundt"
+
+[[aapning]]
+navn = "kjokkenvindu"
+vegg = "bakvegg"
+fra = 80
+bredde = 120
+brystning = 105
+hoyde = 90
+type = "tofloyet"
+
+[[aapning]]
+navn = "kjokkendor"
+vegg = "bakvegg"
+fra = 320
+bredde = 90
+brystning = 0
+hoyde = 210
+type = "dor"
+
+[[aapning]]
+navn = "soveromsvindu"
+vegg = "soveromsgavl"
+fra = 80
+bredde = 120
+brystning = 90
+hoyde = 110
+type = "tofloyet"
+
+[[aapning]]
+navn = "badevindu"
+vegg = "soveromsgavl"
+fra = 380
+bredde = 50
+brystning = 140
+hoyde = 50
+type = "vindu"
+
+[[aapning]]
+navn = "hemsvindu"
+vegg = "soveromsgavl"
+fra = 230
+bredde = 50
+brystning = 255
+hoyde = 40
+type = "vindu"

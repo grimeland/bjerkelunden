@@ -1,42 +1,73 @@
 # Alle mål for hytta på Bjerkelunden 8.
-# Lengder i cm. status = "maalt" (låst, fra tegning eller målt på stedet)
-# eller "antatt" (må bekreftes på måleturen).
-# verdi = 0 med status "antatt" betyr: ikke kjent ennå.
+#
+# Lengder står i cm hvis ikke "enhet" sier noe annet.
+# status = "maalt"  : låst, fra tegning eller målt på stedet
+# status = "antatt" : gjetning som må bekreftes på måleturen
+#
+# Koordinater i modellen: origo er utvendig hjørne der glassveggen møter
+# pipegavlen. X går langs pipegavlen (fra glassveggen mot bakveggen),
+# Y går langs glassveggen (fra pipegavlen mot soveromsgavlen).
+# Høyde 0 er overkant ferdig gulv i stua.
 
 [hytte]
-lengde          = { verdi = 722, status = "maalt", kilde = "tegning" }
-bredde          = { verdi = 510, status = "maalt", kilde = "tegning, bekreftet" }
-gulv_over_terreng_bak = { verdi = 100, status = "antatt", kilde = "anslag fra bilder" }
-veggtykkelse    = { verdi = 0, status = "antatt", kilde = "maales i en doeraapning" }
-hoyde_gulv_til_renne = { verdi = 0, status = "antatt", kilde = "maaleliste" }
-hoyde_gulv_til_mone  = { verdi = 0, status = "antatt", kilde = "maaleliste" }
+lengde            = { verdi = 722, status = "maalt",  kilde = "tegning" }
+bredde            = { verdi = 510, status = "maalt",  kilde = "tegning, bekreftet" }
+veggtykkelse      = { verdi = 15,  status = "antatt", kilde = "maales i en doeraapning" }
+gulvtykkelse      = { verdi = 25,  status = "antatt", kilde = "bjelkelag og gulv, anslag" }
+hoyde_gulv_til_raft = { verdi = 240, status = "antatt", kilde = "overkant vegg ved langside, anslag" }
+takvinkel         = { verdi = 20,  enhet = "grader", status = "antatt", kilde = "lav takvinkel i bilder" }
+taktykkelse       = { verdi = 20,  status = "antatt", kilde = "anslag" }
+takutstikk_langside = { verdi = 40, status = "antatt", kilde = "anslag fra bilder" }
+takutstikk_gavl   = { verdi = 30,  status = "antatt", kilde = "anslag fra bilder" }
 
 [pipe]
-bredde              = { verdi = 50,  status = "maalt", kilde = "skisse" }
-fra_hjorne_glassvegg = { verdi = 240, status = "maalt", kilde = "skisse" }
-rest_til_hjorne     = { verdi = 220, status = "maalt", kilde = "skisse" }
+bredde               = { verdi = 50,  status = "maalt",  kilde = "skisse" }
+fra_hjorne_glassvegg = { verdi = 240, status = "maalt",  kilde = "skisse" }
+rest_til_hjorne      = { verdi = 220, status = "maalt",  kilde = "skisse" }
+dybde                = { verdi = 45,  status = "antatt", kilde = "hvor langt pipa stikker ut fra gavlen" }
+over_mone            = { verdi = 70,  status = "antatt", kilde = "anslag" }
 
 [dagens_platting]
-bredde = { verdi = 234, status = "maalt", kilde = "skisse" }
-lengde = { verdi = 520, status = "antatt", kilde = "uklart maal paa skisse, aapent spoersmaal 2" }
-gulv_til_overkant = { verdi = 0, status = "antatt", kilde = "maaleliste, ett trinn ned" }
+bredde            = { verdi = 234, status = "maalt",  kilde = "skisse" }
+lengde            = { verdi = 520, status = "antatt", kilde = "uklart maal paa skisse, aapent spoersmaal 2" }
+fra_soveromsgavl  = { verdi = 0,   status = "antatt", kilde = "antar at plattingen ender i flukt med soveromsgavlen" }
+gulv_til_overkant = { verdi = 18,  status = "antatt", kilde = "ett trinn ned fra gulvet" }
 
 # Variant A: tegningen slik den er.
 [platting_a]
-total_lengde   = { verdi = 1510, status = "maalt", kilde = "tegning" }
-total_bredde   = { verdi = 872,  status = "maalt", kilde = "tegning" }
-felt_venstre   = { verdi = 600,  status = "maalt", kilde = "tegning" }
-felt_midt      = { verdi = 510,  status = "maalt", kilde = "tegning" }
-felt_hoyre     = { verdi = 400,  status = "maalt", kilde = "tegning" }
-foran_pipegavl = { verdi = 150,  status = "maalt", kilde = "tegning" }
-venstre_rett_nede = { verdi = 400, status = "maalt", kilde = "skisse" }
-venstre_rett_oppe = { verdi = 222, status = "maalt", kilde = "skisse" }
-venstre_skraakant = { verdi = 443, status = "maalt", kilde = "beregnet, tegningens 400 er feil" }
+total_lengde      = { verdi = 1510, status = "maalt", kilde = "tegning" }
+total_bredde      = { verdi = 872,  status = "maalt", kilde = "tegning" }
+felt_venstre      = { verdi = 600,  status = "maalt", kilde = "tegning" }
+felt_midt         = { verdi = 510,  status = "maalt", kilde = "tegning" }
+felt_hoyre        = { verdi = 400,  status = "maalt", kilde = "tegning" }
+foran_pipegavl    = { verdi = 150,  status = "maalt", kilde = "tegning" }
+venstre_rett_nede = { verdi = 400,  status = "maalt", kilde = "skisse" }
+venstre_rett_oppe = { verdi = 222,  status = "maalt", kilde = "skisse" }
+venstre_skraakant = { verdi = 443,  status = "maalt", kilde = "beregnet, tegningens 400 er feil" }
+dekketykkelse     = { verdi = 25,   status = "antatt", kilde = "bjelkelag og bord, anslag" }
+
+# Tolkning av tegningen. Stemmer med dekkearealet paa ca. 82 m2.
+[orientering]
+pipegavl_mot_forkant   = { verdi = 1, enhet = "ja/nei", status = "antatt", kilde = "de 150 cm foran pipegavlen ligger ved forkanten der 600+510+400 er maalt" }
+venstre_felt_ved_glassvegg = { verdi = 1, enhet = "ja/nei", status = "antatt", kilde = "venstre felt stikker 6 m ut fra glassveggen" }
+
+# Terreng inntil ekte laserdata er lagt inn. Se data/README.md.
+[terreng_antatt]
+gulv_over_terreng_glassvegg = { verdi = 50,  status = "antatt", kilde = "anslag, svaberg ved dagens platting" }
+gulv_over_terreng_bak       = { verdi = 100, status = "antatt", kilde = "anslag fra bilder" }
+fall_bak_per_meter          = { verdi = 7.5, status = "antatt", kilde = "anslag, terrenget faller bak hytta" }
+
+[utsnitt]
+naerbit_side = { verdi = 4000, status = "maalt", kilde = "valgt: 40 x 40 m" }
+rute         = { verdi = 25,   status = "maalt", kilde = "valgt: samme rutenett som laserdataene" }
 
 [georef]
 # Foreloepig punkt fra tredjepart. Kontrolleres i norgeskart.no.
 epsg   = 25832
-ost    = { verdi = 604289,  status = "antatt", kilde = "adressepunkt, ikke kontrollert" }
-nord   = { verdi = 6562702, status = "antatt", kilde = "adressepunkt, ikke kontrollert" }
-hoyde_gulv_nn2000_cm = { verdi = 0, status = "antatt", kilde = "hentes fra terrengmodell" }
-rotasjon_grader = { verdi = 0, status = "antatt", kilde = "leses av ortofoto" }
+ost    = { verdi = 604289,  enhet = "m", status = "antatt", kilde = "adressepunkt, ikke kontrollert" }
+nord   = { verdi = 6562702, enhet = "m", status = "antatt", kilde = "adressepunkt, ikke kontrollert" }
+gulv_nn2000 = { verdi = 0, enhet = "m", status = "antatt", kilde = "0 = ukjent. Regnes da fra terrengmodellen og gulv_over_terreng_bak" }
+# Vinkel fra nord, med klokka, til modellens Y-akse (glassveggens retning).
+rotasjon = { verdi = 0, enhet = "grader", status = "antatt", kilde = "leses av ortofoto" }
+breddegrad = { verdi = 59.1906, enhet = "grader", status = "antatt", kilde = "adressepunkt" }
+lengdegrad = { verdi = 10.8255, enhet = "grader", status = "antatt", kilde = "adressepunkt" }

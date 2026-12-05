@@ -20,3 +20,6 @@ __pycache__/
 node_modules/
 .vercel/
 .env*
+
+# Blender-filen bygges på nytt av skriptet
+ut/
