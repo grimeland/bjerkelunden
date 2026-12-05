@@ -80,13 +80,13 @@ hoyde = 110
 type = "tofloyet"
 
 [[aapning]]
-navn = "badevindu"          # Erlend 05.12 (foto av gavlen): tydelig mindre enn soveromsvinduet, ett fag. Målene er anslått
+navn = "badevindu"          # Erlend 05.12: lite liggende rektangel med to fag, overkant i flukt med soveromsvinduet. Målene er anslått
 vegg = "soveromsgavl"
-fra = 340
-bredde = 70
-brystning = 100
-hoyde = 100
-type = "vindu"
+fra = 330
+bredde = 80
+brystning = 150
+hoyde = 50
+type = "tofloyet"
 
 [[aapning]]
 navn = "hemsvindu"
