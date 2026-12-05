@@ -16,7 +16,23 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.NoToneMapping;        // flate, lyse farger som i en illustrasjon
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xf7f4ea);      // lyst, varmt papir
+// Bakgrunn: papir nederst som glir over i sommerblå himmel øverst.
+{
+  const l = document.createElement("canvas");
+  l.width = 4; l.height = 512;
+  const g = l.getContext("2d");
+  const himmel = g.createLinearGradient(0, 0, 0, 512);
+  himmel.addColorStop(0.0, "rgba(104, 170, 232, 1)");
+  himmel.addColorStop(0.3, "rgba(150, 198, 240, 0.75)");
+  himmel.addColorStop(0.62, "rgba(190, 220, 245, 0)");
+  g.fillStyle = "#f7f4ea";                          // lyst, varmt papir
+  g.fillRect(0, 0, 4, 512);
+  g.fillStyle = himmel;
+  g.fillRect(0, 0, 4, 512);
+  const t = new THREE.CanvasTexture(l);
+  t.colorSpace = THREE.SRGBColorSpace;
+  scene.background = t;
+}
 // Varmt sollys og kjølig himmellys gir lune flater og blålige skygger.
 scene.add(new THREE.HemisphereLight(0xcfe4ff, 0xf1e2c2, 1.9));     // klar sommerhimmel
 const sol = new THREE.DirectionalLight(0xffedc9, 2.6);

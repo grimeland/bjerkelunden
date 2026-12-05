@@ -226,8 +226,62 @@ def _furu(bm, stammer, x, y, z, hoyde, rng, kyst=False):
         _ror(bm, p, (p.x + lg * math.cos(w), p.y + lg * math.sin(w), p.z + lg * 0.1), r0 * 0.12, r0 * 0.04, TORRVED, kanter=5)
 
 
+def _bonsaifuru(bm, stammer, x, y, z, hoyde, rng):
+    """Gammel, vindslitt furu med form som en stor bonsai.
+
+    Kraftig stamme som svinger i en S, få og lange greiner som går nesten vannrett ut,
+    og baret samlet i brede, flate puter i tydelige etasjer.
+    """
+    v0 = rng.uniform(0, 2 * math.pi)                            # retningen stammen heller
+    ux, uy = math.cos(v0), math.sin(v0)
+    sving = [0.0, 0.10, 0.20, 0.13, 0.02, 0.06, 0.16]           # S-form, som andel av høyden
+    punkter = [Vector((x, y, z - 0.3))]
+    for i in range(1, len(sving)):
+        s_ = sving[i] * hoyde
+        t_ = rng.uniform(-0.03, 0.03) * hoyde
+        punkter.append(Vector((x + ux * s_ - uy * t_, y + uy * s_ + ux * t_, z + hoyde * 0.9 * i / (len(sving) - 1))))
+    sti = _glatt(punkter)
+    r0 = 0.028 * hoyde + 0.07
+    skifte = 0.42
+    stammer.legg_til(sti, r0, r0 * 0.30, skifte)
+
+    def pute(p, bredde, mat):
+        _kule(bm, (p.x, p.y, p.z + bredde * 0.10), (bredde, bredde * rng.uniform(0.8, 1.0), bredde * 0.24),
+              0.20, rng, mat, deling=3, frekvens=2.6)
+        for _ in range(3):                                      # mindre puter som bryter opp kanten
+            w = rng.uniform(0, 2 * math.pi)
+            k = bredde * rng.uniform(0.45, 0.6)
+            _kule(bm, (p.x + bredde * 0.6 * math.cos(w), p.y + bredde * 0.6 * math.sin(w), p.z + bredde * rng.uniform(0.0, 0.16)),
+                  (k, k * 0.9, k * 0.30), 0.22, rng, BAR_MORK if rng.random() < 0.5 else BAR_LYS, deling=3, frekvens=3.0)
+
+    # Etasjer: (hvor på stammen, greinlengde som andel av høyden, hvor mye greina stiger)
+    etasjer = [(0.50, 0.48, -0.03), (0.62, 0.40, 0.02), (0.74, 0.44, 0.03), (0.86, 0.30, 0.05)]
+    v = v0 + math.pi * 0.85                                     # første grein går ut på motsatt side av hellingen
+    for t, andel, stig in etasjer:
+        feste = _langs(sti, t)
+        lengde = hoyde * andel * rng.uniform(0.9, 1.1)
+        kne = Vector((feste.x + 0.45 * lengde * math.cos(v), feste.y + 0.45 * lengde * math.sin(v),
+                      feste.z + lengde * (stig + 0.10)))
+        w = v + rng.uniform(-0.35, 0.35)
+        ende = Vector((feste.x + lengde * math.cos(w), feste.y + lengde * math.sin(w), feste.z + lengde * stig))
+        rg = r0 * 0.34
+        _ror(bm, feste, kne, rg, rg * 0.7, RODBARK, kanter=6)
+        _ror(bm, kne, ende, rg * 0.7, rg * 0.3, RODBARK, kanter=6)
+        pute(ende, hoyde * 0.22 * (0.75 + andel), BAR_MORK)
+        v += 2.2 + rng.uniform(-0.4, 0.4)
+    topp = _langs(sti, 1.0)
+    pute(Vector((topp.x, topp.y, topp.z + hoyde * 0.02)), hoyde * 0.27, BAR_LYS)
+    # En tørr grein lavt på stammen hører med.
+    p = _langs(sti, 0.36)
+    lg = hoyde * 0.14
+    _ror(bm, p, (p.x - ux * lg, p.y - uy * lg, p.z + lg * 0.25), r0 * 0.16, r0 * 0.04, TORRVED, kanter=5)
+
+
 def _tre(bm, stammer, type_, x, y, z, hoyde, rng):
     """Bygger ett tre av gitt type."""
+    if type_ == "bonsaifuru":
+        _bonsaifuru(bm, stammer, x, y, z, hoyde, rng)
+        return
     if type_ == "torrfuru":
         sti = _glatt(_sti(x, y, z, hoyde, 0.02, rng, ledd=4))
         r0 = 0.016 * hoyde + 0.04
