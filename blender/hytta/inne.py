@@ -104,7 +104,7 @@ def bygg_inne(P, aapninger, colls, mats):
         s.bjelke((sx + dx, sy - 0.02), (sx + dx, sy + 0.02), 0.04, gb, hz + 0.9)
     for k in range(1, 8):
         z = gb + k * (hz - gb) / 8
-        s.bjelke((sx, sy), (sx + 0.40, sy), 0.04, z, z + 0.03)
+        s.bjelke((sx + 0.02, sy), (sx + 0.38, sy), 0.035, z, z + 0.03)
     s.ferdig("Hemsstige", inne, mats["bjelke_tre"])
 
     # Peis mot pipegavlen, med grå pipevegg bak. Pipa står utvendig; peisen står rett innenfor.
@@ -145,20 +145,32 @@ def bygg_inne(P, aapninger, colls, mats):
     # Kjøleskap i hjørnet mot døra.
     geo.boks("Kjoleskap", x1 - pt - kd, x1 - pt - 0.02, y_dor - 0.60, y_dor, gb, 1.80, inne, mats["kjokken_front"])
 
-    # Spisebord og stoler som volumer, midt i stua.
+    # Spisebord: hvit finerplate på to bukker, med lengderetning på tvers av hytta (Erlend 05.12.2026).
     sl, sb, sh = P("spisebord.lengde"), P("spisebord.bredde"), P("spisebord.hoyde")
-    cx, cy = (x0 + x1) / 2 - 0.2, (t + y_hems) / 2 + 0.4
-    geo.boks("Spisebord", cx - sb / 2, cx + sb / 2, cy - sl / 2, cy + sl / 2, sh - 0.04, sh, inne, mats["benkeplate_tre"])
+    cx, cy = (x0 + x1) / 2 - 0.1, (t + y_hems) / 2 + 0.3
+    geo.boks("Spisebord", cx - sl / 2, cx + sl / 2, cy - sb / 2, cy + sb / 2, sh - 0.02, sh, inne, mats["finer_hvit"])
     s = geo.Samler()
-    for dx, dy in ((-sb / 2 + 0.05, -sl / 2 + 0.05), (sb / 2 - 0.05, -sl / 2 + 0.05), (-sb / 2 + 0.05, sl / 2 - 0.05), (sb / 2 - 0.05, sl / 2 - 0.05)):
-        s.stolpe((cx + dx, cy + dy), 0.05, gb, sh - 0.04)
-    for k in range(3):
-        yy = cy - sl / 2 + sl * (k + 0.5) / 3
+    for bx in (cx - sl / 2 + 0.3, cx + sl / 2 - 0.3):      # to bukker
+        s.bjelke((bx - 0.025, cy), (bx + 0.025, cy), 0.08, sh - 0.08, sh - 0.02)   # toppstokk
+        for dy in (-1, 1):
+            for dz_x in (-1, 1):
+                s.bjelke((bx + dz_x * 0.015, cy + dy * 0.02), (bx + dz_x * 0.015, cy + dy * 0.34), 0.03, gb, sh - 0.08)   # bein, spriker utover
+    s.ferdig("Bordbukker", inne, mats["bjelke_tre"])
+    s = geo.Samler()
+    for k in range(3):                                      # tre stoler på hver langside
+        xx = cx - sl / 2 + sl * (k + 0.5) / 3
         for side in (-1, 1):
-            xx = cx + side * (sb / 2 + 0.30)
-            s.bjelke((xx - 0.2, yy), (xx + 0.2, yy), 0.40, 0.42, 0.46)   # sete
-            s.bjelke((xx + side * 0.18, yy), (xx + side * 0.21, yy), 0.40, 0.46, 0.90)  # rygg
+            yy = cy + side * (sb / 2 + 0.30)
+            s.bjelke((xx, yy - 0.2), (xx, yy + 0.2), 0.40, 0.42, 0.46)                           # sete
+            s.bjelke((xx, yy + side * 0.18), (xx, yy + side * 0.21), 0.40, 0.46, 0.90)             # rygg
     s.ferdig("Stoler", inne, mats["mobel_tre"])
+
+    # Stor Akari-lampe (papirlampe) over bordet. Lyset settes i bygg.py og i nettvisningen.
+    ld = P("lampe.diameter")
+    lz = P("lampe.underkant_over_gulv")
+    lampe_senter = (cx, cy, lz + ld / 2)
+    geo.ellipsoide("Akari", lampe_senter, (ld / 2, ld / 2, ld * 0.42), 0.0, inne, mats["papir_lampe"])
+    geo.boks("Lampesnor", cx - 0.005, cx + 0.005, cy - 0.005, cy + 0.005, lz + ld * 0.84, tak_z(cx) - 0.02, inne, mats["takrenne"])
 
     # Soverom: plassbygd seng mot soveromsgavlen, inntil glassveggen.
     sbr, sle, shh = P("seng.bredde"), P("seng.lengde"), P("seng.hoyde")
@@ -178,4 +190,4 @@ def bygg_inne(P, aapninger, colls, mats):
 
     # Hemsmadrass.
     geo.boks("Hemsmadrass", x0 + 0.2, x0 + 1.6, y1 - pt - 2.0, y1 - pt, hz, hz + 0.15, inne, mats["madrass_hvit"])
-    return {"skillevegg_y": ys, "hems_y": y_hems, "bad_x": xb}
+    return {"skillevegg_y": ys, "hems_y": y_hems, "bad_x": xb, "lampe": lampe_senter}

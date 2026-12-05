@@ -234,5 +234,7 @@ Disse må bekreftes. Listen skal være tom før variantene vurderes.
 | `spisebord.lengde` | 160 cm | loest moebel, bare volum |
 | `spisebord.bredde` | 80 cm |  |
 | `spisebord.hoyde` | 75 cm |  |
+| `lampe.diameter` | 75 cm | stor Akari-papirlampe i taket over bordet (Erlend 05.12.2026). Anslag |
+| `lampe.underkant_over_gulv` | 160 cm | anslag |
 
 I tillegg er alle dører og vinduer i `params/aapninger.toml` plassert etter bilder.

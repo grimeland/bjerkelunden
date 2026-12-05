@@ -147,7 +147,7 @@ def bygg_kledning(P, aapninger, coll, mats):
                     else:
                         _stykke(bord, til, nede, oppe, za, zb, f(za), f(zb))
             z = z1
-    s.ferdig("Listverk", coll, mats["kledning_bord"])
+    s.ferdig("Listverk", coll, mats["karm_hvit"])
     bord.ferdig("Kledning", coll, mats["kledning_bord"])
     skygge.ferdig("Kledning_skygge", coll, mats["kledning_skygge"])
 
@@ -188,12 +188,13 @@ def bygg_hytte(P, aapninger, colls, mats, terreng):
             continue
         v = lambda n, a0, a1, b0, b1, d, m: _vegg_boks(n, vegg, a0, a1, b0, b1, d, B, L, t, ute, m)
         v(f"Glass_{navn}", u0 + k, u0 + b - k, z0 + k, z0 + h - k, 0.02, mats["glass"])
-        v(f"Karm_{navn}_bunn", u0, u0 + b, z0, z0 + k, 0.10, mats["karm_hvit"])
-        v(f"Karm_{navn}_topp", u0, u0 + b, z0 + h - k, z0 + h, 0.10, mats["karm_hvit"])
+        # Delene møtes kant i kant, ikke oppå hverandre: flater i samme plan gir svarte flekker.
+        v(f"Karm_{navn}_bunn", u0 + k, u0 + b - k, z0, z0 + k, 0.10, mats["karm_hvit"])
+        v(f"Karm_{navn}_topp", u0 + k, u0 + b - k, z0 + h - k, z0 + h, 0.10, mats["karm_hvit"])
         v(f"Karm_{navn}_a", u0, u0 + k, z0, z0 + h, 0.10, mats["karm_hvit"])
         v(f"Karm_{navn}_b", u0 + b - k, u0 + b, z0, z0 + h, 0.10, mats["karm_hvit"])
         if å["type"] in ("dobbel_dor", "tofloyet"):
-            v(f"Karm_{navn}_midt", u0 + b / 2 - k / 2, u0 + b / 2 + k / 2, z0, z0 + h, 0.10, mats["karm_hvit"])
+            v(f"Karm_{navn}_midt", u0 + b / 2 - k / 2, u0 + b / 2 + k / 2, z0 + k, z0 + h - k, 0.10, mats["karm_hvit"])
 
     bygg_kledning(P, aapninger, ute, mats)
 

@@ -67,7 +67,14 @@ def main():
     landbit = terrengmod.bygg_landbit(terr, P, colls["10_TERRENG"], mats)
     hytte.bygg_hytte(P, aapninger, colls, mats, terr)
     dagens = hytte.bygg_dagens(P, aapninger, colls, mats, terr)
-    inne.bygg_inne(P, aapninger, colls, mats)
+    innsiden = inne.bygg_inne(P, aapninger, colls, mats)
+    lampelys = bpy.data.lights.new("Akari_lys", "POINT")
+    lampelys.energy = 120.0
+    lampelys.color = (1.0, 0.92, 0.78)
+    lampelys.shadow_soft_size = 0.3
+    lys_ob = bpy.data.objects.new("AKARI_LYS", lampelys)
+    colls["21_HYTTE_INNE"].objects.link(lys_ob)
+    lys_ob.location = innsiden["lampe"]
 
     tall, var_colls = [], {}
     for i, (navn, v) in enumerate(varianter.items()):
@@ -91,7 +98,7 @@ def main():
     print("Vegetasjon:", ", ".join(f"{k} {v}" for k, v in veg.items()))
 
     if arg.web:
-        mb = eksport.eksporter_web(colls, var_colls, tall, terr, P)
+        mb = eksport.eksporter_web(colls, var_colls, tall, terr, P, innsiden["lampe"])
         print("Eksportert til web/modell/:", ", ".join(f"{k} {v} MB" for k, v in mb.items()))
         return
 

@@ -176,6 +176,17 @@ async function lastModell() {
     grupper[navn] = gltf.scene;
     scene.add(gltf.scene);
   }));
+  // Akari-lampa lyser inne i hytta. Blender har Z opp, glTF har Y opp.
+  if (meta.lampe) {
+    const [x, y, z] = meta.lampe;
+    const lys = new THREE.PointLight(0xffe9c4, 25, 9, 1.6);
+    lys.position.set(x, z, -y);
+    lys.castShadow = false;
+    grupper.inne.add(lys);
+    grupper.inne.traverse((o) => {
+      if (o.isMesh) for (const m of [].concat(o.material)) if (/papir_lampe/i.test(m.name)) { m.emissive = new THREE.Color(0xfff1d6); m.emissiveIntensity = 0.9; }
+    });
+  }
   return meta;
 }
 
