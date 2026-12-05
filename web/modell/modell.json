@@ -244,6 +244,46 @@
    "rekkverk": 10.995487764496833,
    "maks_hoyde": 1.130315601649853,
    "areal_over_05": 40.30610191912134
+  },
+  {
+   "variant": "G",
+   "ide": "Mammas forslag: trapp opp fra stien til plattingen foran hoveddøra bak",
+   "felt": [
+    {
+     "navn": "venstre",
+     "areal": 39.6198,
+     "topp": -0.18,
+     "maks_hoyde": 0.45213599428162093,
+     "utstikk": 6.0,
+     "rekkverk": 0.0,
+     "areal_over_05": 0.0,
+     "regel": "Inntil 0,5 m: normalt ikke søknadspliktig"
+    },
+    {
+     "navn": "foran",
+     "areal": 7.6499999999999995,
+     "topp": -0.18,
+     "maks_hoyde": 0.8128841848550163,
+     "utstikk": 1.5,
+     "rekkverk": 3.8857142857142852,
+     "areal_over_05": 5.7375,
+     "regel": "0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad"
+    },
+    {
+     "navn": "bak",
+     "areal": 34.88,
+     "topp": -0.18,
+     "maks_hoyde": 1.1302943271306685,
+     "utstikk": 4.0,
+     "rekkverk": 15.219999999999999,
+     "areal_over_05": 34.88,
+     "regel": "Søknadspliktig"
+    }
+   ],
+   "areal": 82.1498,
+   "rekkverk": 19.105714285714285,
+   "maks_hoyde": 1.1302943271306685,
+   "areal_over_05": 40.6175
   }
  ],
  "antatte_maal": 33,

@@ -251,6 +251,13 @@ def bygg_variant(navn, v, P, aapninger, coll, mats, terreng):
                 if fot:
                     aapne.append(fot)
             bak_ut += (n - 1) * inn
+        ende = v.get("bak_trapp_ende")
+        if ende:
+            # Trapp fra enden ved soveromsgavlen, der stien kommer inn.
+            eb = ende["bredde"] / 100
+            fot, _ = trapp(trinn, (B + ende["fra_vegg"] / 100 + eb / 2, L), (0, 1), eb, bak_topp, terreng)
+            if fot:
+                aapne.append(fot)
         if v.get("avrunding_bak"):
             polys["bak"] = avrund(polys["bak"], (1,) if amfi else (1, 2), v["avrunding_bak"] / 100)
         felt.append({"navn": "bak", "poly": polys["bak"], "topp": bak_topp, "utstikk": bak_ut})
