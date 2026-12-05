@@ -15,7 +15,9 @@ MATERIALER = {
     "mobel_pute":       ((0.90, 0.88, 0.82), 0.9, {}),
     "kledning_svart":   ((0.025, 0.025, 0.028), 0.75, {}),
     "karm_hvit":        ((0.85, 0.85, 0.83), 0.5, {}),
-    "takpapp":          ((0.20, 0.21, 0.22), 0.9, {}),
+    "takpapp":          ((0.44, 0.45, 0.46), 0.9, {}),   # lys grå takflate, etter foto 05.12.2026
+    "vindski":          ((0.040, 0.040, 0.045), 0.7, {}), # mørke trebord langs takkanten
+    "stein":            ((0.52, 0.50, 0.46), 0.9, {}),    # trinnsteinen, lysere enn berget
     "bodtak":           ((0.30, 0.26, 0.18), 0.95, {}),
     "pipe_naturstein":  ((0.30, 0.28, 0.26), 0.95, {}),
     "glass":            ((0.55, 0.68, 0.75), 0.05, {"metallisk": 0.6}),
