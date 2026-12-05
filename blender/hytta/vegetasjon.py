@@ -104,7 +104,7 @@ def _stamme(bm, sti, r0, r_topp, skifte, mat_nede, mat_oppe):
 # Utklippene i web/modell/veg/. forhold = bredde/høyde, anker = hvor stammen går inn (0–1),
 # krone = hvor stor del av treets høyde bildet dekker.
 SPRITES = {
-    "furu": {"bilde": "storfuru", "forhold": 1.38, "anker": 0.36, "krone": 0.72, "krok": 0.012, "ved": BARK_NEDE},
+    "furu": {"bilde": "storfuru", "forhold": 1.38, "anker": 0.36, "krone": 0.58, "krok": 0.012, "ved": BARK_NEDE},
     "krokfuru": {"bilde": "krokfuru", "forhold": 1.52, "anker": 0.60, "krone": 0.42, "krok": 0.07, "ved": BARK_NEDE},
     "torrfuru": {"bilde": "torrfuru", "forhold": 0.74, "anker": 0.36, "krone": 0.55, "krok": 0.02, "ved": TORR},
 }
@@ -392,8 +392,8 @@ def bygg_vegetasjon(P, V, coll, terreng, fotavtrykk, sperrer, siktlinjer):
 
     i_lyng = lambda x, y: float(lyngmaske(x, y, V)) > 0.6
     bak_eller_side = lambda x, y: i_lyng(x, y) and (x > B or y > L + 2 or y < -4)
-    stro("furu", S["hoye_furuer"], S["hoye_fri_sone"] / 100, 11.0, 15.0, i_lyng)
-    stro("krokfuru", S["lave_furuer"], S["lave_fri_sone"] / 100, 4.0, 7.0, bak_eller_side)
+    stro("furu", S["hoye_furuer"], S["hoye_fri_sone"] / 100, 6.0, 9.0, i_lyng)
+    stro("krokfuru", S["lave_furuer"], S["lave_fri_sone"] / 100, 3.5, 5.5, bak_eller_side)
     _til_objekt(bm, "Stammer", coll, [
         _flekket("bark_nede", (0.15, 0.12, 0.11), (0.22, 0.18, 0.15), 6.0),
         _flekket("bark_oppe", (0.36, 0.18, 0.09), (0.44, 0.25, 0.13), 6.0),

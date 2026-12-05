@@ -6,7 +6,7 @@
 
 ## Status: første utkast
 
-Bygget: hytta utvendig, snekkerbua, dagens platting, variant A–D med rekkverk, trinn og stolper, en landbit på 40 × 40 m med vegetasjon, faste kameraer og sol, en talltabell per variant, og en nettvisning i `web/`.
+Bygget: hytta utvendig, snekkerbua, dagens platting, variant A–E med rekkverk, trinn og stolper, en landbit på 40 × 40 m med vegetasjon, faste kameraer og sol, en talltabell per variant, og en nettvisning i `web/`.
 
 **Dette er ikke målt ennå:**
 
@@ -19,6 +19,10 @@ Bygget: hytta utvendig, snekkerbua, dagens platting, variant A–D med rekkverk,
 Ikke med ennå: interiør, bålplass, luftledning, ekte materialer.
 
 Hele listen over antatte mål står nederst i `rapport/varianter.md`.
+
+## Eiendommen
+
+Hytta står på et punktfeste: gnr. 63, bnr. 4, fnr. 125 i Fredrikstad. Matrikkelen har da bare et festepunkt og et kartsymbol rundt det, ingen oppmålt tomtegrense. Modellen viser symbolet som en rød ring. Ringen er ikke en grense. Hva festet omfatter, står i festekontrakten.
 
 ## Vegetasjon
 
@@ -38,7 +42,7 @@ Alle mål står i `params/`. Skriptene leser målene og bygger modellen på nytt
 |---|---|
 | `params/maal.toml` | Mål på hytte, platting og terreng. Hvert mål er merket `maalt` eller `antatt` |
 | `params/aapninger.toml` | Dører og vinduer |
-| `params/varianter.toml` | Variant A–D: nivå på hvert felt, og om baksiden er et helt felt eller et repos |
+| `params/varianter.toml` | Variant A–E: nivå på hvert felt, om baksiden er et helt felt eller et repos, og avrunding |
 | `params/vegetasjon.toml` | Trær, skogkulisser og hvor svaberget er åpent |
 
 Koordinater: origo er utvendig hjørne der glassveggen møter pipegavlen. X går langs pipegavlen, Y langs glassveggen. Høyde 0 er overkant gulv i stua.
@@ -58,7 +62,7 @@ pip install bpy
 python blender/bygg.py --render
 ```
 
-Uten `--render` bygges bare modellen og tabellen. Med `--render` lages 27 bilder, og det tar rundt et kvarter på en vanlig maskin. `--tilstand A` og `--kamera oye_bak` begrenser hva som rendres. `--web` skriver en lett utgave til nettvisningen, se `web/README.md`.
+Uten `--render` bygges bare modellen og tabellen. Med `--render` lages 32 bilder, og det tar rundt et kvarter på en vanlig maskin. `--tilstand A` og `--kamera oye_bak` begrenser hva som rendres. `--web` skriver en lett utgave til nettvisningen, se `web/README.md`.
 
 Resultat:
 
@@ -94,4 +98,4 @@ Før dette gir riktig resultat, må `georef` i `maal.toml` rettes: koordinaten f
 
 ## Collections i Blender-filen
 
-`10_TERRENG`, `20_HYTTE_UTE`, `30_EKSISTERENDE`, `32_BOD`, `40_VEGETASJON`, `50_VAR_A` til `53_VAR_D`, `90_KAMERA_SOL`. Én variant vises om gangen. `00_REF` og `21_HYTTE_INNE` er opprettet, men tomme.
+`10_TERRENG`, `15_EIENDOM`, `20_HYTTE_UTE`, `30_EKSISTERENDE`, `32_BOD`, `40_VEGETASJON`, `50_VAR_A` til `54_VAR_E`, `90_KAMERA_SOL`. Én variant vises om gangen. `00_REF` og `21_HYTTE_INNE` er opprettet, men tomme.

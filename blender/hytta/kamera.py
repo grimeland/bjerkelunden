@@ -83,6 +83,8 @@ def render_oppsett(sc, bredde=1600, hoyde=900, prover=48):
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
     sc.cycles.samples = prover
+    sc.cycles.max_bounces = 4            # holder tiden nede med de gjennomsiktige fotoplatene
+    sc.cycles.transparent_max_bounces = 6
     try:
         sc.cycles.use_denoising = True
     except Exception:

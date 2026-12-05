@@ -2,7 +2,7 @@
 import bpy
 
 COLLECTIONS = [
-    "00_REF", "10_TERRENG", "20_HYTTE_UTE", "21_HYTTE_INNE",
+    "00_REF", "10_TERRENG", "15_EIENDOM", "20_HYTTE_UTE", "21_HYTTE_INNE",
     "30_EKSISTERENDE", "32_BOD", "40_VEGETASJON", "90_KAMERA_SOL",
 ]
 
@@ -20,6 +20,7 @@ MATERIALER = {
     "sokkel_mur":       ((0.55, 0.54, 0.52), 0.9, {}),
     "pilar":            ((0.50, 0.50, 0.50), 0.9, {}),
     "svaberg_antatt":   ((0.36, 0.34, 0.33), 0.85, {}),
+    "festepunkt":       ((0.85, 0.12, 0.10), 0.6, {}),
     "sokkel_landbit":   ((0.16, 0.14, 0.13), 0.9, {}),
 }
 

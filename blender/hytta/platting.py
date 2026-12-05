@@ -27,6 +27,29 @@ def felt_polygoner(P):
     }
 
 
+def avrund(poly, hjorner, radius, ledd=14):
+    """Bytter ut rette hjørner med en bue. hjorner = indekser i polygonet."""
+    ut = []
+    n = len(poly)
+    for i, p in enumerate(poly):
+        if i not in hjorner:
+            ut.append(p)
+            continue
+        a, c = poly[i - 1], poly[(i + 1) % n]
+        la, lc = math.dist(a, p), math.dist(c, p)
+        r = min(radius, la, lc)
+        t1 = (p[0] + (a[0] - p[0]) / la * r, p[1] + (a[1] - p[1]) / la * r)
+        t2 = (p[0] + (c[0] - p[0]) / lc * r, p[1] + (c[1] - p[1]) / lc * r)
+        m = (t1[0] + t2[0] - p[0], t1[1] + t2[1] - p[1])
+        v1 = math.atan2(t1[1] - m[1], t1[0] - m[0])
+        v2 = math.atan2(t2[1] - m[1], t2[0] - m[0])
+        d = (v2 - v1 + math.pi) % (2 * math.pi) - math.pi
+        for k in range(ledd + 1):
+            v = v1 + d * k / ledd
+            ut.append((m[0] + r * math.cos(v), m[1] + r * math.sin(v)))
+    return ut
+
+
 def trapp(s, start, retning, bredde, z_topp, terreng, z_til=None):
     """Trinn fra z_topp og ned. Ned til terreng hvis z_til ikke er gitt.
 
@@ -112,7 +135,7 @@ def _rekkverk(s, lop, topp):
         s.bjelke(a, b, 0.07, topp + REKKVERK_HOYDE - 0.045, topp + REKKVERK_HOYDE)
         s.bjelke(a, b, 0.045, topp + 0.08, topp + 0.125)
         stolper = max(1, math.ceil(lengde / 1.2))
-        for i in range(stolper + 1):
+        for i in range(1 if lengde < 0.6 else 0, stolper + 1):     # korte ledd i en bue deler stolpe
             s.stolpe(punkt(i / stolper), 0.07, topp, topp + REKKVERK_HOYDE - 0.045)
         spiler = max(1, int(lengde / 0.11))
         for i in range(1, spiler):
@@ -155,6 +178,8 @@ def bygg_variant(navn, v, P, aapninger, coll, mats, terreng):
     aapne = []
     bak_topp = nivaa(v["bak_nivaa"], P)
     if v["bak"] == "felt":
+        if v.get("avrunding_bak"):
+            polys["bak"] = avrund(polys["bak"], (1, 2), v["avrunding_bak"] / 100)
         felt.append({"navn": "bak", "poly": polys["bak"], "topp": bak_topp,
                      "utstikk": P("platting_a.felt_hoyre")})
         # Trinn fra kjøkkendøra og fra feltet foran, hvis bak ligger lavere.
