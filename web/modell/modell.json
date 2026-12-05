@@ -207,7 +207,7 @@
   },
   {
    "variant": "F",
-   "ide": "Amfitrapp bak ned mot snekkerbua, og buet kant foran glassveggen",
+   "ide": "Amfitrapp rundt hjørnet bak, ned mot snekkerbua, og buet kant foran glassveggen",
    "felt": [
     {
      "navn": "venstre",
@@ -234,14 +234,14 @@
      "areal": 34.56860191912134,
      "topp": -0.18,
      "maks_hoyde": 1.130315601649853,
-     "utstikk": 6.4,
-     "rekkverk": 11.109773478782548,
+     "utstikk": 6.800000000000001,
+     "rekkverk": 7.109773478782548,
      "areal_over_05": 34.56860191912134,
      "regel": "Søknadspliktig"
     }
    ],
    "areal": 86.17204241774843,
-   "rekkverk": 14.995487764496833,
+   "rekkverk": 10.995487764496833,
    "maks_hoyde": 1.130315601649853,
    "areal_over_05": 40.30610191912134
   }
