@@ -25,6 +25,7 @@ MATERIALER = {
     "terrasse_ny":      ((0.78, 0.58, 0.34), 0.7, {}),
     "rekkverk":         ((0.72, 0.53, 0.31), 0.7, {}),
     "sokkel_mur":       ((0.55, 0.54, 0.52), 0.9, {}),
+    "spiler_graa":      ((0.50, 0.50, 0.49), 0.8, {}),   # grå spilepaneler under hytta
     "pilar":            ((0.50, 0.50, 0.50), 0.9, {}),
     "svaberg_antatt":   ((0.36, 0.34, 0.33), 0.85, {}),
     "festepunkt":       ((0.85, 0.12, 0.10), 0.6, {}),

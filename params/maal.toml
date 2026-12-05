@@ -65,7 +65,7 @@ venstre_felt_ved_glassvegg = { verdi = 1, enhet = "ja/nei", status = "antatt", k
 # Terreng inntil ekte laserdata er lagt inn. Se data/README.md.
 [terreng_antatt]
 gulv_over_terreng_glassvegg = { verdi = 60,  status = "antatt", kilde = "fra bilde: ved pipegavlen ligger plattingen 40-45 cm over berget. Naer grensen paa 50 cm, maa maales" }
-gulv_over_terreng_glassvegg_soveromsende = { verdi = 35, status = "antatt", kilde = "fra bilde: berget moeter plattingen i enden mot soveromsgavlen" }
+gulv_over_terreng_glassvegg_soveromsende = { verdi = 65, status = "antatt", kilde = "Erlend 05.12 (foto): enden mot soveromsgavlen har en hoeyere kant ned til terrenget, med murt sokkel under plattingkanten og spilepaneler under hytta. Anslag" }
 gulv_over_terreng_bak       = { verdi = 100, status = "antatt", kilde = "anslag fra bilder" }
 stigning_foran_per_meter    = { verdi = 0, status = "antatt", kilde = "fra bilde: berget foran glassveggen er omtrent flatt. Cm per meter, positivt = stiger ut fra hytta" }
 fall_bak_per_meter          = { verdi = 7.5, status = "antatt", kilde = "anslag, terrenget faller bak hytta" }

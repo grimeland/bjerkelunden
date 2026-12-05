@@ -232,13 +232,24 @@ def bygg_hytte(P, aapninger, colls, mats, terreng):
     bunn = float(terreng.z((px0 + px1) / 2, -pd / 2)) - 0.15
     geo.boks("Pipe", px0, px1, -pd, 0, bunn, hr + tt + P("pipe.over_mone"), ute, mats["pipe_naturstein"])
 
-    # Pilarer under hytta.
+    # Under hytta: murt sokkel (lecablokker) med grå spilepaneler foran, etter foto 05.12.2026.
+    # Sokkelen er trukket 8 cm inn fra veggliv; panelene står i veggliv og dekker mellomrommet.
+    bunn = min(float(terreng.z(x, y)) for x, y in ((0, 0), (B, 0), (0, L), (B, L))) - 0.15
+    geo.boks("Sokkel", 0.08, B - 0.08, 0.08, L - 0.08, bunn, -gt, ute, mats["sokkel_mur"])
     s = geo.Samler()
     for x in (0.2, B / 2, B - 0.2):
         for i in range(4):
             y = 0.2 + i * (L - 0.4) / 3
             s.stolpe((x, y), 0.25, float(terreng.z(x, y)) - 0.15, -gt)
     s.ferdig("Pilarer", ute, mats["pilar"])
+    # Spilepaneler: tynne plater i veggliv, bare der terrenget ligger lavt nok til at de synes.
+    sp = geo.Samler()
+    for navn, x0, x1, y0, y1 in (("glassvegg", -0.03, 0.0, 0, L), ("bakvegg", B, B + 0.03, 0, L),
+                                 ("pipegavl", 0, B, -0.03, 0.0), ("soveromsgavl", 0, B, L, L + 0.03)):
+        z_terreng = max(float(terreng.z(x, y)) for x, y in ((x0, y0), (x1, y1), ((x0 + x1) / 2, (y0 + y1) / 2)))
+        if -gt - z_terreng > 0.25:
+            sp.bjelke(((x0 + x1) / 2, y0), ((x0 + x1) / 2, y1), x1 - x0, z_terreng + 0.03, -gt) if y1 - y0 > x1 - x0 else sp.bjelke((x0, (y0 + y1) / 2), (x1, (y0 + y1) / 2), y1 - y0, z_terreng + 0.03, -gt)
+    sp.ferdig("Spilepaneler", ute, mats["spiler_graa"])
     return {"raft": he, "mone": hr, "mone_overkant_tak": hr + tt}
 
 

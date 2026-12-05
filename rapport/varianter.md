@@ -12,7 +12,7 @@ Laget automatisk av `blender/bygg.py`. Ikke rediger for hånd.
 | Variant | Dekke (m²) | Største høyde over terreng (m) | Rekkverk (m) | Areal over 0,5 m (m²) |
 |---|---|---|---|---|
 | A | 82,1 | 1,13 | 20,6 | 40,6 |
-| B | 82,1 | 1,29 | 31,8 | 67,3 |
+| B | 82,1 | 1,29 | 40,8 | 82,1 |
 | C | 82,1 | 0,81 | 16,4 | 21,8 |
 | D | 49,4 | 0,93 | 8,7 | 7,9 |
 | E | 85,9 | 1,12 | 19,6 | 40,0 |
@@ -29,7 +29,7 @@ Tegningen slik den er, ett nivå på dagens plattinghøyde
 
 | Felt | Areal (m²) | Overkant (m fra gulv) | Største høyde (m) | Ut fra vegg (m) | Rekkverk (m) | Regel |
 |---|---|---|---|---|---|---|
-| venstre | 39,6 | -0,18 | 0,45 | 6,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
+| venstre | 39,6 | -0,18 | 0,48 | 6,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
 | foran | 7,6 | -0,18 | 0,81 | 1,50 | 3,9 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
 | bak | 34,9 | -0,18 | 1,13 | 4,00 | 16,7 | Søknadspliktig |
 
@@ -39,7 +39,7 @@ Samme omriss, løftet til gulvhøyde
 
 | Felt | Areal (m²) | Overkant (m fra gulv) | Største høyde (m) | Ut fra vegg (m) | Rekkverk (m) | Regel |
 |---|---|---|---|---|---|---|
-| venstre | 39,6 | -0,02 | 0,61 | 6,00 | 10,0 | Søknadspliktig |
+| venstre | 39,6 | -0,02 | 0,64 | 6,00 | 19,0 | Søknadspliktig |
 | foran | 7,6 | -0,02 | 0,97 | 1,50 | 5,1 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
 | bak | 34,9 | -0,02 | 1,29 | 4,00 | 16,7 | Søknadspliktig |
 
@@ -49,7 +49,7 @@ To nivåer: lavt mot svaberget, eget lavere nivå bak
 
 | Felt | Areal (m²) | Overkant (m fra gulv) | Største høyde (m) | Ut fra vegg (m) | Rekkverk (m) | Regel |
 |---|---|---|---|---|---|---|
-| venstre | 39,6 | -0,18 | 0,45 | 6,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
+| venstre | 39,6 | -0,18 | 0,48 | 6,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
 | foran | 7,6 | -0,18 | 0,81 | 1,50 | 3,9 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
 | bak | 34,9 | -0,66 | 0,65 | 4,00 | 12,5 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
 
@@ -59,7 +59,7 @@ Redusert bak: bare repos og trapp ved kjøkkendøra
 
 | Felt | Areal (m²) | Overkant (m fra gulv) | Største høyde (m) | Ut fra vegg (m) | Rekkverk (m) | Regel |
 |---|---|---|---|---|---|---|
-| venstre | 39,6 | -0,18 | 0,45 | 6,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
+| venstre | 39,6 | -0,18 | 0,48 | 6,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
 | foran | 7,6 | -0,18 | 0,81 | 1,50 | 5,4 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
 | repos | 2,2 | -0,18 | 0,93 | 2,55 | 3,3 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
 
@@ -69,7 +69,7 @@ Buet kant foran glassveggen etter skissen, og lett avrundede hjørner bak
 
 | Felt | Areal (m²) | Overkant (m fra gulv) | Største høyde (m) | Ut fra vegg (m) | Rekkverk (m) | Regel |
 |---|---|---|---|---|---|---|
-| venstre | 44,0 | -0,18 | 0,45 | 7,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
+| venstre | 44,0 | -0,18 | 0,48 | 7,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
 | foran | 7,6 | -0,18 | 0,81 | 1,50 | 3,9 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
 | bak | 34,3 | -0,18 | 1,12 | 4,00 | 15,7 | Søknadspliktig |
 
@@ -79,7 +79,7 @@ Amfitrapp rundt hjørnet bak, ned mot snekkerbua, og buet kant foran glassveggen
 
 | Felt | Areal (m²) | Overkant (m fra gulv) | Største høyde (m) | Ut fra vegg (m) | Rekkverk (m) | Regel |
 |---|---|---|---|---|---|---|
-| venstre | 44,0 | -0,18 | 0,45 | 7,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
+| venstre | 44,0 | -0,18 | 0,48 | 7,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
 | foran | 7,6 | -0,18 | 0,81 | 1,50 | 3,9 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
 | bak | 34,6 | -0,18 | 1,13 | 6,80 | 7,1 | Søknadspliktig |
 
@@ -89,7 +89,7 @@ Mammas forslag: trapp opp fra stien til plattingen foran hoveddøra bak
 
 | Felt | Areal (m²) | Overkant (m fra gulv) | Største høyde (m) | Ut fra vegg (m) | Rekkverk (m) | Regel |
 |---|---|---|---|---|---|---|
-| venstre | 39,6 | -0,18 | 0,45 | 6,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
+| venstre | 39,6 | -0,18 | 0,48 | 6,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
 | foran | 7,6 | -0,18 | 0,81 | 1,50 | 3,9 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
 | bak | 34,9 | -0,18 | 1,13 | 4,00 | 15,2 | Søknadspliktig |
 
@@ -175,7 +175,7 @@ Disse må bekreftes. Listen skal være tom før variantene vurderes.
 | `orientering.pipegavl_mot_forkant` | 1 ja/nei | de 150 cm foran pipegavlen ligger ved forkanten der 600+510+400 er maalt |
 | `orientering.venstre_felt_ved_glassvegg` | 1 ja/nei | venstre felt stikker 6 m ut fra glassveggen |
 | `terreng_antatt.gulv_over_terreng_glassvegg` | 60 cm | fra bilde: ved pipegavlen ligger plattingen 40-45 cm over berget. Naer grensen paa 50 cm, maa maales |
-| `terreng_antatt.gulv_over_terreng_glassvegg_soveromsende` | 35 cm | fra bilde: berget moeter plattingen i enden mot soveromsgavlen |
+| `terreng_antatt.gulv_over_terreng_glassvegg_soveromsende` | 65 cm | Erlend 05.12 (foto): enden mot soveromsgavlen har en hoeyere kant ned til terrenget, med murt sokkel under plattingkanten og spilepaneler under hytta. Anslag |
 | `terreng_antatt.gulv_over_terreng_bak` | 100 cm | anslag fra bilder |
 | `terreng_antatt.stigning_foran_per_meter` | 0 cm | fra bilde: berget foran glassveggen er omtrent flatt. Cm per meter, positivt = stiger ut fra hytta |
 | `terreng_antatt.fall_bak_per_meter` | 7.5 cm | anslag, terrenget faller bak hytta |
