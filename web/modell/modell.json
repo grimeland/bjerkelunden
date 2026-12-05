@@ -43,7 +43,11 @@
    "areal": 82.1498,
    "rekkverk": 20.605714285714285,
    "maks_hoyde": 1.1302943271306685,
-   "areal_over_05": 40.6175
+   "areal_over_05": 40.6175,
+   "mobler": [
+    "loungegruppe",
+    "spisegruppe"
+   ]
   },
   {
    "variant": "B",
@@ -83,7 +87,11 @@
    "areal": 82.1498,
    "rekkverk": 31.82,
    "maks_hoyde": 1.2902943271306684,
-   "areal_over_05": 67.33161806656102
+   "areal_over_05": 67.33161806656102,
+   "mobler": [
+    "loungegruppe",
+    "spisegruppe"
+   ]
   },
   {
    "variant": "C",
@@ -123,7 +131,11 @@
    "areal": 82.1498,
    "rekkverk": 16.355714285714285,
    "maks_hoyde": 0.8128841848550163,
-   "areal_over_05": 21.807214285714288
+   "areal_over_05": 21.807214285714288,
+   "mobler": [
+    "loungegruppe",
+    "spisegruppe"
+   ]
   },
   {
    "variant": "D",
@@ -163,7 +175,10 @@
    "areal": 49.4298,
    "rekkverk": 8.685714285714287,
    "maks_hoyde": 0.926613121785687,
-   "areal_over_05": 7.8975
+   "areal_over_05": 7.8975,
+   "mobler": [
+    "loungegruppe"
+   ]
   },
   {
    "variant": "E",
@@ -203,7 +218,11 @@
    "areal": 85.86064433686978,
    "rekkverk": 19.573648340053573,
    "maks_hoyde": 1.1226142812580922,
-   "areal_over_05": 39.994703838242685
+   "areal_over_05": 39.994703838242685,
+   "mobler": [
+    "loungegruppe",
+    "spisegruppe"
+   ]
   },
   {
    "variant": "F",
@@ -243,7 +262,11 @@
    "areal": 86.17204241774843,
    "rekkverk": 10.995487764496833,
    "maks_hoyde": 1.130315601649853,
-   "areal_over_05": 40.30610191912134
+   "areal_over_05": 40.30610191912134,
+   "mobler": [
+    "loungegruppe",
+    "spisegruppe"
+   ]
   },
   {
    "variant": "G",
@@ -283,7 +306,11 @@
    "areal": 82.1498,
    "rekkverk": 19.105714285714285,
    "maks_hoyde": 1.1302943271306685,
-   "areal_over_05": 40.6175
+   "areal_over_05": 40.6175,
+   "mobler": [
+    "loungegruppe",
+    "spisegruppe"
+   ]
   }
  ],
  "antatte_maal": 33,
