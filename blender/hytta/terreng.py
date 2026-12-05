@@ -20,16 +20,17 @@ class AntattTerreng:
         self.zg1 = -P("terreng_antatt.gulv_over_terreng_glassvegg_soveromsende")
         self.zb = -P("terreng_antatt.gulv_over_terreng_bak")
         self.fall = P("terreng_antatt.fall_bak_per_meter")
+        self.foran = P("terreng_antatt.stigning_foran_per_meter")
 
     def z(self, x, y):
         x = np.asarray(x, dtype=float)
         y = np.asarray(y, dtype=float)
         # Berget stiger langs glassveggen, fra pipegavlen mot soveromsgavlen.
-        zg = self.zg + (self.zg1 - self.zg) * np.clip(y / self.L, -0.3, 1.3)
+        zg = self.zg + (self.zg1 - self.zg) * np.clip(y / self.L, 0.0, 1.3)
         under = zg + (self.zb - zg) * np.clip(x / self.B, 0, 1)
-        venstre = np.minimum(x, 0) * 0.0125
+        venstre = -np.minimum(x, 0) * self.foran
         bak = -np.maximum(x - self.B, 0) * self.fall
-        ujevn = 0.04 * np.sin(0.9 * x + 1.3) * np.cos(0.7 * y) + 0.03 * np.sin(0.31 * x - 0.5 * y)
+        ujevn = 0.02 * np.sin(0.9 * x + 1.3) * np.cos(0.7 * y) + 0.015 * np.sin(0.31 * x - 0.5 * y)
         return under + venstre + bak + ujevn
 
 

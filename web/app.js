@@ -58,7 +58,8 @@ function settUtsyn(navn) {
 // ---------- modell ----------
 const grupper = {};
 const laster = new GLTFLoader();
-const DELER = ["terreng", "hytte", "vegetasjon", "dagens", "A", "B", "C", "D"];
+const FASTE = ["terreng", "hytte", "vegetasjon", "eiendom", "dagens"];
+let varianter = [];
 
 function klargjor(navn, rot) {
   rot.traverse((o) => {
@@ -74,7 +75,8 @@ function klargjor(navn, rot) {
 
 async function lastModell() {
   const meta = await (await fetch("modell/modell.json")).json();
-  await Promise.all(DELER.map(async (navn) => {
+  varianter = meta.varianter.map((v) => v.variant);
+  await Promise.all(FASTE.concat(varianter).map(async (navn) => {
     const gltf = await laster.loadAsync(`modell/${navn}.glb`);
     klargjor(navn, gltf.scene);
     grupper[navn] = gltf.scene;
@@ -115,7 +117,12 @@ function byggVegetasjon(v) {
 const _v = new THREE.Vector3();
 function vendVegetasjon() {
   const p = kamera.position;
-  for (const m of kroner) m.rotation.y = Math.atan2(p.x - m.position.x, p.z - m.position.z);
+  // Sett rett ovenfra blir fotoplatene bare streker, så da skjules kronene.
+  const ovenfra = kamera === persp && Math.atan2(p.y - styring.target.y, Math.hypot(p.x - styring.target.x, p.z - styring.target.z)) > 1.1;
+  for (const m of kroner) {
+    m.visible = !ovenfra;
+    m.rotation.y = Math.atan2(p.x - m.position.x, p.z - m.position.z);
+  }
   // Kulisser som står mellom kameraet og hytta skjules.
   for (const { m, n } of kulisser) m.visible = _v.subVectors(p, m.position).dot(n) > 0 && kamera === persp && p.y < 40;
 }
@@ -124,7 +131,7 @@ function vendVegetasjon() {
 let valgt = "A";
 function velg(navn) {
   valgt = navn;
-  for (const n of ["dagens", "A", "B", "C", "D"]) grupper[n].visible = n === navn;
+  for (const n of ["dagens"].concat(varianter)) grupper[n].visible = n === navn;
   document.querySelectorAll(".kort").forEach((k) => k.setAttribute("aria-pressed", k.dataset.navn === navn));
 }
 
@@ -142,7 +149,7 @@ function lagKort(meta) {
         <div><b>${tall(v.maks_hoyde, 2)} m</b>over terreng</div>
         <div><b>${tall(v.rekkverk)} m</b>rekkverk</div>
       </div>`;
-    k.innerHTML = `<img src="bilder/${v.variant}.jpg" alt="" loading="lazy">
+    k.innerHTML = `<img src="bilder/${v.variant}.jpg" alt="" loading="lazy" onerror="this.remove()">
       <div class="inn"><div class="navn">${v.tittel}</div><div class="ide">${v.ide}</div>${tallrad}</div>`;
     k.addEventListener("click", () => velg(v.variant));
     boks.append(k);
@@ -275,7 +282,9 @@ const FLAK = {
     flak.innerHTML = `<h3>Vis</h3>
       <label><input type="checkbox" data-g="vegetasjon"> Trær og lyng</label>
       <label><input type="checkbox" data-g="terreng"> Terreng</label>
-      <label><input type="checkbox" id="v-skygge"> Skygger</label>`;
+      <label><input type="checkbox" data-g="eiendom"> Festepunkt (rød ring)</label>
+      <label><input type="checkbox" id="v-skygge"> Skygger</label>
+      <p class="merk">Eiendommen er et punktfeste (gnr. 63, bnr. 4, fnr. 125). Den røde ringen er kartsymbolet rundt festepunktet. Den er ikke en tomtegrense.</p>`;
     flak.querySelectorAll("[data-g]").forEach((c) => {
       c.checked = grupper[c.dataset.g].visible;
       c.addEventListener("change", () => { grupper[c.dataset.g].visible = c.checked; });

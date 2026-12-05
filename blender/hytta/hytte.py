@@ -121,3 +121,22 @@ def bygg_bod(P, coll, mats, terreng):
     c, s = math.cos(rot), math.sin(rot)
     hjorner = [(-lg / 2 - 0.3, -br / 2 - 0.3), (lg / 2 + 0.3, -br / 2 - 0.3), (lg / 2 + 0.3, br / 2 + 0.3), (-lg / 2 - 0.3, br / 2 + 0.3)]
     return [(cx + x * c - y * s, cy + x * s + y * c) for x, y in hjorner]
+
+
+def bygg_festepunkt(P, coll, mats, terreng):
+    """Ring som viser matrikkelens symbol for punktfestet. Symbol, ikke grense."""
+    B, L = P("hytte.bredde"), P("hytte.lengde")
+    cx, cy = B / 2, L / 2
+    r = math.sqrt(P("eiendom.symbol_areal") / math.pi)
+    s = geo.Samler()
+    n = 120
+    for i in range(n):
+        a0, a1 = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
+        p0 = (cx + r * math.cos(a0), cy + r * math.sin(a0))
+        p1 = (cx + r * math.cos(a1), cy + r * math.sin(a1))
+        z = float(terreng.z((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2))
+        s.bjelke(p0, p1, 0.10, z - 0.05, z + 0.06)
+    s.ferdig("Festepunkt_symbol", coll, mats["festepunkt"])
+    z = float(terreng.z(cx, cy))
+    geo.boks("Festepunkt", cx - 0.04, cx + 0.04, cy - 0.04, cy + 0.04, z, P("hytte.hoyde_gulv_til_raft") + 2.0, coll, mats["festepunkt"])
+    return r

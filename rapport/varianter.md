@@ -11,10 +11,11 @@ Laget automatisk av `blender/bygg.py`. Ikke rediger for hånd.
 
 | Variant | Dekke (m²) | Største høyde over terreng (m) | Rekkverk (m) | Areal over 0,5 m (m²) |
 |---|---|---|---|---|
-| A | 82,1 | 1,14 | 30,1 | 54,7 |
-| B | 82,1 | 1,30 | 34,0 | 73,7 |
-| C | 82,1 | 0,81 | 25,6 | 35,7 |
-| D | 49,4 | 0,94 | 18,1 | 22,0 |
+| A | 82,1 | 1,13 | 20,6 | 40,6 |
+| B | 82,1 | 1,29 | 31,8 | 67,3 |
+| C | 82,1 | 0,81 | 16,4 | 21,8 |
+| D | 49,4 | 0,93 | 8,7 | 7,9 |
+| E | 78,3 | 1,11 | 18,0 | 36,7 |
 
 Areal over 0,5 m er den delen som regnes med i bebygd areal (BYA).
 
@@ -26,9 +27,9 @@ Tegningen slik den er, ett nivå på dagens plattinghøyde
 
 | Felt | Areal (m²) | Overkant (m fra gulv) | Største høyde (m) | Ut fra vegg (m) | Rekkverk (m) | Regel |
 |---|---|---|---|---|---|---|
-| venstre | 39,6 | -0,18 | 0,62 | 6,00 | 8,2 | Søknadspliktig |
-| foran | 7,6 | -0,18 | 0,81 | 1,50 | 5,1 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
-| bak | 34,9 | -0,18 | 1,14 | 4,00 | 16,7 | Søknadspliktig |
+| venstre | 39,6 | -0,18 | 0,45 | 6,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
+| foran | 7,6 | -0,18 | 0,81 | 1,50 | 3,9 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
+| bak | 34,9 | -0,18 | 1,13 | 4,00 | 16,7 | Søknadspliktig |
 
 ### Variant B
 
@@ -36,9 +37,9 @@ Samme omriss, løftet til gulvhøyde
 
 | Felt | Areal (m²) | Overkant (m fra gulv) | Største høyde (m) | Ut fra vegg (m) | Rekkverk (m) | Regel |
 |---|---|---|---|---|---|---|
-| venstre | 39,6 | -0,02 | 0,78 | 6,00 | 12,2 | Søknadspliktig |
+| venstre | 39,6 | -0,02 | 0,61 | 6,00 | 10,0 | Søknadspliktig |
 | foran | 7,6 | -0,02 | 0,97 | 1,50 | 5,1 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
-| bak | 34,9 | -0,02 | 1,30 | 4,00 | 16,7 | Søknadspliktig |
+| bak | 34,9 | -0,02 | 1,29 | 4,00 | 16,7 | Søknadspliktig |
 
 ### Variant C
 
@@ -46,9 +47,9 @@ To nivåer: lavt mot svaberget, eget lavere nivå bak
 
 | Felt | Areal (m²) | Overkant (m fra gulv) | Største høyde (m) | Ut fra vegg (m) | Rekkverk (m) | Regel |
 |---|---|---|---|---|---|---|
-| venstre | 39,6 | -0,18 | 0,62 | 6,00 | 8,2 | Søknadspliktig |
-| foran | 7,6 | -0,18 | 0,81 | 1,50 | 5,1 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
-| bak | 34,9 | -0,66 | 0,66 | 4,00 | 12,2 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
+| venstre | 39,6 | -0,18 | 0,45 | 6,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
+| foran | 7,6 | -0,18 | 0,81 | 1,50 | 3,9 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
+| bak | 34,9 | -0,66 | 0,65 | 4,00 | 12,5 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
 
 ### Variant D
 
@@ -56,9 +57,19 @@ Redusert bak: bare repos og trapp ved kjøkkendøra
 
 | Felt | Areal (m²) | Overkant (m fra gulv) | Største høyde (m) | Ut fra vegg (m) | Rekkverk (m) | Regel |
 |---|---|---|---|---|---|---|
-| venstre | 39,6 | -0,18 | 0,62 | 6,00 | 8,2 | Søknadspliktig |
-| foran | 7,6 | -0,18 | 0,81 | 1,50 | 6,6 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
-| repos | 2,2 | -0,18 | 0,94 | 2,55 | 3,3 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
+| venstre | 39,6 | -0,18 | 0,45 | 6,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
+| foran | 7,6 | -0,18 | 0,81 | 1,50 | 5,4 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
+| repos | 2,2 | -0,18 | 0,93 | 2,55 | 3,3 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
+
+### Variant E
+
+Som A, men buet ytterkant bak ved kjøkkenet, der terrenget er lavest
+
+| Felt | Areal (m²) | Overkant (m fra gulv) | Største høyde (m) | Ut fra vegg (m) | Rekkverk (m) | Regel |
+|---|---|---|---|---|---|---|
+| venstre | 39,6 | -0,18 | 0,45 | 6,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
+| foran | 7,6 | -0,18 | 0,81 | 1,50 | 3,9 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
+| bak | 31,0 | -0,18 | 1,11 | 4,00 | 14,1 | Søknadspliktig |
 
 Regelkolonnen følger de generelle reglene i plandokumentet. Lokal plan og strandsonen
 i Fredrikstad kan være strengere, og må avklares før bygging.
@@ -102,6 +113,11 @@ Hyttas himmelretning er antatt (`georef.rotasjon`), så skyggene er ikke riktige
 - `renders/D_oye_bak.jpg`
 - `renders/D_oye_glass.jpg`
 - `renders/D_plan.jpg`
+- `renders/E_oversikt_bak.jpg`
+- `renders/E_oversikt_glass.jpg`
+- `renders/E_oye_bak.jpg`
+- `renders/E_oye_glass.jpg`
+- `renders/E_plan.jpg`
 - `renders/dagens_landbit.jpg`
 - `renders/dagens_oversikt_bak.jpg`
 - `renders/dagens_oversikt_glass.jpg`
@@ -130,9 +146,10 @@ Disse må bekreftes. Listen skal være tom før variantene vurderes.
 | `platting_a.dekketykkelse` | 25 cm | bjelkelag og bord, anslag |
 | `orientering.pipegavl_mot_forkant` | 1 ja/nei | de 150 cm foran pipegavlen ligger ved forkanten der 600+510+400 er maalt |
 | `orientering.venstre_felt_ved_glassvegg` | 1 ja/nei | venstre felt stikker 6 m ut fra glassveggen |
-| `terreng_antatt.gulv_over_terreng_glassvegg` | 65 cm | fra bilde: ved pipegavlen ligger plattingen ca. 45 cm over berget |
+| `terreng_antatt.gulv_over_terreng_glassvegg` | 60 cm | fra bilde: ved pipegavlen ligger plattingen 40-45 cm over berget. Naer grensen paa 50 cm, maa maales |
 | `terreng_antatt.gulv_over_terreng_glassvegg_soveromsende` | 35 cm | fra bilde: berget moeter plattingen i enden mot soveromsgavlen |
 | `terreng_antatt.gulv_over_terreng_bak` | 100 cm | anslag fra bilder |
+| `terreng_antatt.stigning_foran_per_meter` | 0 cm | fra bilde: berget foran glassveggen er omtrent flatt. Cm per meter, positivt = stiger ut fra hytta |
 | `terreng_antatt.fall_bak_per_meter` | 7.5 cm | anslag, terrenget faller bak hytta |
 | `bod.x` | 1380 cm | fra bilde, maa maales fra to hyttehjoerner |
 | `bod.y` | 1100 cm | fra bilde, maa maales fra to hyttehjoerner |
@@ -140,6 +157,7 @@ Disse må bekreftes. Listen skal være tom før variantene vurderes.
 | `bod.bredde` | 240 cm | fra bilde |
 | `bod.hoyde` | 215 cm | fra bilde |
 | `bod.rotasjon` | 25 grader | fra bilde |
+| `eiendom.punkt_i_hytta` | 1 ja/nei | antar at festepunktet ligger midt i hytta |
 | `georef.ost` | 604289 m | adressepunkt, ikke kontrollert |
 | `georef.nord` | 6562702 m | adressepunkt, ikke kontrollert |
 | `georef.gulv_nn2000` | 0 m | 0 = ukjent. Regnes da fra terrengmodellen og gulv_over_terreng_bak |

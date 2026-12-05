@@ -9,27 +9,27 @@
           "navn": "venstre",
           "areal": 39.6198,
           "topp": -0.18,
-          "maks_hoyde": 0.6171996381833429,
+          "maks_hoyde": 0.45213599428162093,
           "utstikk": 6.0,
-          "rekkverk": 8.25,
-          "areal_over_05": 13.248459270998415,
-          "regel": "Søknadspliktig"
+          "rekkverk": 0.0,
+          "areal_over_05": 0.0,
+          "regel": "Inntil 0,5 m: normalt ikke søknadspliktig"
         },
         {
           "navn": "foran",
           "areal": 7.6499999999999995,
           "topp": -0.18,
-          "maks_hoyde": 0.8057683697100329,
+          "maks_hoyde": 0.8128841848550163,
           "utstikk": 1.5,
-          "rekkverk": 5.1,
-          "areal_over_05": 6.566249999999999,
+          "rekkverk": 3.8857142857142852,
+          "areal_over_05": 5.7375,
           "regel": "0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad"
         },
         {
           "navn": "bak",
           "areal": 34.88,
           "topp": -0.18,
-          "maks_hoyde": 1.1405886542613368,
+          "maks_hoyde": 1.1302943271306685,
           "utstikk": 4.0,
           "rekkverk": 16.72,
           "areal_over_05": 34.88,
@@ -37,9 +37,9 @@
         }
       ],
       "areal": 82.1498,
-      "rekkverk": 30.07,
-      "maks_hoyde": 1.1405886542613368,
-      "areal_over_05": 54.694709270998416
+      "rekkverk": 20.605714285714285,
+      "maks_hoyde": 1.1302943271306685,
+      "areal_over_05": 40.6175
     },
     {
       "variant": "B",
@@ -49,17 +49,17 @@
           "navn": "venstre",
           "areal": 39.6198,
           "topp": -0.02,
-          "maks_hoyde": 0.7771996381833428,
+          "maks_hoyde": 0.6121359942816209,
           "utstikk": 6.0,
-          "rekkverk": 12.216167863678201,
-          "areal_over_05": 31.14329762282092,
+          "rekkverk": 10.0,
+          "areal_over_05": 24.801618066561016,
           "regel": "Søknadspliktig"
         },
         {
           "navn": "foran",
           "areal": 7.6499999999999995,
           "topp": -0.02,
-          "maks_hoyde": 0.9657683697100329,
+          "maks_hoyde": 0.9728841848550164,
           "utstikk": 1.5,
           "rekkverk": 5.1,
           "areal_over_05": 7.6499999999999995,
@@ -69,7 +69,7 @@
           "navn": "bak",
           "areal": 34.88,
           "topp": -0.02,
-          "maks_hoyde": 1.3005886542613367,
+          "maks_hoyde": 1.2902943271306684,
           "utstikk": 4.0,
           "rekkverk": 16.72,
           "areal_over_05": 34.88,
@@ -77,9 +77,9 @@
         }
       ],
       "areal": 82.1498,
-      "rekkverk": 34.0361678636782,
-      "maks_hoyde": 1.3005886542613367,
-      "areal_over_05": 73.67329762282093
+      "rekkverk": 31.82,
+      "maks_hoyde": 1.2902943271306684,
+      "areal_over_05": 67.33161806656102
     },
     {
       "variant": "C",
@@ -89,37 +89,37 @@
           "navn": "venstre",
           "areal": 39.6198,
           "topp": -0.18,
-          "maks_hoyde": 0.6171996381833429,
+          "maks_hoyde": 0.45213599428162093,
           "utstikk": 6.0,
-          "rekkverk": 8.25,
-          "areal_over_05": 13.248459270998415,
-          "regel": "Søknadspliktig"
+          "rekkverk": 0.0,
+          "areal_over_05": 0.0,
+          "regel": "Inntil 0,5 m: normalt ikke søknadspliktig"
         },
         {
           "navn": "foran",
           "areal": 7.6499999999999995,
           "topp": -0.18,
-          "maks_hoyde": 0.8057683697100329,
+          "maks_hoyde": 0.8128841848550163,
           "utstikk": 1.5,
-          "rekkverk": 5.1,
-          "areal_over_05": 6.566249999999999,
+          "rekkverk": 3.8857142857142852,
+          "areal_over_05": 5.7375,
           "regel": "0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad"
         },
         {
           "navn": "bak",
           "areal": 34.88,
           "topp": -0.6599999999999999,
-          "maks_hoyde": 0.6605886542613368,
+          "maks_hoyde": 0.6502943271306685,
           "utstikk": 4.0,
-          "rekkverk": 12.219999999999999,
-          "areal_over_05": 15.882857142857146,
+          "rekkverk": 12.469999999999999,
+          "areal_over_05": 16.069714285714287,
           "regel": "0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad"
         }
       ],
       "areal": 82.1498,
-      "rekkverk": 25.57,
-      "maks_hoyde": 0.8057683697100329,
-      "areal_over_05": 35.69756641385556
+      "rekkverk": 16.355714285714285,
+      "maks_hoyde": 0.8128841848550163,
+      "areal_over_05": 21.807214285714288
     },
     {
       "variant": "D",
@@ -129,27 +129,27 @@
           "navn": "venstre",
           "areal": 39.6198,
           "topp": -0.18,
-          "maks_hoyde": 0.6171996381833429,
+          "maks_hoyde": 0.45213599428162093,
           "utstikk": 6.0,
-          "rekkverk": 8.25,
-          "areal_over_05": 13.248459270998415,
-          "regel": "Søknadspliktig"
+          "rekkverk": 0.0,
+          "areal_over_05": 0.0,
+          "regel": "Inntil 0,5 m: normalt ikke søknadspliktig"
         },
         {
           "navn": "foran",
           "areal": 7.6499999999999995,
           "topp": -0.18,
-          "maks_hoyde": 0.8057683697100329,
+          "maks_hoyde": 0.8128841848550163,
           "utstikk": 1.5,
-          "rekkverk": 6.6,
-          "areal_over_05": 6.566249999999999,
+          "rekkverk": 5.385714285714285,
+          "areal_over_05": 5.7375,
           "regel": "0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad"
         },
         {
           "navn": "repos",
           "areal": 2.16,
           "topp": -0.18,
-          "maks_hoyde": 0.9432262435713739,
+          "maks_hoyde": 0.926613121785687,
           "utstikk": 2.55,
           "rekkverk": 3.3000000000000007,
           "areal_over_05": 2.16,
@@ -157,9 +157,49 @@
         }
       ],
       "areal": 49.4298,
-      "rekkverk": 18.15,
-      "maks_hoyde": 0.9432262435713739,
-      "areal_over_05": 21.974709270998414
+      "rekkverk": 8.685714285714287,
+      "maks_hoyde": 0.926613121785687,
+      "areal_over_05": 7.8975
+    },
+    {
+      "variant": "E",
+      "ide": "Som A, men buet ytterkant bak ved kjøkkenet, der terrenget er lavest",
+      "felt": [
+        {
+          "navn": "venstre",
+          "areal": 39.6198,
+          "topp": -0.18,
+          "maks_hoyde": 0.45213599428162093,
+          "utstikk": 6.0,
+          "rekkverk": 0.0,
+          "areal_over_05": 0.0,
+          "regel": "Inntil 0,5 m: normalt ikke søknadspliktig"
+        },
+        {
+          "navn": "foran",
+          "areal": 7.6499999999999995,
+          "topp": -0.18,
+          "maks_hoyde": 0.8128841848550163,
+          "utstikk": 1.5,
+          "rekkverk": 3.8857142857142852,
+          "areal_over_05": 5.7375,
+          "regel": "0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad"
+        },
+        {
+          "navn": "bak",
+          "areal": 30.98752398901678,
+          "topp": -0.18,
+          "maks_hoyde": 1.109743787114124,
+          "utstikk": 4.0,
+          "rekkverk": 14.139835135848221,
+          "areal_over_05": 30.987523989016776,
+          "regel": "Søknadspliktig"
+        }
+      ],
+      "areal": 78.25732398901678,
+      "rekkverk": 18.025549421562506,
+      "maks_hoyde": 1.109743787114124,
+      "areal_over_05": 36.725023989016776
     }
   ],
   "sol": {

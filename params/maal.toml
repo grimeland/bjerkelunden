@@ -53,9 +53,10 @@ venstre_felt_ved_glassvegg = { verdi = 1, enhet = "ja/nei", status = "antatt", k
 
 # Terreng inntil ekte laserdata er lagt inn. Se data/README.md.
 [terreng_antatt]
-gulv_over_terreng_glassvegg = { verdi = 65,  status = "antatt", kilde = "fra bilde: ved pipegavlen ligger plattingen ca. 45 cm over berget" }
+gulv_over_terreng_glassvegg = { verdi = 60,  status = "antatt", kilde = "fra bilde: ved pipegavlen ligger plattingen 40-45 cm over berget. Naer grensen paa 50 cm, maa maales" }
 gulv_over_terreng_glassvegg_soveromsende = { verdi = 35, status = "antatt", kilde = "fra bilde: berget moeter plattingen i enden mot soveromsgavlen" }
 gulv_over_terreng_bak       = { verdi = 100, status = "antatt", kilde = "anslag fra bilder" }
+stigning_foran_per_meter    = { verdi = 0, status = "antatt", kilde = "fra bilde: berget foran glassveggen er omtrent flatt. Cm per meter, positivt = stiger ut fra hytta" }
 fall_bak_per_meter          = { verdi = 7.5, status = "antatt", kilde = "anslag, terrenget faller bak hytta" }
 
 # Snekkerbua bak hytta. Plassering og stoerrelse er anslaatt fra bilder.
@@ -70,6 +71,19 @@ rotasjon = { verdi = 25, enhet = "grader", status = "antatt", kilde = "fra bilde
 [utsnitt]
 naerbit_side = { verdi = 4000, status = "maalt", kilde = "valgt: 40 x 40 m" }
 rute         = { verdi = 25,   status = "maalt", kilde = "valgt: samme rutenett som laserdataene" }
+
+# Fra matrikkelen (Kartverket, Eiendomskart Teig, hentet 05.12.2026).
+# Eiendommen er et punktfeste. Matrikkelen har da bare et punkt og et symbol rundt det,
+# ingen oppmålt tomtegrense. Hva festet omfatter, står i festekontrakten.
+[eiendom]
+gnr = 63
+bnr = 4
+fnr = 125
+kommunenummer = 3107
+festepunkt_ost  = { verdi = 604289.0,  enhet = "m", status = "maalt", kilde = "matrikkelen, midt i symbolet for 63/4/125" }
+festepunkt_nord = { verdi = 6562702.0, enhet = "m", status = "maalt", kilde = "matrikkelen, midt i symbolet for 63/4/125" }
+symbol_areal    = { verdi = 90.4, enhet = "m2", status = "maalt", kilde = "matrikkelen. Symbol, ikke grense" }
+punkt_i_hytta   = { verdi = 1, enhet = "ja/nei", status = "antatt", kilde = "antar at festepunktet ligger midt i hytta" }
 
 [georef]
 # Foreloepig punkt fra tredjepart. Kontrolleres i norgeskart.no.

@@ -5,6 +5,7 @@
 #  - Skogen rundt vises som kulisser: fotoutklipp av furuskogen langs kanten av landbiten.
 #  - De nære trærne er en modellert stamme med en fotografert krone som alltid vender mot kamera.
 #
+# Høydene er anslått ved å sammenligne med hytta i bildene (møne ca. 3,9 m over bakken).
 # Plasseringene er anslått fra bilder, ikke målt. Mål inn de nære trærne
 # (måleliste, kapittel 7) og sett status = "maalt".
 
@@ -17,7 +18,7 @@ lave_fri_sone = 850
 min_avstand = 350        # cm mellom stammer
 
 [kulisser]
-hoyde = 1400             # cm
+hoyde = 1200             # cm
 innrykk = 60             # cm inn fra kanten av landbiten
 
 # Åpent svaberg foran glassveggen: rektangel i modellens koordinater (cm).
@@ -35,7 +36,7 @@ navn = "stor_furu_ved_pipegavl"
 type = "furu"
 x = 60
 y = -370
-hoyde = 1300
+hoyde = 900
 status = "fra_bilde"
 
 [[tre]]
@@ -43,7 +44,7 @@ navn = "torrfuru_bak"
 type = "torrfuru"
 x = 1060
 y = 150
-hoyde = 750
+hoyde = 620
 status = "fra_bilde"
 
 [[tre]]
@@ -51,7 +52,7 @@ navn = "krokfuru_bak_1"
 type = "krokfuru"
 x = 1560
 y = 620
-hoyde = 620
+hoyde = 480
 status = "fra_bilde"
 
 [[tre]]
@@ -59,7 +60,7 @@ navn = "krokfuru_bak_2"
 type = "krokfuru"
 x = 1750
 y = 20
-hoyde = 560
+hoyde = 450
 status = "fra_bilde"
 
 [[tre]]
@@ -67,7 +68,7 @@ navn = "krokfuru_bak_3"
 type = "krokfuru"
 x = 1380
 y = -1050
-hoyde = 680
+hoyde = 520
 status = "fra_bilde"
 
 [[tre]]
@@ -75,5 +76,21 @@ navn = "furu_venstre_foran"
 type = "krokfuru"
 x = -1250
 y = 1250
-hoyde = 800
+hoyde = 550
+status = "fra_bilde"
+
+[[tre]]
+navn = "furu_foran_1"
+type = "furu"
+x = -900
+y = 760
+hoyde = 950
+status = "fra_bilde"
+
+[[tre]]
+navn = "furu_foran_2"
+type = "furu"
+x = -1150
+y = -60
+hoyde = 900
 status = "fra_bilde"

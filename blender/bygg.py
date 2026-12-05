@@ -78,6 +78,7 @@ def main():
 
     # Bod, og vegetasjon lagt etter bilder. Holdes unna hytta, plattingene og siktlinjene.
     bod_poly = hytte.bygg_bod(P, colls["32_BOD"], mats, terr)
+    hytte.bygg_festepunkt(P, colls["15_EIENDOM"], mats, terr)
     V = vegetasjon.les_vegetasjon()
     vegetasjon.farg_terreng(landbit, V)
     B, L = P("hytte.bredde"), P("hytte.lengde")
@@ -106,6 +107,7 @@ def main():
             c.hide_render = c.hide_viewport = navn != tilstand
 
     colls["40_VEGETASJON"].hide_render = arg.uten_vegetasjon
+    colls["15_EIENDOM"].hide_render = True       # vises bare i planbildet
     bilder = []
     if arg.render:
         mappe = ROT / "renders"
@@ -124,6 +126,7 @@ def main():
                 vegetasjon.vend_mot(kam, plater, kulisser)
                 # Planbildet skal vise plattingen, så trærne skjules der.
                 colls["40_VEGETASJON"].hide_render = arg.uten_vegetasjon or kam.data.type == "ORTHO"
+                colls["15_EIENDOM"].hide_render = kam.data.type != "ORTHO"
                 fil = mappe / f"{tilstand}_{knavn}.jpg"
                 sc.render.filepath = str(fil)
                 bpy.ops.render.render(write_still=True)

@@ -33,6 +33,7 @@ def eksporter_web(colls, var_colls, tall, terreng, P, vegetasjon):
         "hytte": list(colls["20_HYTTE_UTE"].objects) + list(colls["32_BOD"].objects),
         "vegetasjon": list(colls["40_VEGETASJON"].objects),
         "dagens": list(colls["30_EKSISTERENDE"].objects),
+        "eiendom": list(colls["15_EIENDOM"].objects),
     }
     for navn, c in var_colls.items():
         grupper[navn] = list(c.objects)
@@ -47,6 +48,7 @@ def eksporter_web(colls, var_colls, tall, terreng, P, vegetasjon):
         "hytte": {"bredde": B, "lengde": L},
         "varianter": tall,
         "antatte_maal": len(P.alle_antatte()),
+        "eiendom": {"gnr": P("eiendom.gnr"), "bnr": P("eiendom.bnr"), "fnr": P("eiendom.fnr"), "type": "punktfeste"},
         "vegetasjon": vegetasjon,
     }
     (ut / "modell.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
