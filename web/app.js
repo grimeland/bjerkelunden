@@ -16,32 +16,41 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.NoToneMapping;        // flate, lyse farger som i en illustrasjon
 
 const scene = new THREE.Scene();
-// Bakgrunn: kveldshimmel. Dempet blågrå øverst, som glir over i rustoransje ved horisonten.
-{
-  const l = document.createElement("canvas");
-  l.width = 256; l.height = 512;
-  const g = l.getContext("2d");
-  // På mobil dekker kortene nederste del av skjermen, så horisonten løftes over dem.
-  const bunn = window.matchMedia("(max-width: 700px)").matches ? 400 : 512;
-  const himmel = g.createLinearGradient(0, 0, 0, bunn);
-  himmel.addColorStop(0.0, "#45596a");
-  himmel.addColorStop(0.3, "#667a88");
-  himmel.addColorStop(0.55, "#98a3a8");
-  himmel.addColorStop(0.74, "#c4b5a2");
-  himmel.addColorStop(0.88, "#cf9a6c");
-  himmel.addColorStop(1.0, "#b9632d");
-  g.fillStyle = himmel;
-  g.fillRect(0, 0, 256, 512);
-  // Varmere glød midt på horisonten, der sola nettopp har gått ned.
-  g.translate(128, bunn); g.scale(1, 0.55);
-  const glod = g.createRadialGradient(0, 0, 0, 0, 0, 150);
-  glod.addColorStop(0, "rgba(214, 120, 48, 0.85)");
-  glod.addColorStop(1, "rgba(214, 120, 48, 0)");
-  g.fillStyle = glod;
-  g.fillRect(-128, -300, 256, 600);
-  const t = new THREE.CanvasTexture(l);
-  t.colorSpace = THREE.SRGBColorSpace;
-  scene.background = t;
+// Bakgrunn: himmel som følger horisonten i modellen. Under horisonten er det papir,
+// ved horisonten et svakt oransje skjær, og over den lys blå himmel.
+scene.background = new THREE.Color(0xf7f4ea);
+const himmel = new THREE.Mesh(
+  new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)),
+  new THREE.ShaderMaterial({
+    depthTest: false, depthWrite: false,
+    uniforms: { frem: { value: new THREE.Vector3() }, opp: { value: new THREE.Vector3() },
+                hoyre: { value: new THREE.Vector3() }, vid: { value: new THREE.Vector2(1, 1) } },
+    vertexShader: `varying vec2 vS; void main() { vS = position.xy; gl_Position = vec4(position.xy, 1.0, 1.0); }`,
+    fragmentShader: `
+      uniform vec3 frem, opp, hoyre; uniform vec2 vid; varying vec2 vS;
+      void main() {
+        float h = normalize(frem + hoyre * vS.x * vid.x + opp * vS.y * vid.y).y;   // høyde over horisonten
+        vec3 papir = vec3(0.969, 0.957, 0.918), glod = vec3(0.976, 0.812, 0.640);
+        vec3 lys = vec3(0.820, 0.895, 0.955), blaa = vec3(0.560, 0.745, 0.915);
+        vec3 f = mix(papir, glod, smoothstep(-0.16, 0.015, h));
+        f = mix(f, lys, smoothstep(0.015, 0.20, h));
+        f = mix(f, blaa, smoothstep(0.18, 0.80, h));
+        gl_FragColor = vec4(f, 1.0);
+        #include <colorspace_fragment>
+      }`,
+  }));
+himmel.frustumCulled = false;
+himmel.renderOrder = -1000;
+scene.add(himmel);
+function oppdaterHimmel(k) {
+  const u = himmel.material.uniforms, e = k.matrixWorld.elements;
+  u.hoyre.value.set(e[0], e[1], e[2]);
+  u.opp.value.set(e[4], e[5], e[6]);
+  u.frem.value.set(-e[8], -e[9], -e[10]);
+  // Aksonometrien har ingen synsvinkel, så himmelen får en tenkt vidvinkel der.
+  const t = k.isPerspectiveCamera ? Math.tan(THREE.MathUtils.degToRad(k.fov / 2)) : 0.9;
+  const bh = renderer.domElement.width / renderer.domElement.height;
+  u.vid.value.set(t * bh, t);
 }
 // Varmt sollys og kjølig himmellys gir lune flater og blålige skygger.
 scene.add(new THREE.HemisphereLight(0xcfe4ff, 0xf1e2c2, 1.9));     // klar sommerhimmel
@@ -434,7 +443,7 @@ lastModell().then((meta) => {
   tilpass();
   document.getElementById("laster").remove();
   window.__klar = true;
-  renderer.setAnimationLoop(() => { styring.update(); renderer.render(scene, kamera); });
+  renderer.setAnimationLoop(() => { styring.update(); oppdaterHimmel(kamera); renderer.render(scene, kamera); });
 }).catch((feil) => {
   document.getElementById("laster").textContent = "Klarte ikke å laste modellen: " + feil.message;
   console.error(feil);

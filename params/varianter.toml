@@ -67,7 +67,7 @@ rett_smal = 300
 avrunding_hjorne = 150   # ytre hjørne ved forkanten, foran pipegavlen
 
 [F]
-ide = "Amfitrapp bak ned mot snekkerbua, og buet kant foran glassveggen"
+ide = "Amfitrapp rundt hjørnet bak, ned mot snekkerbua, og buet kant foran glassveggen"
 tester = "Bred trapp å sitte i, som åpner feltet bak mot terrenget og bua"
 venstre = "dagens"
 foran = "dagens"
@@ -80,6 +80,7 @@ avrunding_bak = 120      # bare hjørnet ved pipegavlen. Det andre hjørnet er t
 [F.bak_amfi]
 bredde = 520             # 6 m ville gått rett på tørrfurua bak
 inntrinn = 40            # dypere enn vanlig trapp, så det går an å sitte
+hjorne = true            # trappa går også ut fra enden ved soveromsgavlen, og møtes i et hjørne
 
 # Samme buede felt som i variant E.
 [F.venstre_bue]

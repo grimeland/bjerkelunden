@@ -106,6 +106,41 @@ def trapp(s, start, retning, bredde, z_topp, terreng, z_til=None, inntrinn=INNTR
     return (fot if n > 1 else None), n
 
 
+def amfi_hjorne(s, B, ut, L, bredde, z_topp, terreng, inn):
+    """Amfitrapp rundt det ytre hjørnet av feltet bak, mot snekkerbua.
+
+    Trinnene går ut fra ytterkanten (langs Y, 'bredde' lang) og fra enden ved soveromsgavlen
+    (langs X, hele feltets dybde), og møtes i et trappehjørne. Alle trinn har samme høyde
+    hele veien rundt, regnet fra det laveste terrenget langs foten av trappa.
+    Returnerer (fotavtrykk, antall opptrinn).
+    """
+    x0, x1, y0, y1 = B, B + ut, L - bredde, L
+    n = 1
+    while True:
+        d = (n - 1) * inn
+        fot = [(x1 + d, y0 + (y1 - y0) * k / 8) for k in range(9)]
+        fot += [(x0 + (x1 - x0) * k / 8, y1 + d) for k in range(9)] + [(x1 + d, y1 + d)]
+        z_bunn = min(float(terreng.z(*p)) for p in fot)
+        if (z_topp - z_bunn) / n <= OPPTRINN_MAKS or n > 40:
+            break
+        n += 1
+    opptrinn = (z_topp - z_bunn) / n
+    bunn = z_bunn - 0.3
+    for i in range(1, n):
+        z = z_topp - i * opptrinn
+        a, b = (i - 1) * inn, i * inn
+        s.bjelke((x1 + a, (y0 + y1) / 2), (x1 + b, (y0 + y1) / 2), y1 - y0, bunn, z)     # ut fra ytterkanten
+        s.bjelke(((x0 + x1) / 2, y1 + a), ((x0 + x1) / 2, y1 + b), x1 - x0, bunn, z)     # ut fra enden
+        s.bjelke((x1, y1 + b / 2), (x1 + b, y1 + b / 2), b, bunn, z)                     # hjørnet
+    d = (n - 1) * inn
+    fotspor = [] if n == 1 else [
+        [(x1, y0), (x1 + d, y0), (x1 + d, y1), (x1, y1)],
+        [(x0, y1), (x1, y1), (x1, y1 + d), (x0, y1 + d)],
+        [(x1, y1), (x1 + d, y1), (x1 + d, y1 + d), (x1, y1 + d)],
+    ]
+    return fotspor, n
+
+
 def _kantanalyse(felt, aapne, B, L, terreng):
     """Går langs alle kanter og finner nivåforskjellen utover."""
     for f in felt:
@@ -207,13 +242,15 @@ def bygg_variant(navn, v, P, aapninger, coll, mats, terreng):
         bak_ut = P("platting_a.felt_hoyre")
         if amfi:
             # Bred trapp på ytterkanten, i enden nærmest snekkerbua.
-            ab = amfi["bredde"] / 100
-            fot, n = trapp(trinn, (B + bak_ut, L - ab / 2), (1, 0), ab, bak_topp, terreng,
-                           inntrinn=amfi["inntrinn"] / 100)
-            if fot:
-                aapne.append(fot)
-            bak_ut += (n - 1) * amfi["inntrinn"] / 100
-            amfi_trinn = n
+            ab, inn = amfi["bredde"] / 100, amfi["inntrinn"] / 100
+            if amfi.get("hjorne"):
+                fotspor, n = amfi_hjorne(trinn, B, bak_ut, L, ab, bak_topp, terreng, inn)
+                aapne.extend(fotspor)
+            else:
+                fot, n = trapp(trinn, (B + bak_ut, L - ab / 2), (1, 0), ab, bak_topp, terreng, inntrinn=inn)
+                if fot:
+                    aapne.append(fot)
+            bak_ut += (n - 1) * inn
         if v.get("avrunding_bak"):
             polys["bak"] = avrund(polys["bak"], (1,) if amfi else (1, 2), v["avrunding_bak"] / 100)
         felt.append({"navn": "bak", "poly": polys["bak"], "topp": bak_topp, "utstikk": bak_ut})
