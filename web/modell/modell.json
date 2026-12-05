@@ -167,14 +167,14 @@
   },
   {
    "variant": "E",
-   "ide": "Som A, men buet ytterkant bak ved kjøkkenet, der terrenget er lavest",
+   "ide": "Buet kant foran glassveggen etter skissen, og lett avrundede hjørner bak",
    "felt": [
     {
      "navn": "venstre",
-     "areal": 39.6198,
+     "areal": 44.44,
      "topp": -0.18,
      "maks_hoyde": 0.45213599428162093,
-     "utstikk": 6.0,
+     "utstikk": 7.0,
      "rekkverk": 0.0,
      "areal_over_05": 0.0,
      "regel": "Inntil 0,5 m: normalt ikke søknadspliktig"
@@ -191,19 +191,19 @@
     },
     {
      "navn": "bak",
-     "areal": 30.98752398901678,
+     "areal": 34.25720383824269,
      "topp": -0.18,
-     "maks_hoyde": 1.109743787114124,
+     "maks_hoyde": 1.1226142812580922,
      "utstikk": 4.0,
-     "rekkverk": 14.139835135848221,
-     "areal_over_05": 30.987523989016776,
+     "rekkverk": 15.687934054339287,
+     "areal_over_05": 34.25720383824269,
      "regel": "Søknadspliktig"
     }
    ],
-   "areal": 78.25732398901678,
-   "rekkverk": 18.025549421562506,
-   "maks_hoyde": 1.109743787114124,
-   "areal_over_05": 36.725023989016776
+   "areal": 86.34720383824268,
+   "rekkverk": 19.573648340053573,
+   "maks_hoyde": 1.1226142812580922,
+   "areal_over_05": 39.994703838242685
   }
  ],
  "antatte_maal": 33,

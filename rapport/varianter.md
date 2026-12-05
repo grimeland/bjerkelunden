@@ -15,7 +15,7 @@ Laget automatisk av `blender/bygg.py`. Ikke rediger for hånd.
 | B | 82,1 | 1,29 | 31,8 | 67,3 |
 | C | 82,1 | 0,81 | 16,4 | 21,8 |
 | D | 49,4 | 0,93 | 8,7 | 7,9 |
-| E | 78,3 | 1,11 | 18,0 | 36,7 |
+| E | 86,3 | 1,12 | 19,6 | 40,0 |
 
 Areal over 0,5 m er den delen som regnes med i bebygd areal (BYA).
 
@@ -63,13 +63,13 @@ Redusert bak: bare repos og trapp ved kjøkkendøra
 
 ### Variant E
 
-Som A, men buet ytterkant bak ved kjøkkenet, der terrenget er lavest
+Buet kant foran glassveggen etter skissen, og lett avrundede hjørner bak
 
 | Felt | Areal (m²) | Overkant (m fra gulv) | Største høyde (m) | Ut fra vegg (m) | Rekkverk (m) | Regel |
 |---|---|---|---|---|---|---|
-| venstre | 39,6 | -0,18 | 0,45 | 6,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
+| venstre | 44,4 | -0,18 | 0,45 | 7,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
 | foran | 7,6 | -0,18 | 0,81 | 1,50 | 3,9 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
-| bak | 31,0 | -0,18 | 1,11 | 4,00 | 14,1 | Søknadspliktig |
+| bak | 34,3 | -0,18 | 1,12 | 4,00 | 15,7 | Søknadspliktig |
 
 Regelkolonnen følger de generelle reglene i plandokumentet. Lokal plan og strandsonen
 i Fredrikstad kan være strengere, og må avklares før bygging.
