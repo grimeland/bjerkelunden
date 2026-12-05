@@ -16,19 +16,29 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.NoToneMapping;        // flate, lyse farger som i en illustrasjon
 
 const scene = new THREE.Scene();
-// Bakgrunn: papir nederst som glir over i sommerblå himmel øverst.
+// Bakgrunn: kveldshimmel. Dempet blågrå øverst, som glir over i rustoransje ved horisonten.
 {
   const l = document.createElement("canvas");
-  l.width = 4; l.height = 512;
+  l.width = 256; l.height = 512;
   const g = l.getContext("2d");
-  const himmel = g.createLinearGradient(0, 0, 0, 512);
-  himmel.addColorStop(0.0, "rgba(104, 170, 232, 1)");
-  himmel.addColorStop(0.3, "rgba(150, 198, 240, 0.75)");
-  himmel.addColorStop(0.62, "rgba(190, 220, 245, 0)");
-  g.fillStyle = "#f7f4ea";                          // lyst, varmt papir
-  g.fillRect(0, 0, 4, 512);
+  // På mobil dekker kortene nederste del av skjermen, så horisonten løftes over dem.
+  const bunn = window.matchMedia("(max-width: 700px)").matches ? 400 : 512;
+  const himmel = g.createLinearGradient(0, 0, 0, bunn);
+  himmel.addColorStop(0.0, "#45596a");
+  himmel.addColorStop(0.3, "#667a88");
+  himmel.addColorStop(0.55, "#98a3a8");
+  himmel.addColorStop(0.74, "#c4b5a2");
+  himmel.addColorStop(0.88, "#cf9a6c");
+  himmel.addColorStop(1.0, "#b9632d");
   g.fillStyle = himmel;
-  g.fillRect(0, 0, 4, 512);
+  g.fillRect(0, 0, 256, 512);
+  // Varmere glød midt på horisonten, der sola nettopp har gått ned.
+  g.translate(128, bunn); g.scale(1, 0.55);
+  const glod = g.createRadialGradient(0, 0, 0, 0, 0, 150);
+  glod.addColorStop(0, "rgba(214, 120, 48, 0.85)");
+  glod.addColorStop(1, "rgba(214, 120, 48, 0)");
+  g.fillStyle = glod;
+  g.fillRect(-128, -300, 256, 600);
   const t = new THREE.CanvasTexture(l);
   t.colorSpace = THREE.SRGBColorSpace;
   scene.background = t;
