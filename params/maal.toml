@@ -103,3 +103,4 @@ lengdegrad = { verdi = 10.8255, enhet = "grader", status = "antatt", kilde = "ad
 synlig_bordbredde = { verdi = 14.5, status = "antatt", kilde = "anslag fra bilde av veggen ved vinduet, 05.12.2026" }
 listbredde        = { verdi = 9.5,  status = "antatt", kilde = "anslag fra samme bilde: sidebord ved vinduet" }
 hjornebord        = { verdi = 9.5,  status = "antatt", kilde = "anslag fra samme bilde" }
+rund_list         = { verdi = 7,    status = "antatt", kilde = "valgt: rund list rundt det runde vinduet" }

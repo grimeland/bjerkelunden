@@ -19,14 +19,38 @@ def _ut(vegg, B, L):
             "pipegavl": lambda u, o, z: (u, -o, z), "soveromsgavl": lambda u, o, z: (u, L + o, z)}[vegg]
 
 
-def _bord(s, til, u0, u1, z0, z1, ut_nede, ut_oppe):
-    """Ett bord på veggen. Tykkere nede enn oppe gir skyggekanten i liggende kledning."""
-    if u1 - u0 < 0.02 or z1 - z0 < 0.01:
+def _stykke(s, til, nede, oppe, z0, z1, ut_nede, ut_oppe):
+    """Ett stykke bord. 'nede' og 'oppe' er (fra, til) langs veggen i under- og overkant,
+    så endene kan følge takvinkelen på gavlene."""
+    if max(nede[1] - nede[0], oppe[1] - oppe[0]) < 0.01 or z1 - z0 < 0.002:
         return
     bm = s.bm
-    p = [bm.verts.new(til(u, o, z)) for u in (u0, u1) for o, z in ((-0.01, z0), (ut_nede, z0), (ut_oppe, z1), (-0.01, z1))]
+    p = [bm.verts.new(til(u, o, z)) for u_n, u_o in ((nede[0], oppe[0]), (nede[1], oppe[1]))
+         for u, o, z in ((u_n, -0.01, z0), (u_n, ut_nede, z0), (u_o, ut_oppe, z1), (u_o, -0.01, z1))]
     for a, b, c, d in ((0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)):
         bm.faces.new((p[a], p[b], p[c], p[d]))
+    s.antall += 1
+
+
+def _bord(s, til, u0, u1, z0, z1, ut_nede, ut_oppe):
+    """Ett rett bord på veggen."""
+    if u1 - u0 >= 0.02 and z1 - z0 >= 0.01:
+        _stykke(s, til, (u0, u1), (u0, u1), z0, z1, ut_nede, ut_oppe)
+
+
+def _ring(s, til, uc, zc, r_inn, r_ut, ut, n=40):
+    """Rund list rundt et rundt vindu."""
+    bm = s.bm
+    lag = []
+    for i in range(n):
+        v = 2 * math.pi * i / n
+        c, d = math.cos(v), math.sin(v)
+        lag.append([bm.verts.new(til(uc + r * c, o, zc + r * d))
+                    for r, o in ((r_inn, -0.01), (r_inn, ut), (r_ut, ut), (r_ut, -0.01))])
+    for i in range(n):
+        p, q = lag[i], lag[(i + 1) % n]
+        for k in range(4):
+            bm.faces.new((p[k], p[(k + 1) % 4], q[(k + 1) % 4], q[k]))
     s.antall += 1
 
 
@@ -41,27 +65,25 @@ def bygg_kledning(P, aapninger, coll, mats):
     hr = he + B / 2 * tan_a
     synlig = P("kledning.synlig_bordbredde")
     list_b, hjorne_b = P("kledning.listbredde"), P("kledning.hjornebord")
+    rund_list = P("kledning.rund_list")
     s, bord, skygge = geo.Samler(), geo.Samler(), geo.Samler()
-
-    def liggende(til, u0, u1, z0, z1):
-        """Ett kledningsbord, med en mørk stripe øverst der bordet over legger skygge."""
-        _bord(bord, til, u0, u1, z0, z1 - 0.022, 0.028, 0.012)
-        _bord(skygge, til, u0, u1, z1 - 0.022, z1, 0.008, 0.008)
+    kant = 0.022                                    # mørk stripe øverst på hvert bord
 
     for vegg, lengde, gavl in (("glassvegg", L, False), ("bakvegg", L, False), ("pipegavl", B, True), ("soveromsgavl", B, True)):
         til = _ut(vegg, B, L)
-        hull = []
+        hull, runde = [], []
         for å in aapninger:
             if å["vegg"] != vegg:
                 continue
             u0, b = å["fra"] / 100, å["bredde"] / 100
             z0, h = å["brystning"] / 100, å["hoyde"] / 100
-            rund = å["type"] == "rundt"
-            m = 0.0 if rund else list_b
-            vindu = z0 > 0.05 and not rund
-            hull.append((u0 - m, u0 + b + m, z0 - (0.04 if vindu else 0.0), z0 + h + m))
-            if rund:
+            if å["type"] == "rundt":
+                uc, zc, r = u0 + b / 2, z0 + h / 2, b / 2
+                runde.append((uc, zc, r + rund_list - 0.01))
+                _ring(s, til, uc, zc, r - 0.005, r + rund_list, 0.04)
                 continue
+            vindu = z0 > 0.05
+            hull.append((u0 - list_b, u0 + b + list_b, z0 - (0.04 if vindu else 0.0), z0 + h + list_b))
             # Belistning: to sidebord og ett over. Vinduer får vannbrett under.
             _bord(s, til, u0 - list_b, u0, z0, z0 + h + list_b, 0.04, 0.04)
             _bord(s, til, u0 + b, u0 + b + list_b, z0, z0 + h + list_b, 0.04, 0.04)
@@ -71,23 +93,59 @@ def bygg_kledning(P, aapninger, coll, mats):
         # Hjørnebord i begge ender av veggen.
         _bord(s, til, -0.035, hjorne_b, -gt, he, 0.035, 0.035)
         _bord(s, til, lengde - hjorne_b, lengde + 0.035, -gt, he, 0.035, 0.035)
-        # Liggende bord fra underkant gulv og opp. På gavlene følger de takvinkelen øverst.
+
+        def grenser(zz):
+            """Hvor langt bordene rekker i hver ende i høyden zz. Over raftet følger de taket."""
+            if gavl and zz > he + 1e-9:
+                halv = max((hr - zz) / tan_a, 0.0)
+                return B / 2 - halv, B / 2 + halv
+            return hjorne_b, lengde - hjorne_b
+
+        # Liggende bord fra underkant gulv og opp. Hvert bord deles i skiver der det trengs:
+        # ved raftet, og tett i tett forbi runde vinduer, så kanten mot vinduet blir rund.
         z = -gt
         topp = hr if gavl else he
         while z < topp - 0.02:
             z1 = min(z + synlig, topp)
-            a0, a1 = hjorne_b, lengde - hjorne_b
-            if gavl and z1 > he:
-                halv = max((hr - z1) / tan_a, 0)
-                a0, a1 = max(a0, B / 2 - halv), min(a1, B / 2 + halv)
-            if z >= he:
-                a0, a1 = B / 2 - max((hr - z1) / tan_a, 0), B / 2 + max((hr - z1) / tan_a, 0)
-            kutt = sorted((h0, h1) for h0, h1, hz0, hz1 in hull if hz0 < z1 - 1e-6 and hz1 > z + 1e-6)
-            u = a0
-            for h0, h1 in kutt:
-                liggende(til, u, min(h0, a1), z, z1)
-                u = max(u, h1)
-            liggende(til, u, a1, z, z1)
+            snitt = {z, z1, max(z, z1 - kant)}
+            if z < he < z1:
+                snitt.add(he)
+            for uc, zc, r in runde:
+                if zc - r < z1 and zc + r > z:
+                    k = z
+                    while k < z1:
+                        snitt.add(k)
+                        k += 0.012
+            snitt = sorted(snitt)
+            faste = sorted((h0, h1) for h0, h1, hz0, hz1 in hull if hz0 < z1 - 1e-6 and hz1 > z + 1e-6)
+            for za, zb in zip(snitt[:-1], snitt[1:]):
+                if zb - za < 0.002:
+                    continue
+                zm = (za + zb) / 2
+                (n0, n1), (o0, o1) = grenser(za + 1e-6), grenser(zb)
+                kutt = list(faste)
+                for uc, zc, r in runde:
+                    if abs(zm - zc) < r:
+                        halv = math.sqrt(r * r - (zm - zc) ** 2)
+                        kutt.append((uc - halv, uc + halv))
+                deler, u = [], min(n0, o0)
+                for h0, h1 in sorted(kutt):
+                    deler.append((u, h0))
+                    u = max(u, h1)
+                deler.append((u, max(n1, o1)))
+                i_kant = zm > z1 - kant and z1 - kant > z
+                f = lambda zz: 0.028 - 0.016 * (zz - z) / max(z1 - kant - z, 1e-6)
+                for d0, d1 in deler:
+                    nede = (max(d0, n0), min(d1, n1))
+                    oppe = (max(d0, o0), min(d1, o1))
+                    if nede[1] <= nede[0] and oppe[1] <= oppe[0]:
+                        continue
+                    nede = nede if nede[1] > nede[0] else (oppe[0], oppe[0]) if d0 >= o0 else (oppe[1], oppe[1])
+                    oppe = oppe if oppe[1] > oppe[0] else ((nede[0] + nede[1]) / 2,) * 2
+                    if i_kant:
+                        _stykke(skygge, til, nede, oppe, za, zb, 0.008, 0.008)
+                    else:
+                        _stykke(bord, til, nede, oppe, za, zb, f(za), f(zb))
             z = z1
     s.ferdig("Listverk", coll, mats["kledning_bord"])
     bord.ferdig("Kledning", coll, mats["kledning_bord"])
