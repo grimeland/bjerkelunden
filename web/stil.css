@@ -33,11 +33,6 @@ body {
 h1 { font-size: 26px; font-weight: 500; margin: 0 0 22px; letter-spacing: -0.01em; }
 h2 { font-size: 13px; font-weight: 500; margin: 22px 0 10px; }
 .intro { font-size: 14px; line-height: 1.45; color: var(--dempet); margin: 0; }
-.varsel {
-  font-size: 12.5px; line-height: 1.4; margin: 14px 0 0; padding: 10px 12px;
-  background: #fff6dc; border-radius: 12px; color: #5c4a10;
-}
-.varsel:empty { display: none; }
 
 #kort { display: flex; flex-direction: column; gap: 12px; }
 .kort {
@@ -110,7 +105,6 @@ h2 { font-size: 13px; font-weight: 500; margin: 22px 0 10px; }
     border-radius: 22px 22px 0 0; overflow: visible;
   }
   #panel h1, #panel h2, .intro { display: none; }
-  .varsel { margin: 0 0 10px; padding: 7px 10px; font-size: 11.5px; }
   #kort { flex-direction: row; gap: 10px; overflow-x: auto; padding: 2px; scroll-snap-type: x proximity; }
   .kort { flex: 0 0 132px; scroll-snap-align: start; border-radius: 14px; }
   .kort img { aspect-ratio: 4 / 3; }
