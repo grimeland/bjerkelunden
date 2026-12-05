@@ -9,6 +9,7 @@
 # bak = "repos" er bare et repos med trapp ved kjøkkendøra.
 # avrunding_bak = radius i cm på de to ytre hjørnene av feltet bak.
 # bak_amfi = bred trapp med dype trinn fra feltet bak og ned til terrenget, se variant F.
+# bak_trapp_ende = vanlig trapp fra enden av feltet bak, ved soveromsgavlen, se variant G.
 # venstre_bue = feltet foran glassveggen med S-buet ytterkant, se variant E.
 
 [A]
@@ -90,3 +91,18 @@ rett_bred = 400
 dybde_smal = 260
 rett_smal = 300
 avrunding_hjorne = 150
+
+# Mammas forslag 05.12.2026: trapp opp fra stien til plattingen foran hoveddøra.
+# Hoveddøra er kjøkkendøra bak, og stien kommer inn mot soveromsgavlen (Erlend).
+[G]
+ide = "Mammas forslag: trapp opp fra stien til plattingen foran hoveddøra bak"
+tester = "Egen adkomst fra stien, uten å gå rundt hytta"
+venstre = "dagens"
+foran = "dagens"
+bak = "felt"
+bak_nivaa = "dagens"
+
+# Mål i cm. Bredde og plassering er valgt som utgangspunkt, ikke målt.
+[G.bak_trapp_ende]
+bredde = 160
+fra_vegg = 40            # avstand fra bakveggen til trappas nærmeste kant
