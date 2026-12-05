@@ -328,6 +328,12 @@ const FLAK = {
       .map(([id, t]) => valgknapp(t, false, () => settUtsyn(id))));
   },
 };
+// Mobil: verktøyene ligger i en meny øverst.
+const meny = document.getElementById("meny");
+meny.addEventListener("click", () => {
+  const paa = document.getElementById("verktoy").classList.toggle("aapen");
+  meny.setAttribute("aria-expanded", paa);
+});
 let aapent = null;
 document.querySelectorAll("#knapper button").forEach((b) => b.addEventListener("click", () => {
   aapent = aapent === b.dataset.flak ? null : b.dataset.flak;
@@ -339,17 +345,22 @@ document.querySelectorAll("#knapper button").forEach((b) => b.addEventListener("
 // ---------- kjør ----------
 function tilpass() {
   const b = window.innerWidth, h = window.innerHeight;
+  const mobil = b <= 820;
   renderer.setSize(b, h, false);
   persp.aspect = b / h;
-  // Flytter bildet til høyre for panelet på brede skjermer.
-  for (const k of [persp, akso]) { if (b > 820) k.setViewOffset(b + 344, h, 0, 0, b, h); else k.clearViewOffset(); }
+  // Bred skjerm: bildet flyttes til høyre for panelet. Mobil: det løftes over raden med alternativer.
+  const nede = mobil ? Math.min(210, h * 0.3) : 0;
+  for (const k of [persp, akso]) {
+    if (mobil) k.setViewOffset(b, h + nede, 0, nede, b, h); else k.setViewOffset(b + 344, h, 0, 0, b, h);
+  }
   persp.updateProjectionMatrix();
   const halv = 5.2;
   Object.assign(orto, { left: -halv * b / h, right: halv * b / h, top: halv, bottom: -halv });
   orto.updateProjectionMatrix();
-  const ha = (akso.userData.halv || 22.5) * (b < 820 ? 1.5 : 1);
-  const bredde = (b > 820 ? b + 344 : b) / h;
-  Object.assign(akso, { left: -ha * bredde, right: ha * bredde, top: ha, bottom: -ha });
+  // På mobil vises et utsnitt rundt hytta. Hele landbiten får ikke plass i høydeformat.
+  const fullB = mobil ? b : b + 344, fullH = h + nede;
+  const ha = mobil ? Math.max(12, 13 / (fullB / fullH)) : (akso.userData.halv || 22.5);
+  Object.assign(akso, { left: -ha * fullB / fullH, right: ha * fullB / fullH, top: ha, bottom: -ha });
   akso.updateProjectionMatrix();
 }
 window.addEventListener("resize", tilpass);

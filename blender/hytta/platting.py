@@ -67,6 +67,8 @@ def buet_felt(P, b, ledd=24):
         u = a * p0[0] + c * p1[0] + d * p2[0] + e * p3[0]
         v = a * p0[1] + c * p1[1] + d * p2[1] + e * p3[1]
         poly.append((-v, y0 + u))
+    if b.get("avrunding_hjorne"):
+        poly = avrund(poly, (0,), b["avrunding_hjorne"] / 100)
     return poly, bred
 
 

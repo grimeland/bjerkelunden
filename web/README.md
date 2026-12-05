@@ -11,6 +11,10 @@ Statisk side som viser modellen i nettleseren. Ingen byggesteg.
 
 Nettvisningen er en illustrasjon, ikke et fotorealistisk bilde: aksonometri uten perspektiv, varmt papir som bakgrunn, lys pastell i terrenget, friske sommerfarger, klart ettermiddagslys, høydekurver hver 25 cm og en målestokk på 5 m. Landbiten har en tykk sokkel, og trærne er enkle, modellerte furuer.
 
+## Mobil
+
+På smale skjermer ligger verktøyene i en meny øverst til høyre, og alternativene som en rad nederst. Bildet viser da et utsnitt rundt hytta, ikke hele landbiten.
+
 ## Oppdater modellen
 
 ```
