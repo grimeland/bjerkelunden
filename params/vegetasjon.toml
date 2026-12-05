@@ -23,7 +23,7 @@ y_min = -900
 y_max = 1500
 overgang = 350           # cm myk overgang til lyng
 
-# type: furu | krokfuru | torrfuru
+# type: furu | krokfuru | bonsaifuru | torrfuru
 # x og y i cm fra hjørnet glassvegg/pipegavl.
 [[tre]]
 navn = "stor_furu_ved_pipegavl"
@@ -89,12 +89,12 @@ y = -60
 hoyde = 900
 status = "fra_bilde"
 
-# Står i bøyen på variant E, bak furu_foran_2 sett fra standardvinkelen.
-# Plassert etter Erlends strek på skjermbilde 05.12. Høyden er anslått.
+# Står ut for bøyen på variant E. Lav og bred, med svingt stamme og flate barputer,
+# som en stor bonsai (Erlend 05.12). Plassering og høyde er anslått, ikke målt.
 [[tre]]
 navn = "furu_i_boyen"
-type = "furu"
-x = -420
-y = 560
-hoyde = 650
+type = "bonsaifuru"
+x = -650
+y = 640
+hoyde = 520
 status = "fra_bilde"

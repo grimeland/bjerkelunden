@@ -29,7 +29,7 @@ over_mone            = { verdi = 70,  status = "antatt", kilde = "anslag" }
 
 [dagens_platting]
 bredde            = { verdi = 234, status = "maalt",  kilde = "skisse" }
-lengde            = { verdi = 870, status = "antatt", kilde = "fra bilde: gaar langs hele glassveggen og ca. 1,5 m forbi soveromsgavlen. Maalet 520 paa skissen passer ikke" }
+lengde            = { verdi = 722, status = "antatt", kilde = "Erlend 05.12.2026: stikker ikke ut forbi soveromsgavlen. Slutter ved hjoernet, ikke maalt" }
 start_fra_pipegavl = { verdi = 0,  status = "antatt", kilde = "fra bilde: starter omtrent ved hjoernet mot pipegavlen" }
 gulv_til_overkant = { verdi = 18,  status = "antatt", kilde = "ett trinn ned fra gulvet" }
 

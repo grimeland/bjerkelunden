@@ -204,6 +204,46 @@
    "rekkverk": 19.573648340053573,
    "maks_hoyde": 1.1226142812580922,
    "areal_over_05": 39.994703838242685
+  },
+  {
+   "variant": "F",
+   "ide": "Amfitrapp bak ned mot snekkerbua, og buet kant foran glassveggen",
+   "felt": [
+    {
+     "navn": "venstre",
+     "areal": 43.953440498627096,
+     "topp": -0.18,
+     "maks_hoyde": 0.45213599428162093,
+     "utstikk": 7.0,
+     "rekkverk": 0.0,
+     "areal_over_05": 0.0,
+     "regel": "Inntil 0,5 m: normalt ikke søknadspliktig"
+    },
+    {
+     "navn": "foran",
+     "areal": 7.6499999999999995,
+     "topp": -0.18,
+     "maks_hoyde": 0.8128841848550163,
+     "utstikk": 1.5,
+     "rekkverk": 3.8857142857142852,
+     "areal_over_05": 5.7375,
+     "regel": "0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad"
+    },
+    {
+     "navn": "bak",
+     "areal": 34.56860191912134,
+     "topp": -0.18,
+     "maks_hoyde": 1.130315601649853,
+     "utstikk": 6.4,
+     "rekkverk": 11.109773478782548,
+     "areal_over_05": 34.56860191912134,
+     "regel": "Søknadspliktig"
+    }
+   ],
+   "areal": 86.17204241774843,
+   "rekkverk": 14.995487764496833,
+   "maks_hoyde": 1.130315601649853,
+   "areal_over_05": 40.30610191912134
   }
  ],
  "antatte_maal": 33,

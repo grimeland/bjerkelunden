@@ -72,7 +72,7 @@ def buet_felt(P, b, ledd=24):
     return poly, bred
 
 
-def trapp(s, start, retning, bredde, z_topp, terreng, z_til=None):
+def trapp(s, start, retning, bredde, z_topp, terreng, z_til=None, inntrinn=INNTRINN):
     """Trinn fra z_topp og ned. Ned til terreng hvis z_til ikke er gitt.
 
     Returnerer (fotavtrykk, antall opptrinn).
@@ -81,7 +81,7 @@ def trapp(s, start, retning, bredde, z_topp, terreng, z_til=None):
     if z_til is None:
         n = 1
         while True:
-            ende = (start[0] + dx * (n - 1) * INNTRINN, start[1] + dy * (n - 1) * INNTRINN)
+            ende = (start[0] + dx * (n - 1) * inntrinn, start[1] + dy * (n - 1) * inntrinn)
             z_bunn = float(terreng.z(*ende))
             if (z_topp - z_bunn) / n <= OPPTRINN_MAKS or n > 40:
                 break
@@ -93,10 +93,10 @@ def trapp(s, start, retning, bredde, z_topp, terreng, z_til=None):
         bunn_boks = z_til
     opptrinn = (z_topp - z_bunn) / n
     for i in range(1, n):
-        p0 = (start[0] + dx * (i - 1) * INNTRINN, start[1] + dy * (i - 1) * INNTRINN)
-        p1 = (start[0] + dx * i * INNTRINN, start[1] + dy * i * INNTRINN)
+        p0 = (start[0] + dx * (i - 1) * inntrinn, start[1] + dy * (i - 1) * inntrinn)
+        p1 = (start[0] + dx * i * inntrinn, start[1] + dy * i * inntrinn)
         s.bjelke(p0, p1, bredde, bunn_boks, z_topp - i * opptrinn)
-    lengde = (n - 1) * INNTRINN
+    lengde = (n - 1) * inntrinn
     nx, ny = -dy * bredde / 2, dx * bredde / 2
     ende = (start[0] + dx * lengde, start[1] + dy * lengde)
     fot = [(start[0] - nx, start[1] - ny), (ende[0] - nx, ende[1] - ny),
@@ -203,10 +203,20 @@ def bygg_variant(navn, v, P, aapninger, coll, mats, terreng):
     aapne = []
     bak_topp = nivaa(v["bak_nivaa"], P)
     if v["bak"] == "felt":
+        amfi = v.get("bak_amfi")
+        bak_ut = P("platting_a.felt_hoyre")
+        if amfi:
+            # Bred trapp på ytterkanten, i enden nærmest snekkerbua.
+            ab = amfi["bredde"] / 100
+            fot, n = trapp(trinn, (B + bak_ut, L - ab / 2), (1, 0), ab, bak_topp, terreng,
+                           inntrinn=amfi["inntrinn"] / 100)
+            if fot:
+                aapne.append(fot)
+            bak_ut += (n - 1) * amfi["inntrinn"] / 100
+            amfi_trinn = n
         if v.get("avrunding_bak"):
-            polys["bak"] = avrund(polys["bak"], (1, 2), v["avrunding_bak"] / 100)
-        felt.append({"navn": "bak", "poly": polys["bak"], "topp": bak_topp,
-                     "utstikk": P("platting_a.felt_hoyre")})
+            polys["bak"] = avrund(polys["bak"], (1,) if amfi else (1, 2), v["avrunding_bak"] / 100)
+        felt.append({"navn": "bak", "poly": polys["bak"], "topp": bak_topp, "utstikk": bak_ut})
         # Trinn fra kjøkkendøra og fra feltet foran, hvis bak ligger lavere.
         trapp(trinn, (B, dor_midt), (1, 0), 1.0, 0.0, terreng, z_til=bak_topp)
         foran_topp = felt[1]["topp"]

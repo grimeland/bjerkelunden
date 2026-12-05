@@ -35,12 +35,12 @@ hoyde = 210
 type = "dor"
 
 [[aapning]]
-navn = "hoyt_vindu_over_benk"
+navn = "hoyt_vindu_over_benk"   # Erlend 05.12: nesten kvadratisk, litt høyere enn bredt. Målene er anslått
 vegg = "pipegavl"
-fra = 50
-bredde = 150
-brystning = 150
-hoyde = 50
+fra = 70
+bredde = 110
+brystning = 80
+hoyde = 120
 type = "vindu"
 
 [[aapning]]
@@ -80,13 +80,13 @@ hoyde = 110
 type = "tofloyet"
 
 [[aapning]]
-navn = "badevindu"
+navn = "badevindu"          # Erlend 05.12: samme vindu som soveromsvinduet. Speilet plassering er anslått
 vegg = "soveromsgavl"
-fra = 380
-bredde = 50
-brystning = 140
-hoyde = 50
-type = "vindu"
+fra = 310
+bredde = 120
+brystning = 90
+hoyde = 110
+type = "tofloyet"
 
 [[aapning]]
 navn = "hemsvindu"

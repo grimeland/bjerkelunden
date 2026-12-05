@@ -8,6 +8,7 @@
 # bak = "felt" er hele feltet på 400 x 872 bak hytta.
 # bak = "repos" er bare et repos med trapp ved kjøkkendøra.
 # avrunding_bak = radius i cm på de to ytre hjørnene av feltet bak.
+# bak_amfi = bred trapp med dype trinn fra feltet bak og ned til terrenget, se variant F.
 # venstre_bue = feltet foran glassveggen med S-buet ytterkant, se variant E.
 
 [A]
@@ -64,3 +65,27 @@ rett_bred = 400
 dybde_smal = 260
 rett_smal = 300
 avrunding_hjorne = 150   # ytre hjørne ved forkanten, foran pipegavlen
+
+[F]
+ide = "Amfitrapp bak ned mot snekkerbua, og buet kant foran glassveggen"
+tester = "Bred trapp å sitte i, som åpner feltet bak mot terrenget og bua"
+venstre = "dagens"
+foran = "dagens"
+bak = "felt"
+bak_nivaa = "dagens"
+avrunding_bak = 120      # bare hjørnet ved pipegavlen. Det andre hjørnet er trapp
+
+# Trappa ligger på ytterkanten av feltet bak, i enden nærmest snekkerbua. Mål i cm.
+# Bredde og trinndybde er valgt som utgangspunkt, ikke hentet fra skisse.
+[F.bak_amfi]
+bredde = 520             # 6 m ville gått rett på tørrfurua bak
+inntrinn = 40            # dypere enn vanlig trapp, så det går an å sitte
+
+# Samme buede felt som i variant E.
+[F.venstre_bue]
+lengde = 880
+dybde_bred = 700
+rett_bred = 400
+dybde_smal = 260
+rett_smal = 300
+avrunding_hjorne = 150
