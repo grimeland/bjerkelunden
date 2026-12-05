@@ -4,6 +4,7 @@ import math
 import numpy as np
 
 from . import geo
+from . import mobler
 from .params import nivaa
 
 OPPTRINN_MAKS = 0.185
@@ -313,4 +314,5 @@ def bygg_variant(navn, v, P, aapninger, coll, mats, terreng):
     rekk.ferdig(f"{navn}_rekkverk", coll, mats["rekkverk"])
     stolper.ferdig(f"{navn}_stolper", coll, mats["pilar"])
     trinn.ferdig(f"{navn}_trinn", coll, mats["terrasse_ny"])
+    tall["mobler"] = mobler.bygg(navn, felt, B, coll, mats)
     return tall
