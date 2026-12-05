@@ -8,12 +8,12 @@
 # type:  dor | dobbel_dor | vindu | tofloyet | rundt
 
 [[aapning]]
-navn = "fast_vindu_stue"
+navn = "fast_vindu_stue"     # Erlend 05.12: like høyt som verandadøra
 vegg = "glassvegg"
 fra = 132
 bredde = 128
-brystning = 25
-hoyde = 185
+brystning = 0
+hoyde = 210
 type = "vindu"
 
 [[aapning]]

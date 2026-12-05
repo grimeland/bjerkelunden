@@ -8,6 +8,9 @@ COLLECTIONS = [
 
 # navn: (farge RGB, ruhet, ekstra)
 MATERIALER = {
+    "kledning_bord":    ((0.050, 0.050, 0.055), 0.6, {}),
+    "kledning_skygge":  ((0.006, 0.006, 0.007), 0.9, {}),
+    "takrenne":         ((0.045, 0.045, 0.050), 0.5, {}),
     "mobel_tre":        ((0.36, 0.25, 0.16), 0.7, {}),
     "mobel_pute":       ((0.90, 0.88, 0.82), 0.9, {}),
     "kledning_svart":   ((0.025, 0.025, 0.028), 0.75, {}),

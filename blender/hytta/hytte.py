@@ -13,6 +13,87 @@ def _vegg_boks(navn, vegg, u0, u1, z0, z1, dybde, B, L, t, coll, mat, senter=Non
     return geo.boks(navn, u0, u1, c - dybde / 2, c + dybde / 2, z0, z1, coll, mat)
 
 
+def _ut(vegg, B, L):
+    """Funksjon som gjør (u langs veggen, ut fra veggen, z) om til (x, y, z)."""
+    return {"glassvegg": lambda u, o, z: (-o, u, z), "bakvegg": lambda u, o, z: (B + o, u, z),
+            "pipegavl": lambda u, o, z: (u, -o, z), "soveromsgavl": lambda u, o, z: (u, L + o, z)}[vegg]
+
+
+def _bord(s, til, u0, u1, z0, z1, ut_nede, ut_oppe):
+    """Ett bord på veggen. Tykkere nede enn oppe gir skyggekanten i liggende kledning."""
+    if u1 - u0 < 0.02 or z1 - z0 < 0.01:
+        return
+    bm = s.bm
+    p = [bm.verts.new(til(u, o, z)) for u in (u0, u1) for o, z in ((-0.01, z0), (ut_nede, z0), (ut_oppe, z1), (-0.01, z1))]
+    for a, b, c, d in ((0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)):
+        bm.faces.new((p[a], p[b], p[c], p[d]))
+    s.antall += 1
+
+
+def bygg_kledning(P, aapninger, coll, mats):
+    """Liggende, overlappende kledning, hjørnebord, og belistning med vannbrett rundt vinduene.
+
+    Bordbredde og listmål er lest av bilde, ikke målt.
+    """
+    B, L = P("hytte.bredde"), P("hytte.lengde")
+    gt, he = P("hytte.gulvtykkelse"), P("hytte.hoyde_gulv_til_raft")
+    tan_a = math.tan(math.radians(P("hytte.takvinkel")))
+    hr = he + B / 2 * tan_a
+    synlig = P("kledning.synlig_bordbredde")
+    list_b, hjorne_b = P("kledning.listbredde"), P("kledning.hjornebord")
+    s, bord, skygge = geo.Samler(), geo.Samler(), geo.Samler()
+
+    def liggende(til, u0, u1, z0, z1):
+        """Ett kledningsbord, med en mørk stripe øverst der bordet over legger skygge."""
+        _bord(bord, til, u0, u1, z0, z1 - 0.022, 0.028, 0.012)
+        _bord(skygge, til, u0, u1, z1 - 0.022, z1, 0.008, 0.008)
+
+    for vegg, lengde, gavl in (("glassvegg", L, False), ("bakvegg", L, False), ("pipegavl", B, True), ("soveromsgavl", B, True)):
+        til = _ut(vegg, B, L)
+        hull = []
+        for å in aapninger:
+            if å["vegg"] != vegg:
+                continue
+            u0, b = å["fra"] / 100, å["bredde"] / 100
+            z0, h = å["brystning"] / 100, å["hoyde"] / 100
+            rund = å["type"] == "rundt"
+            m = 0.0 if rund else list_b
+            vindu = z0 > 0.05 and not rund
+            hull.append((u0 - m, u0 + b + m, z0 - (0.04 if vindu else 0.0), z0 + h + m))
+            if rund:
+                continue
+            # Belistning: to sidebord og ett over. Vinduer får vannbrett under.
+            _bord(s, til, u0 - list_b, u0, z0, z0 + h + list_b, 0.04, 0.04)
+            _bord(s, til, u0 + b, u0 + b + list_b, z0, z0 + h + list_b, 0.04, 0.04)
+            _bord(s, til, u0, u0 + b, z0 + h, z0 + h + list_b, 0.04, 0.04)
+            if vindu:
+                _bord(s, til, u0 - list_b - 0.03, u0 + b + list_b + 0.03, z0 - 0.04, z0, 0.085, 0.06)
+        # Hjørnebord i begge ender av veggen.
+        _bord(s, til, -0.035, hjorne_b, -gt, he, 0.035, 0.035)
+        _bord(s, til, lengde - hjorne_b, lengde + 0.035, -gt, he, 0.035, 0.035)
+        # Liggende bord fra underkant gulv og opp. På gavlene følger de takvinkelen øverst.
+        z = -gt
+        topp = hr if gavl else he
+        while z < topp - 0.02:
+            z1 = min(z + synlig, topp)
+            a0, a1 = hjorne_b, lengde - hjorne_b
+            if gavl and z1 > he:
+                halv = max((hr - z1) / tan_a, 0)
+                a0, a1 = max(a0, B / 2 - halv), min(a1, B / 2 + halv)
+            if z >= he:
+                a0, a1 = B / 2 - max((hr - z1) / tan_a, 0), B / 2 + max((hr - z1) / tan_a, 0)
+            kutt = sorted((h0, h1) for h0, h1, hz0, hz1 in hull if hz0 < z1 - 1e-6 and hz1 > z + 1e-6)
+            u = a0
+            for h0, h1 in kutt:
+                liggende(til, u, min(h0, a1), z, z1)
+                u = max(u, h1)
+            liggende(til, u, a1, z, z1)
+            z = z1
+    s.ferdig("Listverk", coll, mats["kledning_bord"])
+    bord.ferdig("Kledning", coll, mats["kledning_bord"])
+    skygge.ferdig("Kledning_skygge", coll, mats["kledning_skygge"])
+
+
 def bygg_hytte(P, aapninger, colls, mats, terreng):
     B, L = P("hytte.bredde"), P("hytte.lengde")
     t, gt = P("hytte.veggtykkelse"), P("hytte.gulvtykkelse")
@@ -56,11 +137,25 @@ def bygg_hytte(P, aapninger, colls, mats, terreng):
         if å["type"] in ("dobbel_dor", "tofloyet"):
             v(f"Karm_{navn}_midt", u0 + b / 2 - k / 2, u0 + b / 2 + k / 2, z0, z0 + h, 0.10, mats["karm_hvit"])
 
+    bygg_kledning(P, aapninger, ute, mats)
+
     # Saltak med møne på langs.
     o, og, tt = P("hytte.takutstikk_langside"), P("hytte.takutstikk_gavl"), P("hytte.taktykkelse")
     e = he - o * math.tan(a)
     geo.prisme_xz("Tak", [(-o, e), (B / 2, hr), (B + o, e), (B + o, e + tt), (B / 2, hr + tt), (-o, e + tt)],
                   -og, L + og, ute, mats["takpapp"])
+
+    # Takrenner langs begge langsider, med nedløp i enden mot soveromsgavlen.
+    # Plasseringen av nedløpene er antatt.
+    r = geo.Samler()
+    for fortegn, x_vegg in ((-1, 0.0), (1, B)):
+        xr = x_vegg + fortegn * (o + 0.05)                       # midt i renna
+        r.bjelke((xr, -og), (xr, L + og), 0.12, e - 0.10, e)
+        yn = L - 0.12
+        xn = x_vegg + fortegn * 0.07
+        r.bjelke((xr, yn), (xn, yn), 0.07, e - 0.17, e - 0.10)
+        r.stolpe((xn, yn), 0.07, float(terreng.z(xn, yn)) + 0.15, e - 0.10)
+    r.ferdig("Takrenner", ute, mats["takrenne"])
 
     # Pipe utvendig på gavlen.
     px0 = P("pipe.fra_hjorne_glassvegg")

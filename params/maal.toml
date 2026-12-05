@@ -96,3 +96,10 @@ gulv_nn2000 = { verdi = 0, enhet = "m", status = "antatt", kilde = "0 = ukjent. 
 rotasjon = { verdi = 0, enhet = "grader", status = "antatt", kilde = "leses av ortofoto" }
 breddegrad = { verdi = 59.1906, enhet = "grader", status = "antatt", kilde = "adressepunkt" }
 lengdegrad = { verdi = 10.8255, enhet = "grader", status = "antatt", kilde = "adressepunkt" }
+
+
+# Utvendig kledning: liggende, overlappende bord, med hjørnebord og belistning rundt vinduene.
+[kledning]
+synlig_bordbredde = { verdi = 14.5, status = "antatt", kilde = "anslag fra bilde av veggen ved vinduet, 05.12.2026" }
+listbredde        = { verdi = 9.5,  status = "antatt", kilde = "anslag fra samme bilde: sidebord ved vinduet" }
+hjornebord        = { verdi = 9.5,  status = "antatt", kilde = "anslag fra samme bilde" }
