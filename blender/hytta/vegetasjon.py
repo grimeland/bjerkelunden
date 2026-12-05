@@ -402,6 +402,26 @@ def bakkemateriale():
     return m
 
 
+def stier(V):
+    """Stiene som (glattet midtlinje i meter, bredde i meter)."""
+    ut = []
+    for st in V.get("sti", []):
+        pkt = _glatt([Vector((x / 100, y / 100, 0)) for x, y in st["punkter"]], deler=6)
+        ut.append((np.array([(p.x, p.y) for p in pkt]), st["bredde"] / 100))
+    return ut
+
+
+def avstand_til_sti(x, y, linje):
+    """Korteste avstand fra punktene (x, y) til en brutt linje."""
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    best = np.full(x.shape, np.inf)
+    for (ax, ay), (bx, by) in zip(linje[:-1], linje[1:]):
+        dx, dy = bx - ax, by - ay
+        t = np.clip(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy + 1e-9), 0, 1)
+        best = np.minimum(best, np.hypot(x - ax - t * dx, y - ay - t * dy))
+    return best
+
+
 def farg_terreng(landbit, V):
     """Legger lyngmasken på terrenget som fargeattributt og bytter materiale."""
     me = landbit.data
@@ -437,6 +457,13 @@ def farg_terreng(landbit, V):
     lyng = lyng * (1 - 0.22 * flekk[:, None]) + np.outer(0.22 * flekk, (0.78, 0.62, 0.72))     # et drag av lyngrosa
     w = np.clip((f - 0.25) / 0.5, 0, 1)[:, None]
     rgb = foran * (1 - w) + lyng * w
+    # Stier: et lyst, varmt tråkk med myk og litt ujevn kant.
+    traakk = np.array((0.74, 0.63, 0.47))
+    for linje, bredde in stier(V):
+        d = avstand_til_sti(x, y, linje) + (fin - 0.5) * 0.25
+        s_ = np.clip(1 - (d - bredde * 0.35) / (bredde * 0.65), 0, 1)
+        s_ = (s_ * s_ * (3 - 2 * s_))[:, None] * 0.85
+        rgb = rgb * (1 - s_) + traakk * s_
     sider = co[:, 2] < co[:, 2].min() + 1e-6
     farge = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
     farge.data.foreach_set("color", np.column_stack([rgb, np.ones(n)]).ravel())
@@ -489,6 +516,7 @@ def bygg_vegetasjon(P, V, coll, terreng, fotavtrykk, sperrer, siktlinjer):
 
     bm = bmesh.new()
     ror = Stammer()
+    stilinjer = stier(V)
     stammer = []
     antall = {"fra_bilde": 0}
     for t in V.get("tre", []):
@@ -505,6 +533,8 @@ def bygg_vegetasjon(P, V, coll, terreng, fotavtrykk, sperrer, siktlinjer):
             if avstand(x, y) < fri or sperret(x, y, 1.5) or i_sikt(x, y) or not vilkar(x, y):
                 continue
             if any(math.hypot(x - a, y - b) < S["min_avstand"] / 100 for a, b in stammer):
+                continue
+            if any(float(avstand_til_sti(x, y, linje)) < 1.3 for linje, _ in stilinjer):
                 continue
             _tre(bm, ror, type_, x, y, float(terreng.z(x, y)), rng.uniform(hoyde_min, hoyde_maks), rng)
             stammer.append((x, y))
