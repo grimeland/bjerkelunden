@@ -88,3 +88,13 @@ x = -1150
 y = -60
 hoyde = 900
 status = "fra_bilde"
+
+# Står i bøyen på variant E, bak furu_foran_2 sett fra standardvinkelen.
+# Plassert etter Erlends strek på skjermbilde 05.12. Høyden er anslått.
+[[tre]]
+navn = "furu_i_boyen"
+type = "furu"
+x = -420
+y = 560
+hoyde = 650
+status = "fra_bilde"
