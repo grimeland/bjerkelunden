@@ -108,56 +108,61 @@ BARK, RODBARK, BAR_LYS, BAR_MORK, TORRVED = range(5)
 def _furu(bm, x, y, z, hoyde, rng, kyst=False):
     """Furu (Pinus sylvestris), forenklet etter hvordan treet faktisk er bygget.
 
-    - Stammen er bar langt opp. Barken er grå og grov nederst og rødoransje og tynn øverst.
-    - Kronen er åpen og flat på toppen. Noen få kraftige greiner går ut og litt opp.
-    - Barnålene sitter i tette, flate puter ytterst på greinene, i mørk blågrønn farge.
-    - Under kronen står det igjen tørre greinstumper.
-    Kystfuru (kyst=True) er lavere og vridd, med bred og lav krone.
+    - Stammen er bar de nederste 40 prosentene. Barken er mørk grå og grov nederst,
+      og går over i tynn, oransje bark høyere opp og ut på greinene.
+    - Kronen er høy og tett, bredest litt under midten og smalere mot toppen.
+    - Greinene sitter i kranser. De nederste henger litt, de øverste peker oppover.
+    - Barnålene sitter i mørkegrønne dusker langs den ytre halvdelen av hver grein.
+    Kystfuru (kyst=True) er lavere og vridd, med lavere og bredere krone.
     """
-    krok = rng.uniform(0.05, 0.09) if kyst else rng.uniform(0.012, 0.03)
-    sti = _sti(x, y, z, hoyde * 0.93, krok, rng, ledd=6)
-    r0 = (0.013 if kyst else 0.010) * hoyde + rng.uniform(0.05, 0.08)
-    skifte = rng.uniform(0.38, 0.5)
-    _stamme(bm, sti, r0, r0 * 0.32, skifte, BARK, RODBARK)
+    krok = rng.uniform(0.05, 0.09) if kyst else rng.uniform(0.008, 0.02)
+    sti = _sti(x, y, z, hoyde * 0.96, krok, rng, ledd=6)
+    r0 = (0.014 if kyst else 0.011) * hoyde + rng.uniform(0.05, 0.08)
+    skifte = rng.uniform(0.30, 0.38)                           # her går grå bark over i oransje
+    _stamme(bm, sti, r0, r0 * 0.28, skifte, BARK, RODBARK)
 
-    start = rng.uniform(0.42, 0.52) if kyst else rng.uniform(0.55, 0.66)
-    spenn = (0.30 if kyst else 0.19) * hoyde                    # hvor langt de nederste greinene rekker
-    antall = rng.randint(4, 6) if kyst else rng.randint(5, 7)
+    start = rng.uniform(0.34, 0.42) if kyst else rng.uniform(0.40, 0.48)
+    bredest = (0.26 if kyst else 0.21) * hoyde                 # lengste grein
+    antall = rng.randint(8, 10) if kyst else rng.randint(11, 14)
     v = rng.uniform(0, 2 * math.pi)
     for i in range(antall):
         andel = i / (antall - 1)                                # 0 = nederst i kronen, 1 = øverst
-        t = start + (0.95 - start) * andel ** 0.9
+        t = start + (0.97 - start) * andel
         feste = _langs(sti, t)
-        v += 2.4 + rng.uniform(-0.6, 0.6)                       # greinene går rundt stammen
-        lengde = spenn * (1.0 - 0.62 * andel) * rng.uniform(0.8, 1.15)
-        stigning = lengde * (0.18 + 0.55 * andel) * rng.uniform(0.7, 1.2)
-        # Flat topp: ingen grein ender høyere enn toppen av treet.
-        topp_z = min(feste.z + stigning, z + hoyde * 0.97)
-        kne = Vector((feste.x + 0.55 * lengde * math.cos(v), feste.y + 0.55 * lengde * math.sin(v),
-                      feste.z + 0.30 * (topp_z - feste.z)))
-        ende = Vector((feste.x + lengde * math.cos(v + rng.uniform(-0.3, 0.3)),
-                       feste.y + lengde * math.sin(v + rng.uniform(-0.3, 0.3)), topp_z))
-        rg = r0 * (0.34 - 0.14 * andel)
-        _ror(bm, feste, kne, rg, rg * 0.7, RODBARK, kanter=6)
-        _ror(bm, kne, ende, rg * 0.7, rg * 0.3, RODBARK, kanter=6)
-        # Barputer ytterst på greina: én stor, og av og til en mindre ved siden av.
-        b = hoyde * rng.uniform(0.095, 0.13) * (1.25 if kyst else 1.0) * (1.0 - 0.25 * andel)
-        _kule(bm, (ende.x, ende.y, ende.z + b * 0.10), (b, b * rng.uniform(0.8, 1.0), b * 0.30),
-              0.10, rng, BAR_MORK if rng.random() < 0.6 else BAR_LYS, deling=3, frekvens=2.0)
-        if rng.random() < 0.85:
-            w = v + rng.uniform(1.0, 2.0)
-            _kule(bm, (kne.x + 0.4 * b * math.cos(w), kne.y + 0.4 * b * math.sin(w), kne.z + (ende.z - kne.z) * 0.6 + b * 0.1),
-                  (b * 0.68, b * 0.6, b * 0.24), 0.10, rng, BAR_LYS if rng.random() < 0.6 else BAR_MORK, deling=3, frekvens=2.0)
-    # Toppen: en lav pute over ledeskuddet.
+        v += 2.4 + rng.uniform(-0.5, 0.5)                       # greinene går rundt stammen
+        # Kronen er bredest ved 30 % av høyden sin, og smalner mot toppen.
+        form = (0.72 + 0.28 * andel / 0.3) if andel < 0.3 else (1.0 - 0.82 * ((andel - 0.3) / 0.7) ** 1.25)
+        lengde = bredest * form * rng.uniform(0.82, 1.12)
+        # Nederst henger greinene, øverst stiger de.
+        stigning = lengde * (-0.22 + 0.85 * andel) * rng.uniform(0.8, 1.2)
+        kne = Vector((feste.x + 0.5 * lengde * math.cos(v), feste.y + 0.5 * lengde * math.sin(v),
+                      feste.z + 0.5 * stigning + lengde * 0.10))
+        w = v + rng.uniform(-0.25, 0.25)
+        ende = Vector((feste.x + lengde * math.cos(w), feste.y + lengde * math.sin(w), feste.z + stigning))
+        rg = r0 * (0.26 - 0.12 * andel)
+        _ror(bm, feste, kne, rg, rg * 0.7, RODBARK, kanter=5)
+        _ror(bm, kne, ende, rg * 0.7, rg * 0.25, RODBARK, kanter=5)
+        # Bardusker: én ytterst, én ved kneet, og ofte én imellom.
+        b = hoyde * rng.uniform(0.074, 0.098) * (1.25 if kyst else 1.0) * (0.75 + 0.25 * form)
+        steder = [ende, kne.lerp(ende, 0.1), kne.lerp(ende, 0.55)]
+        for j, p in enumerate(steder):
+            k = 1.0 if j == 0 else rng.uniform(0.7, 0.9)
+            sving = rng.uniform(-0.25, 0.25) * b
+            _kule(bm, (p.x + sving * math.sin(v), p.y - sving * math.cos(v), p.z + b * 0.12),
+                  (b * k, b * k * rng.uniform(0.75, 1.0), b * k * rng.uniform(0.36, 0.48)),
+                  0.22, rng, BAR_MORK if rng.random() < 0.6 else BAR_LYS, deling=3, frekvens=3.2)
+    # Toppen: noen dusker rundt ledeskuddet.
     topp = _langs(sti, 1.0)
-    b = hoyde * (0.11 if kyst else 0.09)
-    _kule(bm, (topp.x, topp.y, z + hoyde * 0.955), (b, b * 0.9, b * 0.30), 0.10, rng, BAR_LYS, deling=3, frekvens=2.0)
+    b = hoyde * 0.062
+    for _ in range(2):
+        _kule(bm, (topp.x + rng.uniform(-0.3, 0.3) * b, topp.y + rng.uniform(-0.3, 0.3) * b, topp.z + rng.uniform(-0.2, 0.5) * b),
+              (b, b * 0.9, b * 0.6), 0.22, rng, BAR_LYS, deling=3, frekvens=3.2)
     # Tørre greinstumper under kronen.
     for _ in range(rng.randint(1, 3)):
-        p = _langs(sti, rng.uniform(skifte, start - 0.04))
+        p = _langs(sti, rng.uniform(skifte, start - 0.03))
         w = rng.uniform(0, 2 * math.pi)
-        lg = hoyde * rng.uniform(0.03, 0.07)
-        _ror(bm, p, (p.x + lg * math.cos(w), p.y + lg * math.sin(w), p.z + lg * 0.15), r0 * 0.14, r0 * 0.04, TORRVED, kanter=5)
+        lg = hoyde * rng.uniform(0.03, 0.06)
+        _ror(bm, p, (p.x + lg * math.cos(w), p.y + lg * math.sin(w), p.z + lg * 0.1), r0 * 0.12, r0 * 0.04, TORRVED, kanter=5)
 
 
 def _tre(bm, type_, x, y, z, hoyde, rng):
@@ -395,9 +400,9 @@ def bygg_vegetasjon(P, V, coll, terreng, fotavtrykk, sperrer, siktlinjer):
     stro("furu", S["hoye_furuer"], S["hoye_fri_sone"] / 100, 6.0, 9.5, i_lyng)
     stro("krokfuru", S["lave_furuer"], S["lave_fri_sone"] / 100, 3.5, 5.5, bak_eller_side)
     _til_objekt(bm, "Traer", coll, [
-        _mat("bark_graa", (0.42, 0.36, 0.32)),
-        _mat("bark_rod", (0.80, 0.45, 0.24)),
-        _mat("bar_lys", (0.36, 0.56, 0.28)),
-        _mat("bar_mork", (0.22, 0.43, 0.25)),
+        _mat("bark_graa", (0.21, 0.18, 0.17)),
+        _mat("bark_rod", (0.78, 0.40, 0.11)),
+        _mat("bar_lys", (0.14, 0.27, 0.11)),
+        _mat("bar_mork", (0.08, 0.18, 0.09)),
         _mat("torr_ved", (0.62, 0.60, 0.56))])
     return antall
