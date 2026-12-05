@@ -98,3 +98,21 @@ x = -650
 y = 640
 hoyde = 520
 status = "fra_bilde"
+
+
+# Stier. Tråkk i terrenget, tegnet inn etter Erlends streker på skjermbilde 05.12.2026.
+# Punktene er lest av bildet og er omtrentlige, ikke målt. Koordinater i cm, som trærne.
+[[sti]]
+navn = "inn_fra_kanten"
+bredde = 90
+punkter = [[400, 2400], [477, 1626], [492, 1126], [364, 841]]
+
+[[sti]]
+navn = "til_snekkerbua"
+bredde = 80
+punkter = [[364, 841], [616, 897], [891, 924], [1259, 1094]]
+
+[[sti]]
+navn = "til_plattingen_foran"
+bredde = 80
+punkter = [[364, 841], [80, 899], [-200, 810]]
