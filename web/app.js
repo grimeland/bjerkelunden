@@ -74,6 +74,37 @@ const laster = new GLTFLoader();
 const FASTE = ["terreng", "hytte", "vegetasjon", "eiendom", "dagens"];
 let varianter = [];
 
+// Litt uro i fargene, så flatene ikke blir helt jevne. Regnes ut i skyggeleggeren fra posisjonen,
+// så det trengs ingen bildefiler.
+const STOY = {
+  // Bakke: myke flekker i tre størrelser, pluss fint korn.
+  bakke: `float n = stoy(vVerden.xz * 0.9) * 0.5 + stoy(vVerden.xz * 4.0) * 0.3 + stoy(vVerden.xz * 17.0) * 0.2;
+    diffuseColor.rgb *= 0.88 + 0.24 * n;
+    diffuseColor.rgb += (hsh(floor(vVerden.xz * 45.0)) - 0.5) * 0.045;`,
+  // Bar: lysere og gulere dusker innimellom, og fint korn som antyder nåler.
+  bar: `float n = stoy(vVerden.xz * 1.6 + vVerden.y * 0.7) * 0.6 + stoy(vVerden.xy * 7.0 + vVerden.z * 5.0) * 0.4;
+    diffuseColor.rgb = mix(diffuseColor.rgb * 0.78, diffuseColor.rgb * 1.30 + vec3(0.035, 0.045, 0.0), n);
+    diffuseColor.rgb *= 0.90 + 0.20 * hsh(floor(vVerden.xy * 38.0) + floor(vVerden.z * 38.0));`,
+  // Bark: loddrette striper.
+  bark: `float n = stoy(vec2((vVerden.x + vVerden.z) * 26.0, vVerden.y * 2.2));
+    diffuseColor.rgb *= 0.84 + 0.30 * n;`,
+};
+function leggStoy(m, type) {
+  m.onBeforeCompile = (sk) => {
+    sk.vertexShader = sk.vertexShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vVerden;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvVerden = (modelMatrix * vec4(position, 1.0)).xyz;");
+    sk.fragmentShader = sk.fragmentShader
+      .replace("#include <common>", `#include <common>
+        varying vec3 vVerden;
+        float hsh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        float stoy(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+          return mix(mix(hsh(i), hsh(i + vec2(1, 0)), f.x), mix(hsh(i + vec2(0, 1)), hsh(i + vec2(1, 1)), f.x), f.y); }`)
+      .replace("#include <color_fragment>", "#include <color_fragment>\n" + STOY[type]);
+  };
+  m.customProgramCacheKey = () => "stoy-" + type;
+}
+
 function klargjor(navn, rot) {
   rot.traverse((o) => {
     if (!o.isMesh) return;
@@ -82,7 +113,10 @@ function klargjor(navn, rot) {
     for (const m of [].concat(o.material)) {
       m.side = THREE.DoubleSide;
       if (/glass/i.test(m.name)) { m.metalness = 0.2; m.roughness = 0.15; }
-      if (/sokkel/i.test(m.name)) { m.vertexColors = false; m.color.set(0xc9c5b8); }      // ren betonggrå sokkel
+      if (/sokkel/i.test(m.name)) { m.vertexColors = false; m.color.set(0xc9c5b8); }
+      if (/^bakke/i.test(m.name)) leggStoy(m, "bakke");
+      if (/^bar_/i.test(m.name)) leggStoy(m, "bar");
+      if (/^stamme_farger|^bark/i.test(m.name)) leggStoy(m, "bark");      // ren betonggrå sokkel
     }
   });
 }

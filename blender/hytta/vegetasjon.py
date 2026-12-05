@@ -92,20 +92,81 @@ def _langs(sti, t):
     return sti[i].lerp(sti[i + 1], t - i)
 
 
-def _stamme(bm, sti, r0, r_topp, skifte, mat_nede, mat_oppe):
-    n = len(sti) - 1
-    for i in range(n):
-        ra = r0 + (r_topp - r0) * i / n
-        rb = r0 + (r_topp - r0) * (i + 1) / n
-        _ror(bm, sti[i], sti[i + 1], ra, rb, mat_nede if (i + 0.5) / n < skifte else mat_oppe, kanter=9)
+GRAA_BARK = (0.21, 0.18, 0.17)
+ORANSJE_BARK = (0.78, 0.40, 0.11)
+TORR_FARGE = (0.62, 0.60, 0.56)
 
 
-# Utklippene i web/modell/veg/. forhold = bredde/høyde, anker = hvor stammen går inn (0–1),
-# krone = hvor stor del av treets høyde bildet dekker.
+def _glatt(sti, deler=4):
+    """Runder av stien, så stammen blir én myk kurve i stedet for rette ledd."""
+    ut = []
+    n = len(sti)
+    for i in range(n - 1):
+        p0, p1, p2, p3 = sti[max(i - 1, 0)], sti[i], sti[i + 1], sti[min(i + 2, n - 1)]
+        for k in range(deler):
+            t = k / deler
+            ut.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
+                             + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
+    ut.append(sti[-1].copy())
+    return ut
+
+
+class Stammer:
+    """Samler alle stammer i ett objekt. Hver stamme er ett sammenhengende rør med farge per punkt."""
+
+    def __init__(self):
+        self.punkter, self.flater, self.farger = [], [], []
+
+    def legg_til(self, sti, r0, r_topp, skifte=None, kanter=12):
+        """skifte = hvor på stammen (0–1) grå bark går over i oransje. None gir tørr, grå ved."""
+        start = len(self.punkter)
+        n = len(sti)
+        for i, p in enumerate(sti):
+            t = i / (n - 1)
+            r = (r0 + (r_topp - r0) * t) * (1 + 0.35 * math.exp(-t * 22))      # litt bredere ved rota
+            if skifte is None:
+                farge = TORR_FARGE
+            else:
+                w = min(1.0, max(0.0, (t - (skifte - 0.16)) / 0.32))
+                w = w * w * (3 - 2 * w)                                        # myk overgang
+                farge = tuple(a + (b - a) * w for a, b in zip(GRAA_BARK, ORANSJE_BARK))
+            for k in range(kanter):
+                v = 2 * math.pi * k / kanter
+                self.punkter.append((p.x + r * math.cos(v), p.y + r * math.sin(v), p.z))
+                self.farger.append((*farge, 1.0))
+        for i in range(n - 1):
+            for k in range(kanter):
+                a, b = start + i * kanter + k, start + i * kanter + (k + 1) % kanter
+                self.flater.append((a, b, b + kanter, a + kanter))
+        self.flater.append(tuple(start + (n - 1) * kanter + k for k in range(kanter)))
+
+    def ferdig(self, navn, coll):
+        me = bpy.data.meshes.new(navn)
+        me.from_pydata(self.punkter, [], self.flater)
+        farge = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
+        farge.data.foreach_set("color", [c for f in self.farger for c in f])
+        me.color_attributes.active_color = farge
+        if hasattr(me, "shade_smooth"):
+            me.shade_smooth()
+        me.update()
+        m = bpy.data.materials.new("stamme_farger")
+        m.use_nodes = True
+        nt = m.node_tree
+        bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+        bsdf.inputs["Roughness"].default_value = 0.9
+        attr = nt.nodes.new("ShaderNodeAttribute")
+        attr.attribute_name = "Col"
+        nt.links.new(next(o for o in attr.outputs if o.type == "RGBA"), bsdf.inputs["Base Color"])
+        me.materials.append(m)
+        ob = bpy.data.objects.new(navn, me)
+        coll.objects.link(ob)
+        return ob
+
+
 BARK, RODBARK, BAR_LYS, BAR_MORK, TORRVED = range(5)
 
 
-def _furu(bm, x, y, z, hoyde, rng, kyst=False):
+def _furu(bm, stammer, x, y, z, hoyde, rng, kyst=False):
     """Furu (Pinus sylvestris), forenklet etter hvordan treet faktisk er bygget.
 
     - Stammen er bar de nederste 40 prosentene. Barken er mørk grå og grov nederst,
@@ -116,10 +177,10 @@ def _furu(bm, x, y, z, hoyde, rng, kyst=False):
     Kystfuru (kyst=True) er lavere og vridd, med lavere og bredere krone.
     """
     krok = rng.uniform(0.05, 0.09) if kyst else rng.uniform(0.008, 0.02)
-    sti = _sti(x, y, z, hoyde * 0.96, krok, rng, ledd=6)
+    sti = _glatt(_sti(x, y, z, hoyde * 0.96, krok, rng, ledd=6))
     r0 = (0.014 if kyst else 0.011) * hoyde + rng.uniform(0.05, 0.08)
     skifte = rng.uniform(0.30, 0.38)                           # her går grå bark over i oransje
-    _stamme(bm, sti, r0, r0 * 0.28, skifte, BARK, RODBARK)
+    stammer.legg_til(sti, r0, r0 * 0.22, skifte)
 
     start = rng.uniform(0.34, 0.42) if kyst else rng.uniform(0.40, 0.48)
     bredest = (0.26 if kyst else 0.21) * hoyde                 # lengste grein
@@ -165,19 +226,19 @@ def _furu(bm, x, y, z, hoyde, rng, kyst=False):
         _ror(bm, p, (p.x + lg * math.cos(w), p.y + lg * math.sin(w), p.z + lg * 0.1), r0 * 0.12, r0 * 0.04, TORRVED, kanter=5)
 
 
-def _tre(bm, type_, x, y, z, hoyde, rng):
+def _tre(bm, stammer, type_, x, y, z, hoyde, rng):
     """Bygger ett tre av gitt type."""
     if type_ == "torrfuru":
-        sti = _sti(x, y, z, hoyde, 0.02, rng, ledd=4)
+        sti = _glatt(_sti(x, y, z, hoyde, 0.02, rng, ledd=4))
         r0 = 0.016 * hoyde + 0.04
-        _stamme(bm, sti, r0, r0 * 0.3, 1.0, TORRVED, TORRVED)
+        stammer.legg_til(sti, r0, r0 * 0.3)
         for t in (0.55, 0.7, 0.85):
             p = _langs(sti, t)
             v = rng.uniform(0, 2 * math.pi)
             lengde = hoyde * rng.uniform(0.07, 0.13)
             _ror(bm, p, (p.x + lengde * math.cos(v), p.y + lengde * math.sin(v), p.z + lengde * 0.3), r0 * 0.3, r0 * 0.08, TORRVED, kanter=6)
         return
-    _furu(bm, x, y, z, hoyde, rng, kyst=(type_ == "krokfuru"))
+    _furu(bm, stammer, x, y, z, hoyde, rng, kyst=(type_ == "krokfuru"))
 
 
 # ---------- materialer ----------
@@ -373,11 +434,12 @@ def bygg_vegetasjon(P, V, coll, terreng, fotavtrykk, sperrer, siktlinjer):
         return False
 
     bm = bmesh.new()
+    ror = Stammer()
     stammer = []
     antall = {"fra_bilde": 0}
     for t in V.get("tre", []):
         x, y = t["x"] / 100, t["y"] / 100
-        _tre(bm, t["type"], x, y, float(terreng.z(x, y)), t["hoyde"] / 100, rng)
+        _tre(bm, ror, t["type"], x, y, float(terreng.z(x, y)), t["hoyde"] / 100, rng)
         stammer.append((x, y))
         antall["fra_bilde"] += 1
 
@@ -390,7 +452,7 @@ def bygg_vegetasjon(P, V, coll, terreng, fotavtrykk, sperrer, siktlinjer):
                 continue
             if any(math.hypot(x - a, y - b) < S["min_avstand"] / 100 for a, b in stammer):
                 continue
-            _tre(bm, type_, x, y, float(terreng.z(x, y)), rng.uniform(hoyde_min, hoyde_maks), rng)
+            _tre(bm, ror, type_, x, y, float(terreng.z(x, y)), rng.uniform(hoyde_min, hoyde_maks), rng)
             stammer.append((x, y))
             satt += 1
         antall[type_] = satt
@@ -399,7 +461,8 @@ def bygg_vegetasjon(P, V, coll, terreng, fotavtrykk, sperrer, siktlinjer):
     bak_eller_side = lambda x, y: i_lyng(x, y) and (x > B or y > L + 2 or y < -4)
     stro("furu", S["hoye_furuer"], S["hoye_fri_sone"] / 100, 6.0, 9.5, i_lyng)
     stro("krokfuru", S["lave_furuer"], S["lave_fri_sone"] / 100, 3.5, 5.5, bak_eller_side)
-    _til_objekt(bm, "Traer", coll, [
+    ror.ferdig("Stammer", coll)
+    _til_objekt(bm, "Greiner_og_bar", coll, [
         _mat("bark_graa", (0.21, 0.18, 0.17)),
         _mat("bark_rod", (0.78, 0.40, 0.11)),
         _mat("bar_lys", (0.14, 0.27, 0.11)),
