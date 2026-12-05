@@ -97,10 +97,49 @@ def render_oppsett(sc, bredde=1600, hoyde=900, prover=48):
         sc.view_settings.view_transform = "Standard"
     except Exception:
         pass
-    verden = bpy.data.worlds.new("Studio")
+    # Himmel: klar sommerhimmel som følger sola. Faller tilbake til flat hvit bakgrunn
+    # hvis Sky Texture ikke finnes i denne Blender-versjonen.
+    verden = bpy.data.worlds.new("Himmel")
     verden.use_nodes = True
-    bak = next((n for n in verden.node_tree.nodes if n.type == "BACKGROUND"), None)
-    if bak:
-        bak.inputs[0].default_value = (1, 1, 1, 1)
-        bak.inputs[1].default_value = 0.55
+    nt = verden.node_tree
+    bak = next((n for n in nt.nodes if n.type == "BACKGROUND"), None)
+    sol = bpy.data.objects.get("SOL")
+    try:
+        himmel = nt.nodes.new("ShaderNodeTexSky")
+        typer = [e.identifier for e in himmel.bl_rna.properties["sky_type"].enum_items]
+        himmel.sky_type = "MULTIPLE_SCATTERING" if "MULTIPLE_SCATTERING" in typer else "NISHITA"
+        himmel.sun_disc = False
+        if sol is not None:
+            mot = sol.matrix_world.to_quaternion() @ Vector((0, 0, 1))
+            himmel.sun_elevation = math.asin(max(-1.0, min(1.0, mot.z)))
+            himmel.sun_rotation = math.atan2(mot.y, mot.x)
+        else:
+            himmel.sun_elevation = math.radians(45)
+        himmel.altitude = 10
+        himmel.air_density = 1.0
+        if hasattr(himmel, "aerosol_density"):
+            himmel.aerosol_density = 0.6
+        else:
+            himmel.dust_density = 0.6
+        if hasattr(himmel, "ground_albedo"):
+            himmel.ground_albedo = 0.35
+        # Under horisonten er himmelen svart. Der legges en lys, disig farge i stedet.
+        koord = nt.nodes.new("ShaderNodeTexCoord")
+        xyz = nt.nodes.new("ShaderNodeSeparateXYZ")
+        over = nt.nodes.new("ShaderNodeMath")
+        over.operation = "GREATER_THAN"
+        over.inputs[1].default_value = -0.02
+        bland = nt.nodes.new("ShaderNodeMix")
+        bland.data_type = "RGBA"
+        bland.inputs["A"].default_value = (18.0, 20.0, 23.0, 1.0)   # dis under horisonten, i samme styrke som himmelen
+        nt.links.new(koord.outputs["Generated"], xyz.inputs[0])
+        nt.links.new(xyz.outputs["Z"], over.inputs[0])
+        nt.links.new(over.outputs[0], bland.inputs["Factor"])
+        nt.links.new(himmel.outputs[0], bland.inputs["B"])
+        nt.links.new(bland.outputs["Result"], bak.inputs[0])
+        bak.inputs[1].default_value = 0.04
+    except Exception:
+        if bak:
+            bak.inputs[0].default_value = (1, 1, 1, 1)
+            bak.inputs[1].default_value = 0.55
     sc.world = verden
