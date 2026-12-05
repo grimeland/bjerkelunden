@@ -78,6 +78,22 @@ def klipp(navn, sti, boks, himmeltype, stamme):
     print(f"{navn}.png  {bb} x {hh}")
 
 
+def illustrasjon():
+    """Lysere og mer dempede utgaver av utklippene, til illustrasjonsstilen i nettvisningen."""
+    for sti in sorted(UT.glob("*.png")):
+        if sti.name.startswith("ill_"):
+            continue
+        a = np.asarray(Image.open(sti).convert("RGBA"), dtype=np.float32) / 255
+        rgb, alfa = a[..., :3], a[..., 3:]
+        graa = rgb.mean(-1, keepdims=True)
+        rgb = graa + (rgb - graa) * 0.75                      # mindre farge
+        rgb = 1 - (1 - rgb) ** 1.0 * 0.62                     # løfter skyggene
+        rgb = rgb * np.array([0.96, 1.0, 0.90])               # litt mot salviegrønn
+        ut = np.dstack([np.clip(rgb, 0, 1), alfa])
+        Image.fromarray((ut * 255).astype("uint8"), "RGBA").save(UT / f"ill_{sti.name}", optimize=True)
+        print(f"ill_{sti.name}")
+
+
 def main(mappe):
     UT.mkdir(parents=True, exist_ok=True)
     for navn, (fil, boks, himmeltype, stamme) in KLIPP.items():
@@ -86,6 +102,7 @@ def main(mappe):
             print(f"Mangler foto for {navn}: {fil}")
             continue
         klipp(navn, treff[0], boks, himmeltype, stamme)
+    illustrasjon()
 
 
 if __name__ == "__main__":

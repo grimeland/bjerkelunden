@@ -258,14 +258,15 @@ def farg_terreng(landbit, V):
             sum_ += np.sin(k * (x * np.cos(v) + y * np.sin(v)) + fase)
         return np.clip(0.5 + sum_ / 6.0, 0, 1)
 
-    grov, fin, flekk = ujevn(0.35, 1), ujevn(1.4, 2), ujevn(0.8, 3)
-    berg = np.outer(1 - grov, (0.50, 0.47, 0.45)) + np.outer(grov, (0.60, 0.56, 0.53))
-    stro = np.outer(1 - fin, (0.36, 0.31, 0.22)) + np.outer(fin, (0.33, 0.34, 0.22))
-    andel = np.clip((flekk - 0.62) / 0.12, 0, 1)[:, None]
+    # Illustrasjonspalett: lyst, varmt berg og dempet salviegrønn lyng, med myke overganger.
+    grov, fin, flekk = ujevn(0.22, 1), ujevn(0.7, 2), ujevn(0.45, 3)
+    berg = np.outer(1 - grov, (0.80, 0.78, 0.74)) + np.outer(grov, (0.86, 0.84, 0.80))
+    stro = np.array((0.74, 0.74, 0.62))
+    andel = np.clip((flekk - 0.60) / 0.25, 0, 1)[:, None] * 0.7
     foran = berg * (1 - andel) + stro * andel
-    lyng = np.outer(1 - fin, (0.15, 0.18, 0.09)) + np.outer(fin, (0.24, 0.19, 0.13))
-    lyng = lyng * (1 - 0.35 * flekk[:, None]) + np.outer(0.35 * flekk, (0.24, 0.16, 0.17))
-    w = np.clip((f - 0.35) / 0.3, 0, 1)[:, None]
+    lyng = np.outer(1 - fin, (0.60, 0.68, 0.50)) + np.outer(fin, (0.68, 0.73, 0.56))
+    lyng = lyng * (1 - 0.25 * flekk[:, None]) + np.outer(0.25 * flekk, (0.70, 0.66, 0.60))
+    w = np.clip((f - 0.25) / 0.5, 0, 1)[:, None]
     rgb = foran * (1 - w) + lyng * w
     sider = co[:, 2] < co[:, 2].min() + 1e-6
     farge = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
@@ -277,6 +278,7 @@ def farg_terreng(landbit, V):
         pass
     hvit = _mat("bakke_nett", (1, 1, 1))
     me.materials[0] = hvit
+    me.materials[1] = _mat("sokkel_nett", (0.66, 0.66, 0.63))
 
 
 # ---------- bildeplater ----------
@@ -392,8 +394,11 @@ def bygg_vegetasjon(P, V, coll, terreng, fotavtrykk, sperrer, siktlinjer):
 
     i_lyng = lambda x, y: float(lyngmaske(x, y, V)) > 0.6
     bak_eller_side = lambda x, y: i_lyng(x, y) and (x > B or y > L + 2 or y < -4)
-    stro("furu", S["hoye_furuer"], S["hoye_fri_sone"] / 100, 6.0, 9.0, i_lyng)
-    stro("krokfuru", S["lave_furuer"], S["lave_fri_sone"] / 100, 3.5, 5.5, bak_eller_side)
+    # Nettvisningen er en illustrasjon uten kulisser. Der står skogen som enkelttrær rundt kanten.
+    hoye = S.get("nett_hoye_furuer", S["hoye_furuer"]) if LETT else S["hoye_furuer"]
+    lave = S.get("nett_lave_furuer", S["lave_furuer"]) if LETT else S["lave_furuer"]
+    stro("furu", hoye, S["hoye_fri_sone"] / 100, 6.0, 9.5, i_lyng)
+    stro("krokfuru", lave, S["lave_fri_sone"] / 100, 3.5, 5.5, bak_eller_side)
     _til_objekt(bm, "Stammer", coll, [
         _flekket("bark_nede", (0.15, 0.12, 0.11), (0.22, 0.18, 0.15), 6.0),
         _flekket("bark_oppe", (0.36, 0.18, 0.09), (0.44, 0.25, 0.13), 6.0),
@@ -419,6 +424,8 @@ def bygg_vegetasjon(P, V, coll, terreng, fotavtrykk, sperrer, siktlinjer):
                              "z": round(float(terreng.z(px, py)) - 0.4, 3), "hoyde": kh,
                              "bredde": round(kb * rng.uniform(0.95, 1.1), 3), "anker": 0.5,
                              "speil": (i % 2 == 1), "nx": nx, "ny": ny})
+    if LETT:
+        kulisser = []
     antall["kulisser"] = len(kulisser)
 
     plater, kulisseobjekter = [], []
