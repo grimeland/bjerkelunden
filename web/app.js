@@ -180,10 +180,6 @@ function lagKort(meta) {
     k.addEventListener("click", () => velg(v.variant));
     boks.append(k);
   }
-  if (meta.terreng !== "laser") {
-    document.getElementById("varsel").textContent =
-      "Første utkast. Terrenget og høydene er antatt, så høyde over terreng og rekkverk er ikke til å stole på ennå.";
-  }
 }
 
 // ---------- snitt ----------
