@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bjerkelunden 8</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stil.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="3D-modell av hytta"></canvas>
+
+  <aside id="panel">
+    <h1>Bjerkelunden 8</h1>
+    <h2>Intro</h2>
+    <p class="intro">Modell av hytta på Oksrødkilen, laget for å sammenligne forslag til ny platting og veranda. Dra for å snu, rull for å zoome.</p>
+    <p class="varsel" id="varsel"></p>
+    <h2>Alternativer</h2>
+    <div id="kort"></div>
+  </aside>
+
+  <div id="verktoy">
+    <div id="flak" hidden></div>
+    <nav id="knapper">
+      <button data-flak="snitt">Snitt</button>
+      <button data-flak="sol">Sol</button>
+      <button data-flak="vis">Vis</button>
+      <button data-flak="kamera">Kamera</button>
+    </nav>
+  </div>
+
+  <div id="laster">Laster modellen …</div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

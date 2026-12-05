@@ -1,4 +1,5 @@
 # Dører og vinduer. Alt her er tolket fra bilder og må måles.
+# Glassveggen er lagt etter foto rett forfra (05.12.2026). Resten er anslag.
 #
 # vegg:  glassvegg | pipegavl | bakvegg | soveromsgavl
 # fra:   avstand i cm langs veggen. For glassvegg og bakvegg måles det fra
@@ -9,17 +10,17 @@
 [[aapning]]
 navn = "fast_vindu_stue"
 vegg = "glassvegg"
-fra = 60
-bredde = 140
-brystning = 40
-hoyde = 170
+fra = 132
+bredde = 128
+brystning = 25
+hoyde = 185
 type = "vindu"
 
 [[aapning]]
 navn = "dobbel_glassdor_stue"
 vegg = "glassvegg"
-fra = 240
-bredde = 180
+fra = 285
+bredde = 170
 brystning = 0
 hoyde = 210
 type = "dobbel_dor"
@@ -27,8 +28,8 @@ type = "dobbel_dor"
 [[aapning]]
 navn = "glassdor_soverom"
 vegg = "glassvegg"
-fra = 560
-bredde = 90
+fra = 590
+bredde = 73
 brystning = 0
 hoyde = 210
 type = "dor"

@@ -15,15 +15,18 @@ class AntattTerreng:
     beskrivelse = "Antatt flate. Ikke laserdata."
 
     def __init__(self, P):
-        self.B = P("hytte.bredde")
+        self.B, self.L = P("hytte.bredde"), P("hytte.lengde")
         self.zg = -P("terreng_antatt.gulv_over_terreng_glassvegg")
+        self.zg1 = -P("terreng_antatt.gulv_over_terreng_glassvegg_soveromsende")
         self.zb = -P("terreng_antatt.gulv_over_terreng_bak")
         self.fall = P("terreng_antatt.fall_bak_per_meter")
 
     def z(self, x, y):
         x = np.asarray(x, dtype=float)
         y = np.asarray(y, dtype=float)
-        under = self.zg + (self.zb - self.zg) * np.clip(x / self.B, 0, 1)
+        # Berget stiger langs glassveggen, fra pipegavlen mot soveromsgavlen.
+        zg = self.zg + (self.zg1 - self.zg) * np.clip(y / self.L, -0.3, 1.3)
+        under = zg + (self.zb - zg) * np.clip(x / self.B, 0, 1)
         venstre = np.minimum(x, 0) * 0.0125
         bak = -np.maximum(x - self.B, 0) * self.fall
         ujevn = 0.04 * np.sin(0.9 * x + 1.3) * np.cos(0.7 * y) + 0.03 * np.sin(0.31 * x - 0.5 * y)

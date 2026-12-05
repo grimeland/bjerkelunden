@@ -29,8 +29,8 @@ over_mone            = { verdi = 70,  status = "antatt", kilde = "anslag" }
 
 [dagens_platting]
 bredde            = { verdi = 234, status = "maalt",  kilde = "skisse" }
-lengde            = { verdi = 520, status = "antatt", kilde = "uklart maal paa skisse, aapent spoersmaal 2" }
-fra_soveromsgavl  = { verdi = 0,   status = "antatt", kilde = "antar at plattingen ender i flukt med soveromsgavlen" }
+lengde            = { verdi = 870, status = "antatt", kilde = "fra bilde: gaar langs hele glassveggen og ca. 1,5 m forbi soveromsgavlen. Maalet 520 paa skissen passer ikke" }
+start_fra_pipegavl = { verdi = 0,  status = "antatt", kilde = "fra bilde: starter omtrent ved hjoernet mot pipegavlen" }
 gulv_til_overkant = { verdi = 18,  status = "antatt", kilde = "ett trinn ned fra gulvet" }
 
 # Variant A: tegningen slik den er.
@@ -53,9 +53,19 @@ venstre_felt_ved_glassvegg = { verdi = 1, enhet = "ja/nei", status = "antatt", k
 
 # Terreng inntil ekte laserdata er lagt inn. Se data/README.md.
 [terreng_antatt]
-gulv_over_terreng_glassvegg = { verdi = 50,  status = "antatt", kilde = "anslag, svaberg ved dagens platting" }
+gulv_over_terreng_glassvegg = { verdi = 65,  status = "antatt", kilde = "fra bilde: ved pipegavlen ligger plattingen ca. 45 cm over berget" }
+gulv_over_terreng_glassvegg_soveromsende = { verdi = 35, status = "antatt", kilde = "fra bilde: berget moeter plattingen i enden mot soveromsgavlen" }
 gulv_over_terreng_bak       = { verdi = 100, status = "antatt", kilde = "anslag fra bilder" }
 fall_bak_per_meter          = { verdi = 7.5, status = "antatt", kilde = "anslag, terrenget faller bak hytta" }
+
+# Snekkerbua bak hytta. Plassering og stoerrelse er anslaatt fra bilder.
+[bod]
+x        = { verdi = 1380, status = "antatt", kilde = "fra bilde, maa maales fra to hyttehjoerner" }
+y        = { verdi = 1100, status = "antatt", kilde = "fra bilde, maa maales fra to hyttehjoerner" }
+lengde   = { verdi = 300,  status = "antatt", kilde = "fra bilde" }
+bredde   = { verdi = 240,  status = "antatt", kilde = "fra bilde" }
+hoyde    = { verdi = 215,  status = "antatt", kilde = "fra bilde" }
+rotasjon = { verdi = 25, enhet = "grader", status = "antatt", kilde = "fra bilde" }
 
 [utsnitt]
 naerbit_side = { verdi = 4000, status = "maalt", kilde = "valgt: 40 x 40 m" }

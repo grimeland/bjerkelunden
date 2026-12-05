@@ -39,7 +39,7 @@ def lag_kameraer(P, coll):
         "oversikt_glass": {"sted": (-23, -17, 15), "maal": midt, "linse": 35},
         "oversikt_bak": {"sted": (27, -15, 13), "maal": midt, "linse": 35},
         "oye_glass": {"sted": (-13.5, -6.5, 1.1), "maal": (0, L / 2 - 0.5, 0.6), "linse": 28},
-        "oye_bak": {"sted": (15.5, -3.5, 0.4), "maal": (B, L / 2, 0.3), "linse": 28},
+        "oye_bak": {"sted": (15.0, -7.0, 0.4), "maal": (B, L / 2, 0.3), "linse": 28},
         "plan": {"sted": (midt[0], midt[1], 40), "orto": 24},
     }
     kameraer = {}

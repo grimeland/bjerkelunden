@@ -1,0 +1,101 @@
+:root {
+  --bakgrunn: #c5c5c5;
+  --flate: #ffffff;
+  --kort: #f4f4f4;
+  --kort-valgt: #1c1c1c;
+  --tekst: #141414;
+  --dempet: #6b6b6b;
+  --linje: #e2e2e2;
+  --radius: 28px;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--tekst);
+  background: var(--bakgrunn);
+  overflow: hidden;
+}
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+#panel {
+  position: fixed; top: 24px; left: 24px; bottom: 24px; width: 320px;
+  background: var(--flate); border-radius: var(--radius);
+  padding: 28px 24px 24px; overflow-y: auto;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+h1 { font-size: 26px; font-weight: 500; margin: 0 0 22px; letter-spacing: -0.01em; }
+h2 { font-size: 13px; font-weight: 500; margin: 22px 0 10px; }
+.intro { font-size: 14px; line-height: 1.45; color: var(--dempet); margin: 0; }
+.varsel {
+  font-size: 12.5px; line-height: 1.4; margin: 14px 0 0; padding: 10px 12px;
+  background: #fff6dc; border-radius: 12px; color: #5c4a10;
+}
+.varsel:empty { display: none; }
+
+#kort { display: flex; flex-direction: column; gap: 12px; }
+.kort {
+  all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer;
+  background: var(--kort); border-radius: 18px; overflow: hidden;
+  outline: 2px solid transparent; transition: outline-color 0.15s, background 0.15s;
+}
+.kort:hover { background: #ededed; }
+.kort:focus-visible { outline-color: #7a7a7a; }
+.kort[aria-pressed="true"] { outline-color: var(--kort-valgt); background: #fff; }
+.kort img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #ddd; }
+.kort .inn { padding: 12px 14px 14px; }
+.kort .navn { font-size: 15px; font-weight: 600; }
+.kort .ide { font-size: 13px; line-height: 1.35; color: var(--dempet); margin-top: 3px; }
+.tall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+.tall div { font-size: 11px; color: var(--dempet); }
+.tall b { display: block; font-size: 15px; font-weight: 600; color: var(--tekst); }
+
+#verktoy {
+  position: fixed; bottom: 24px; left: calc(50% + 172px); transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+#knapper {
+  display: flex; gap: 4px; padding: 6px;
+  background: rgba(232, 232, 232, 0.92); backdrop-filter: blur(8px);
+  border-radius: 18px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.10);
+}
+#knapper button {
+  all: unset; cursor: pointer; padding: 11px 20px; border-radius: 13px;
+  font-size: 15px; font-weight: 500;
+}
+#knapper button:hover { background: rgba(255, 255, 255, 0.6); }
+#knapper button:focus-visible { outline: 2px solid #7a7a7a; }
+#knapper button[aria-expanded="true"] { background: var(--kort-valgt); color: #fff; }
+
+#flak {
+  width: 340px; max-width: calc(100vw - 32px);
+  background: var(--flate); border-radius: 20px; padding: 16px 18px 18px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.14); font-size: 14px;
+}
+#flak h3 { font-size: 13px; font-weight: 500; margin: 0 0 10px; }
+#flak .rad { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+#flak .valg {
+  all: unset; cursor: pointer; padding: 7px 13px; border-radius: 10px;
+  background: var(--kort); font-size: 13.5px;
+}
+#flak .valg:focus-visible { outline: 2px solid #7a7a7a; }
+#flak .valg[aria-pressed="true"] { background: var(--kort-valgt); color: #fff; }
+#flak label { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+#flak input[type="range"] { width: 100%; accent-color: #1c1c1c; }
+#flak .verdi { color: var(--dempet); font-size: 13px; margin: 2px 0 8px; }
+#flak .merk { color: var(--dempet); font-size: 12px; line-height: 1.4; margin: 10px 0 0; }
+
+#laster {
+  position: fixed; top: 24px; right: 24px; padding: 10px 14px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9); font-size: 13px;
+}
+
+@media (max-width: 820px) {
+  #panel { top: auto; left: 12px; right: 12px; bottom: 84px; width: auto; max-height: 38vh; padding: 18px 16px; border-radius: 22px; }
+  h1 { font-size: 20px; margin-bottom: 8px; }
+  #panel h2:first-of-type, .intro { display: none; }
+  #kort { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+  .kort { min-width: 220px; }
+  #verktoy { left: 50%; bottom: 12px; flex-direction: column-reverse; }
+  #flak { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); }
+}

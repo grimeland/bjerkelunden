@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import bpy  # noqa: E402
 
-from hytta import geo, hytte, kamera, platting, rapport, scene, terreng as terrengmod  # noqa: E402
+from hytta import eksport, geo, hytte, kamera, platting, rapport, scene, terreng as terrengmod, vegetasjon  # noqa: E402
 from hytta.params import ROT, Maal, les_aapninger, les_varianter  # noqa: E402
 
 
@@ -23,9 +23,11 @@ def argumenter():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--render", action="store_true", help="lag bilder av alle varianter")
-    p.add_argument("--prover", type=int, default=32, help="antall prøver per piksel")
+    p.add_argument("--prover", type=int, default=16, help="antall prøver per piksel")
     p.add_argument("--bredde", type=int, default=1280)
     p.add_argument("--kamera", default="alle", help="kameranavn, eller 'alle'")
+    p.add_argument("--web", action="store_true", help="eksporter en lett utgave til web/modell/ og avslutt")
+    p.add_argument("--uten-vegetasjon", action="store_true", help="skjul trær og lyng i bildene")
     p.add_argument("--tilstand", default="alle", help="dagens, A, B, C, D eller 'alle'. Flere skilles med komma")
     return p.parse_args(argv)
 
@@ -51,6 +53,7 @@ def kontroller(P, tall_a):
 
 def main():
     arg = argumenter()
+    vegetasjon.LETT = arg.web
     P = Maal()
     aapninger = les_aapninger()
     varianter = les_varianter()
@@ -61,9 +64,9 @@ def main():
     terr = terrengmod.velg_terreng(P)
     print(f"Terreng: {terr.beskrivelse}")
 
-    terrengmod.bygg_landbit(terr, P, colls["10_TERRENG"], mats)
+    landbit = terrengmod.bygg_landbit(terr, P, colls["10_TERRENG"], mats)
     hytte.bygg_hytte(P, aapninger, colls, mats, terr)
-    hytte.bygg_dagens(P, aapninger, colls, mats, terr)
+    dagens = hytte.bygg_dagens(P, aapninger, colls, mats, terr)
 
     tall, var_colls = [], {}
     for i, (navn, v) in enumerate(varianter.items()):
@@ -72,6 +75,24 @@ def main():
         tall.append(platting.bygg_variant(navn, v, P, aapninger, c, mats, terr))
 
     kameraer = kamera.lag_kameraer(P, colls["90_KAMERA_SOL"])
+
+    # Bod, og vegetasjon lagt etter bilder. Holdes unna hytta, plattingene og siktlinjene.
+    bod_poly = hytte.bygg_bod(P, colls["32_BOD"], mats, terr)
+    V = vegetasjon.les_vegetasjon()
+    vegetasjon.farg_terreng(landbit, V)
+    B, L = P("hytte.bredde"), P("hytte.lengde")
+    dp = dagens["dagens_poly"]
+    fot = (min(p[0] for p in dp), min(0, min(p[1] for p in dp)), B, max(L, max(p[1] for p in dp)))
+    sperrer = [[(0, 0), (B, 0), (B, L), (0, L)], dp, bod_poly] + list(platting.felt_polygoner(P).values())
+    sikt = [((k.location.x, k.location.y), (B / 2, L / 2)) for k in kameraer.values() if k.data.type == "PERSP"]
+    veg, plater, kulisser, veg_web = vegetasjon.bygg_vegetasjon(P, V, colls["40_VEGETASJON"], terr, fot, sperrer, sikt)
+    print("Vegetasjon:", ", ".join(f"{k} {v}" for k, v in veg.items()))
+
+    if arg.web:
+        mb = eksport.eksporter_web(colls, var_colls, tall, terr, P, veg_web)
+        print("Eksportert til web/modell/:", ", ".join(f"{k} {v} MB" for k, v in mb.items()))
+        return
+
     sol = kamera.lag_sol(P, colls["90_KAMERA_SOL"])
     kamera.render_oppsett(sc, arg.bredde, arg.bredde * 9 // 16, arg.prover)
 
@@ -84,6 +105,7 @@ def main():
         for navn, c in var_colls.items():
             c.hide_render = c.hide_viewport = navn != tilstand
 
+    colls["40_VEGETASJON"].hide_render = arg.uten_vegetasjon
     bilder = []
     if arg.render:
         mappe = ROT / "renders"
@@ -99,6 +121,9 @@ def main():
                 if kam["bare"] and tilstand not in kam["bare"].split(","):
                     continue
                 sc.camera = kam
+                vegetasjon.vend_mot(kam, plater, kulisser)
+                # Planbildet skal vise plattingen, så trærne skjules der.
+                colls["40_VEGETASJON"].hide_render = arg.uten_vegetasjon or kam.data.type == "ORTHO"
                 fil = mappe / f"{tilstand}_{knavn}.jpg"
                 sc.render.filepath = str(fil)
                 bpy.ops.render.render(write_still=True)
@@ -107,6 +132,7 @@ def main():
 
     vis("A")
     sc.camera = kameraer["oversikt_glass"]
+    vegetasjon.vend_mot(sc.camera, plater, kulisser)
     ut = ROT / "ut"
     ut.mkdir(exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(ut / "hytta.blend"))

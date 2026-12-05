@@ -3,15 +3,16 @@ import bpy
 
 COLLECTIONS = [
     "00_REF", "10_TERRENG", "20_HYTTE_UTE", "21_HYTTE_INNE",
-    "30_EKSISTERENDE", "40_VEGETASJON", "90_KAMERA_SOL",
+    "30_EKSISTERENDE", "32_BOD", "40_VEGETASJON", "90_KAMERA_SOL",
 ]
 
 # navn: (farge RGB, ruhet, ekstra)
 MATERIALER = {
     "kledning_svart":   ((0.025, 0.025, 0.028), 0.75, {}),
     "karm_hvit":        ((0.85, 0.85, 0.83), 0.5, {}),
-    "takpapp":          ((0.06, 0.06, 0.065), 0.9, {}),
-    "pipe_naturstein":  ((0.42, 0.39, 0.36), 0.9, {}),
+    "takpapp":          ((0.20, 0.21, 0.22), 0.9, {}),
+    "bodtak":           ((0.30, 0.26, 0.18), 0.95, {}),
+    "pipe_naturstein":  ((0.30, 0.28, 0.26), 0.95, {}),
     "glass":            ((0.55, 0.68, 0.75), 0.05, {"metallisk": 0.6}),
     "terrasse_graanet": ((0.42, 0.41, 0.39), 0.8, {}),
     "terrasse_ny":      ((0.62, 0.45, 0.27), 0.7, {}),

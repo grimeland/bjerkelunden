@@ -11,10 +11,10 @@ Laget automatisk av `blender/bygg.py`. Ikke rediger for hånd.
 
 | Variant | Dekke (m²) | Største høyde over terreng (m) | Rekkverk (m) | Areal over 0,5 m (m²) |
 |---|---|---|---|---|
-| A | 82,1 | 1,14 | 19,6 | 39,5 |
-| B | 82,1 | 1,30 | 31,8 | 71,3 |
-| C | 82,1 | 0,81 | 15,1 | 20,5 |
-| D | 49,4 | 0,94 | 7,7 | 6,8 |
+| A | 82,1 | 1,14 | 30,1 | 54,7 |
+| B | 82,1 | 1,30 | 34,0 | 73,7 |
+| C | 82,1 | 0,81 | 25,6 | 35,7 |
+| D | 49,4 | 0,94 | 18,1 | 22,0 |
 
 Areal over 0,5 m er den delen som regnes med i bebygd areal (BYA).
 
@@ -26,8 +26,8 @@ Tegningen slik den er, ett nivå på dagens plattinghøyde
 
 | Felt | Areal (m²) | Overkant (m fra gulv) | Største høyde (m) | Ut fra vegg (m) | Rekkverk (m) | Regel |
 |---|---|---|---|---|---|---|
-| venstre | 39,6 | -0,18 | 0,43 | 6,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
-| foran | 7,6 | -0,18 | 0,81 | 1,50 | 2,9 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
+| venstre | 39,6 | -0,18 | 0,62 | 6,00 | 8,2 | Søknadspliktig |
+| foran | 7,6 | -0,18 | 0,81 | 1,50 | 5,1 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
 | bak | 34,9 | -0,18 | 1,14 | 4,00 | 16,7 | Søknadspliktig |
 
 ### Variant B
@@ -36,8 +36,8 @@ Samme omriss, løftet til gulvhøyde
 
 | Felt | Areal (m²) | Overkant (m fra gulv) | Største høyde (m) | Ut fra vegg (m) | Rekkverk (m) | Regel |
 |---|---|---|---|---|---|---|
-| venstre | 39,6 | -0,02 | 0,59 | 6,00 | 10,7 | Søknadspliktig |
-| foran | 7,6 | -0,02 | 0,97 | 1,50 | 4,4 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
+| venstre | 39,6 | -0,02 | 0,78 | 6,00 | 12,2 | Søknadspliktig |
+| foran | 7,6 | -0,02 | 0,97 | 1,50 | 5,1 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
 | bak | 34,9 | -0,02 | 1,30 | 4,00 | 16,7 | Søknadspliktig |
 
 ### Variant C
@@ -46,8 +46,8 @@ To nivåer: lavt mot svaberget, eget lavere nivå bak
 
 | Felt | Areal (m²) | Overkant (m fra gulv) | Største høyde (m) | Ut fra vegg (m) | Rekkverk (m) | Regel |
 |---|---|---|---|---|---|---|
-| venstre | 39,6 | -0,18 | 0,43 | 6,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
-| foran | 7,6 | -0,18 | 0,81 | 1,50 | 2,9 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
+| venstre | 39,6 | -0,18 | 0,62 | 6,00 | 8,2 | Søknadspliktig |
+| foran | 7,6 | -0,18 | 0,81 | 1,50 | 5,1 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
 | bak | 34,9 | -0,66 | 0,66 | 4,00 | 12,2 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
 
 ### Variant D
@@ -56,8 +56,8 @@ Redusert bak: bare repos og trapp ved kjøkkendøra
 
 | Felt | Areal (m²) | Overkant (m fra gulv) | Største høyde (m) | Ut fra vegg (m) | Rekkverk (m) | Regel |
 |---|---|---|---|---|---|---|
-| venstre | 39,6 | -0,18 | 0,43 | 6,00 | 0,0 | Inntil 0,5 m: normalt ikke søknadspliktig |
-| foran | 7,6 | -0,18 | 0,81 | 1,50 | 4,4 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
+| venstre | 39,6 | -0,18 | 0,62 | 6,00 | 8,2 | Søknadspliktig |
+| foran | 7,6 | -0,18 | 0,81 | 1,50 | 6,6 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
 | repos | 2,2 | -0,18 | 0,94 | 2,55 | 3,3 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
 
 Regelkolonnen følger de generelle reglene i plandokumentet. Lokal plan og strandsonen
@@ -124,15 +124,22 @@ Disse må bekreftes. Listen skal være tom før variantene vurderes.
 | `hytte.takutstikk_gavl` | 30 cm | anslag fra bilder |
 | `pipe.dybde` | 45 cm | hvor langt pipa stikker ut fra gavlen |
 | `pipe.over_mone` | 70 cm | anslag |
-| `dagens_platting.lengde` | 520 cm | uklart maal paa skisse, aapent spoersmaal 2 |
-| `dagens_platting.fra_soveromsgavl` | 0 cm | antar at plattingen ender i flukt med soveromsgavlen |
+| `dagens_platting.lengde` | 870 cm | fra bilde: gaar langs hele glassveggen og ca. 1,5 m forbi soveromsgavlen. Maalet 520 paa skissen passer ikke |
+| `dagens_platting.start_fra_pipegavl` | 0 cm | fra bilde: starter omtrent ved hjoernet mot pipegavlen |
 | `dagens_platting.gulv_til_overkant` | 18 cm | ett trinn ned fra gulvet |
 | `platting_a.dekketykkelse` | 25 cm | bjelkelag og bord, anslag |
 | `orientering.pipegavl_mot_forkant` | 1 ja/nei | de 150 cm foran pipegavlen ligger ved forkanten der 600+510+400 er maalt |
 | `orientering.venstre_felt_ved_glassvegg` | 1 ja/nei | venstre felt stikker 6 m ut fra glassveggen |
-| `terreng_antatt.gulv_over_terreng_glassvegg` | 50 cm | anslag, svaberg ved dagens platting |
+| `terreng_antatt.gulv_over_terreng_glassvegg` | 65 cm | fra bilde: ved pipegavlen ligger plattingen ca. 45 cm over berget |
+| `terreng_antatt.gulv_over_terreng_glassvegg_soveromsende` | 35 cm | fra bilde: berget moeter plattingen i enden mot soveromsgavlen |
 | `terreng_antatt.gulv_over_terreng_bak` | 100 cm | anslag fra bilder |
 | `terreng_antatt.fall_bak_per_meter` | 7.5 cm | anslag, terrenget faller bak hytta |
+| `bod.x` | 1380 cm | fra bilde, maa maales fra to hyttehjoerner |
+| `bod.y` | 1100 cm | fra bilde, maa maales fra to hyttehjoerner |
+| `bod.lengde` | 300 cm | fra bilde |
+| `bod.bredde` | 240 cm | fra bilde |
+| `bod.hoyde` | 215 cm | fra bilde |
+| `bod.rotasjon` | 25 grader | fra bilde |
 | `georef.ost` | 604289 m | adressepunkt, ikke kontrollert |
 | `georef.nord` | 6562702 m | adressepunkt, ikke kontrollert |
 | `georef.gulv_nn2000` | 0 m | 0 = ukjent. Regnes da fra terrengmodellen og gulv_over_terreng_bak |

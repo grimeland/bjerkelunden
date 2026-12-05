@@ -84,8 +84,8 @@ def bygg_dagens(P, aapninger, colls, mats, terreng):
     B, L = P("hytte.bredde"), P("hytte.lengde")
     eks = colls["30_EKSISTERENDE"]
     br, lg = P("dagens_platting.bredde"), P("dagens_platting.lengde")
-    y1 = L - P("dagens_platting.fra_soveromsgavl")
-    y0 = y1 - lg
+    y0 = P("dagens_platting.start_fra_pipegavl")
+    y1 = y0 + lg
     topp = -P("dagens_platting.gulv_til_overkant")
     geo.boks("Dagens_platting", -br, 0, y0, y1, topp - 0.12, topp, eks, mats["terrasse_graanet"])
     hjorner = [(-br, y0), (0, y0), (0, y1), (-br, y1)]
@@ -99,3 +99,25 @@ def bygg_dagens(P, aapninger, colls, mats, terreng):
     trapp(s, (B, midt), (1, 0), 1.0, 0.0, terreng)
     s.ferdig("Dagens_trapp_bak", eks, mats["terrasse_graanet"])
     return {"dagens_poly": hjorner, "dagens_topp": topp}
+
+
+def bygg_bod(P, coll, mats, terreng):
+    """Snekkerbua: svart stående kledning, flatt tak, hvitt vindu og røykrør."""
+    cx, cy = P("bod.x"), P("bod.y")
+    lg, br, h = P("bod.lengde"), P("bod.bredde"), P("bod.hoyde")
+    rot = math.radians(P("bod.rotasjon"))
+    z0 = float(terreng.z(cx, cy)) + 0.15
+    deler = [
+        geo.boks("Bod_vegger", -lg / 2, lg / 2, -br / 2, br / 2, -0.3, h, coll, mats["kledning_svart"]),
+        geo.boks("Bod_tak", -lg / 2 - 0.25, lg / 2 + 0.25, -br / 2 - 0.25, br / 2 + 0.25, h, h + 0.12, coll, mats["bodtak"]),
+        geo.boks("Bod_vindu_karm", -lg / 2 - 0.03, -lg / 2 + 0.03, -0.55, 0.55, 1.05, 1.65, coll, mats["karm_hvit"]),
+        geo.boks("Bod_vindu_glass", -lg / 2 - 0.04, -lg / 2 + 0.04, -0.49, 0.49, 1.11, 1.59, coll, mats["glass"]),
+        geo.boks("Bod_vindu_post", -lg / 2 - 0.05, -lg / 2 + 0.05, -0.03, 0.03, 1.05, 1.65, coll, mats["karm_hvit"]),
+        geo.boks("Bod_roykror", lg / 2 - 0.6, lg / 2 - 0.45, 0.3, 0.45, h, h + 0.7, coll, mats["takpapp"]),
+    ]
+    for ob in deler:
+        ob.location = (cx, cy, z0)
+        ob.rotation_euler = (0, 0, rot)
+    c, s = math.cos(rot), math.sin(rot)
+    hjorner = [(-lg / 2 - 0.3, -br / 2 - 0.3), (lg / 2 + 0.3, -br / 2 - 0.3), (lg / 2 + 0.3, br / 2 + 0.3), (-lg / 2 - 0.3, br / 2 + 0.3)]
+    return [(cx + x * c - y * s, cy + x * s + y * c) for x, y in hjorner]

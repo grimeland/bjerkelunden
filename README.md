@@ -6,18 +6,29 @@
 
 ## Status: første utkast
 
-Bygget: hytta utvendig, dagens platting, variant A–D med rekkverk, trinn og stolper, en landbit på 40 × 40 m, faste kameraer og sol, og en talltabell per variant.
+Bygget: hytta utvendig, snekkerbua, dagens platting, variant A–D med rekkverk, trinn og stolper, en landbit på 40 × 40 m med vegetasjon, faste kameraer og sol, en talltabell per variant, og en nettvisning i `web/`.
 
 **Dette er ikke målt ennå:**
 
-- **Terrenget er antatt.** Det er en enkel flate laget av to anslag (50 cm fra gulv til terreng ved glassveggen, 100 cm bak). Alle høyder over terreng, rekkverk og regelvurderinger følger av dette.
+- **Terrenget er antatt.** Det er en enkel flate laget av anslag fra bilder. Alle høyder over terreng, rekkverk og regelvurderinger følger av dette.
 - **Alle høyder på hytta er antatt:** vegghøyde, takvinkel, takutstikk, veggtykkelse.
 - **Dører og vinduer er plassert etter bilder,** ikke mål.
+- **Vegetasjon og bod står omtrentlig,** etter bilder.
 - **Himmelretningen er antatt,** så skyggene er ikke riktige.
 
-Ikke med ennå: interiør, furuer, stein, bod, bålplass, luftledning, ekte materialer.
+Ikke med ennå: interiør, bålplass, luftledning, ekte materialer.
 
 Hele listen over antatte mål står nederst i `rapport/varianter.md`.
+
+## Vegetasjon
+
+Vegetasjonen skal gi en følelse av stedet, ikke være en modell av hver busk:
+
+- Bakken er farget etter bilder: åpent svaberg foran glassveggen, lyng bak og på sidene.
+- Skogen rundt vises som kulisser: fotoutklipp av furuskogen langs kanten av landbiten.
+- De nære trærne er en modellert stamme med en fotografert krone som alltid vender mot kameraet.
+
+Utklippene lages av `tools/lag_tresprites.py` fra egne foto. Himmelen fjernes automatisk etter farge, så kantene er grove. Vil du ha penere trær, kan du legge egne PNG-filer med gjennomsiktig bakgrunn i `web/modell/veg/` med samme navn. Fotoene selv ligger ikke i repoet.
 
 ## Prinsipp
 
@@ -28,6 +39,7 @@ Alle mål står i `params/`. Skriptene leser målene og bygger modellen på nytt
 | `params/maal.toml` | Mål på hytte, platting og terreng. Hvert mål er merket `maalt` eller `antatt` |
 | `params/aapninger.toml` | Dører og vinduer |
 | `params/varianter.toml` | Variant A–D: nivå på hvert felt, og om baksiden er et helt felt eller et repos |
+| `params/vegetasjon.toml` | Trær, skogkulisser og hvor svaberget er åpent |
 
 Koordinater: origo er utvendig hjørne der glassveggen møter pipegavlen. X går langs pipegavlen, Y langs glassveggen. Høyde 0 er overkant gulv i stua.
 
@@ -46,7 +58,7 @@ pip install bpy
 python blender/bygg.py --render
 ```
 
-Uten `--render` bygges bare modellen og tabellen, og det tar noen sekunder. Med `--render` lages 27 bilder, og det tar rundt et kvarter på en vanlig maskin. `--tilstand A` og `--kamera oye_bak` begrenser hva som rendres.
+Uten `--render` bygges bare modellen og tabellen. Med `--render` lages 27 bilder, og det tar rundt et kvarter på en vanlig maskin. `--tilstand A` og `--kamera oye_bak` begrenser hva som rendres. `--web` skriver en lett utgave til nettvisningen, se `web/README.md`.
 
 Resultat:
 
@@ -73,13 +85,13 @@ Før dette gir riktig resultat, må `georef` i `maal.toml` rettes: koordinaten f
 |---|---|
 | `params/` | Mål og varianter |
 | `blender/` | Skriptene som bygger modellen |
-| `tools/` | Kontroll av mål, omgjøring av terreng, sammenligningsark |
+| `tools/` | Kontroll av mål, omgjøring av terreng, sammenligningsark, treutklipp |
 | `rapport/` | Talltabell og sammenligningsark. Lages av skriptene |
 | `renders/` | Bilder. Lages av skriptene |
 | `ref/` | Tegninger og skisser |
 | `data/` | Terreng, ortofoto, teksturer. Ligger ikke i Git |
-| `web/` | Tom nå. Nettvisning senere |
+| `web/` | Nettvisningen. Statisk side, klar for Vercel |
 
 ## Collections i Blender-filen
 
-`10_TERRENG`, `20_HYTTE_UTE`, `30_EKSISTERENDE`, `50_VAR_A` til `53_VAR_D`, `90_KAMERA_SOL`. Én variant vises om gangen. `00_REF`, `21_HYTTE_INNE` og `40_VEGETASJON` er opprettet, men tomme.
+`10_TERRENG`, `20_HYTTE_UTE`, `30_EKSISTERENDE`, `32_BOD`, `40_VEGETASJON`, `50_VAR_A` til `53_VAR_D`, `90_KAMERA_SOL`. Én variant vises om gangen. `00_REF` og `21_HYTTE_INNE` er opprettet, men tomme.
