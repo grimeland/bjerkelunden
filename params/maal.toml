@@ -1,0 +1,42 @@
+# Alle mål for hytta på Bjerkelunden 8.
+# Lengder i cm. status = "maalt" (låst, fra tegning eller målt på stedet)
+# eller "antatt" (må bekreftes på måleturen).
+# verdi = 0 med status "antatt" betyr: ikke kjent ennå.
+
+[hytte]
+lengde          = { verdi = 722, status = "maalt", kilde = "tegning" }
+bredde          = { verdi = 510, status = "maalt", kilde = "tegning, bekreftet" }
+gulv_over_terreng_bak = { verdi = 100, status = "antatt", kilde = "anslag fra bilder" }
+veggtykkelse    = { verdi = 0, status = "antatt", kilde = "maales i en doeraapning" }
+hoyde_gulv_til_renne = { verdi = 0, status = "antatt", kilde = "maaleliste" }
+hoyde_gulv_til_mone  = { verdi = 0, status = "antatt", kilde = "maaleliste" }
+
+[pipe]
+bredde              = { verdi = 50,  status = "maalt", kilde = "skisse" }
+fra_hjorne_glassvegg = { verdi = 240, status = "maalt", kilde = "skisse" }
+rest_til_hjorne     = { verdi = 220, status = "maalt", kilde = "skisse" }
+
+[dagens_platting]
+bredde = { verdi = 234, status = "maalt", kilde = "skisse" }
+lengde = { verdi = 520, status = "antatt", kilde = "uklart maal paa skisse, aapent spoersmaal 2" }
+gulv_til_overkant = { verdi = 0, status = "antatt", kilde = "maaleliste, ett trinn ned" }
+
+# Variant A: tegningen slik den er.
+[platting_a]
+total_lengde   = { verdi = 1510, status = "maalt", kilde = "tegning" }
+total_bredde   = { verdi = 872,  status = "maalt", kilde = "tegning" }
+felt_venstre   = { verdi = 600,  status = "maalt", kilde = "tegning" }
+felt_midt      = { verdi = 510,  status = "maalt", kilde = "tegning" }
+felt_hoyre     = { verdi = 400,  status = "maalt", kilde = "tegning" }
+foran_pipegavl = { verdi = 150,  status = "maalt", kilde = "tegning" }
+venstre_rett_nede = { verdi = 400, status = "maalt", kilde = "skisse" }
+venstre_rett_oppe = { verdi = 222, status = "maalt", kilde = "skisse" }
+venstre_skraakant = { verdi = 443, status = "maalt", kilde = "beregnet, tegningens 400 er feil" }
+
+[georef]
+# Foreloepig punkt fra tredjepart. Kontrolleres i norgeskart.no.
+epsg   = 25832
+ost    = { verdi = 604289,  status = "antatt", kilde = "adressepunkt, ikke kontrollert" }
+nord   = { verdi = 6562702, status = "antatt", kilde = "adressepunkt, ikke kontrollert" }
+hoyde_gulv_nn2000_cm = { verdi = 0, status = "antatt", kilde = "hentes fra terrengmodell" }
+rotasjon_grader = { verdi = 0, status = "antatt", kilde = "leses av ortofoto" }

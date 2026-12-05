@@ -1,0 +1,22 @@
+# Tunge filer holdes utenfor Git. Skriptene bygger modellen på nytt.
+data/*
+!data/README.md
+*.blend
+*.blend1
+*.tif
+*.tiff
+*.laz
+*.las
+*.ecw
+*.jp2
+
+# Python og system
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+
+# Nettvisning (senere)
+node_modules/
+.vercel/
+.env*
