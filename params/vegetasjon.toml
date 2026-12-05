@@ -1,27 +1,19 @@
-# Vegetasjon rundt hytta, vist med utklipp fra egne foto (05.12.2026).
+# Vegetasjon rundt hytta: enkle, modellerte trær i illustrasjonsstil.
 #
-# Tanken er å gi en følelse av stedet, ikke å modellere hver busk:
-#  - Bakken er farget etter bildene: åpent svaberg foran glassveggen, lyng ellers.
-#  - Skogen rundt vises som kulisser: fotoutklipp av furuskogen langs kanten av landbiten.
-#  - De nære trærne er en modellert stamme med en fotografert krone som alltid vender mot kamera.
+# Bakken er farget som åpent svaberg foran glassveggen og lyng ellers.
+# De nære trærne står omtrent der bildene fra stedet viser. Resten er strødd rundt
+# kanten for å vise at hytta ligger i furuskog.
 #
-# Høydene er anslått ved å sammenligne med hytta i bildene (møne ca. 3,9 m over bakken).
 # Plasseringene er anslått fra bilder, ikke målt. Mål inn de nære trærne
 # (måleliste, kapittel 7) og sett status = "maalt".
 
 [strodd]
 fro = 11                 # samme tall gir samme plassering hver gang
-hoye_furuer = 0          # 11–15 m, står på avstand
+hoye_furuer = 16         # 6–9,5 m, står på avstand
 hoye_fri_sone = 1300     # cm fra hytte og dagens platting
-lave_furuer = 2          # krokete kystfuruer, 4–7 m, bak og på sidene
+lave_furuer = 7          # krokete kystfuruer, 3,5–5,5 m, bak og på sidene
 lave_fri_sone = 850
 min_avstand = 350        # cm mellom stammer
-nett_hoye_furuer = 16    # nettvisningen har enkelttrær i stedet for kulisser
-nett_lave_furuer = 7
-
-[kulisser]
-hoyde = 1200             # cm
-innrykk = 60             # cm inn fra kanten av landbiten
 
 # Åpent svaberg foran glassveggen: rektangel i modellens koordinater (cm).
 [svaberg]

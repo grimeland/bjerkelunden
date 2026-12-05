@@ -86,11 +86,11 @@ def main():
     fot = (min(p[0] for p in dp), min(0, min(p[1] for p in dp)), B, max(L, max(p[1] for p in dp)))
     sperrer = [[(0, 0), (B, 0), (B, L), (0, L)], dp, bod_poly] + list(platting.felt_polygoner(P).values())
     sikt = [((k.location.x, k.location.y), (B / 2, L / 2)) for k in kameraer.values() if k.data.type == "PERSP"]
-    veg, plater, kulisser, veg_web = vegetasjon.bygg_vegetasjon(P, V, colls["40_VEGETASJON"], terr, fot, sperrer, sikt)
+    veg = vegetasjon.bygg_vegetasjon(P, V, colls["40_VEGETASJON"], terr, fot, sperrer, sikt)
     print("Vegetasjon:", ", ".join(f"{k} {v}" for k, v in veg.items()))
 
     if arg.web:
-        mb = eksport.eksporter_web(colls, var_colls, tall, terr, P, veg_web)
+        mb = eksport.eksporter_web(colls, var_colls, tall, terr, P)
         print("Eksportert til web/modell/:", ", ".join(f"{k} {v} MB" for k, v in mb.items()))
         return
 
@@ -123,7 +123,6 @@ def main():
                 if kam["bare"] and tilstand not in kam["bare"].split(","):
                     continue
                 sc.camera = kam
-                vegetasjon.vend_mot(kam, plater, kulisser)
                 # Planbildet skal vise plattingen, så trærne skjules der.
                 colls["40_VEGETASJON"].hide_render = arg.uten_vegetasjon or kam.data.type == "ORTHO"
                 colls["15_EIENDOM"].hide_render = kam.data.type != "ORTHO"
@@ -135,7 +134,6 @@ def main():
 
     vis("A")
     sc.camera = kameraer["oversikt_glass"]
-    vegetasjon.vend_mot(sc.camera, plater, kulisser)
     ut = ROT / "ut"
     ut.mkdir(exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(ut / "hytta.blend"))

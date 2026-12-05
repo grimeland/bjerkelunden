@@ -70,6 +70,7 @@ rotasjon = { verdi = 25, enhet = "grader", status = "antatt", kilde = "fra bilde
 
 [utsnitt]
 naerbit_side = { verdi = 4000, status = "maalt", kilde = "valgt: 40 x 40 m" }
+sokkel       = { verdi = 600,  status = "maalt", kilde = "valgt: tykkelse paa landbiten under laveste terreng" }
 rute         = { verdi = 25,   status = "maalt", kilde = "valgt: samme rutenett som laserdataene" }
 
 # Fra matrikkelen (Kartverket, Eiendomskart Teig, hentet 05.12.2026).
