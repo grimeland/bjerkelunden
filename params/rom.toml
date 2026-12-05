@@ -1,0 +1,55 @@
+# Innvendig: planloesning og faste elementer. Alt i cm, maalt fra samme nullpunkt som resten:
+# y fra utvendig pipegavl, x fra utvendig glassvegg, z fra overkant stuegulv.
+# Alt her er anslag fra bilder (05.12.2026) til Erlend har maalt. Se plan-interior.md.
+
+[plan]
+skillevegg_fra_pipegavl = { verdi = 450, status = "antatt", kilde = "avstand fra utvendig pipegavl til stuesiden av skilleveggen. Anslag fra hvor vinduene sitter" }
+skillevegg_tykkelse     = { verdi = 10,  status = "antatt", kilde = "lett innervegg, anslag" }
+bad_bredde              = { verdi = 165, status = "antatt", kilde = "badet ligger paa bakveggsiden, under badevinduet. Innvendig bredde, anslag" }
+dor_bredde              = { verdi = 80,  status = "antatt", kilde = "innerdoerer, anslag" }
+dor_hoyde               = { verdi = 200, status = "antatt", kilde = "anslag" }
+veggplate_tykkelse      = { verdi = 1.2, status = "antatt", kilde = "bjoerkefiner innvendig, anslag" }
+gulvbord_tykkelse       = { verdi = 2,   status = "antatt", kilde = "furugulv oppaa bjelkelaget. Gulvtykkelse ellers i maal.toml" }
+
+[hems]
+gulv_over_stuegulv = { verdi = 210, status = "antatt", kilde = "overkant hemsgulv, anslag" }
+gulvtykkelse       = { verdi = 12,  status = "antatt", kilde = "bjelker og bord, anslag" }
+utstikk_over_stue  = { verdi = 60,  status = "antatt", kilde = "hvor langt hemsen gaar forbi skilleveggen, anslag" }
+front_hoyde        = { verdi = 80,  status = "antatt", kilde = "brystning/rekkverk i hemsfronten, anslag" }
+
+[bjelker]
+antall   = { verdi = 3,  status = "antatt", kilde = "tre doble bjelker paa tvers i stua, fra bilder" }
+bredde   = { verdi = 5,  status = "antatt", kilde = "hver av de to bjelkene i paret" }
+hoyde    = { verdi = 20, status = "antatt", kilde = "anslag" }
+mellomrom = { verdi = 5, status = "antatt", kilde = "luft mellom de to i paret" }
+underkant_over_gulv = { verdi = 225, status = "antatt", kilde = "anslag, litt under raftet" }
+
+[peis]
+bredde = { verdi = 100, status = "antatt", kilde = "hvit peis mot pipegavlen, anslag" }
+dybde  = { verdi = 55,  status = "antatt", kilde = "anslag" }
+hoyde  = { verdi = 110, status = "antatt", kilde = "anslag" }
+pipevegg_bredde = { verdi = 130, status = "antatt", kilde = "graa pipevegg bak peisen, anslag" }
+
+[kjokken]
+benk_dybde   = { verdi = 60,  status = "antatt", kilde = "standard" }
+benk_hoyde   = { verdi = 90,  status = "antatt", kilde = "standard" }
+overskap_dybde = { verdi = 35, status = "antatt", kilde = "standard" }
+overskap_underkant = { verdi = 145, status = "antatt", kilde = "standard" }
+overskap_hoyde = { verdi = 70, status = "antatt", kilde = "standard" }
+langs_bakvegg_fra = { verdi = 40, status = "antatt", kilde = "benken langs bakveggen starter her, maalt fra pipegavlen. Slutter ved kjoekkendoera" }
+langs_pipegavl_til = { verdi = 330, status = "antatt", kilde = "benken langs pipegavlen gaar fra bakveggen hit, maalt fra glassveggen" }
+
+[benk]
+lengde = { verdi = 180, status = "antatt", kilde = "sittebenk under det hoeye vinduet paa pipegavlen" }
+dybde  = { verdi = 55,  status = "antatt", kilde = "anslag" }
+hoyde  = { verdi = 45,  status = "antatt", kilde = "anslag" }
+
+[seng]
+bredde = { verdi = 160, status = "antatt", kilde = "plassbygd seng, anslag" }
+lengde = { verdi = 200, status = "antatt", kilde = "anslag" }
+hoyde  = { verdi = 50,  status = "antatt", kilde = "ramme, anslag" }
+
+[spisebord]
+lengde = { verdi = 160, status = "antatt", kilde = "loest moebel, bare volum" }
+bredde = { verdi = 80,  status = "antatt", kilde = "" }
+hoyde  = { verdi = 75,  status = "antatt", kilde = "" }

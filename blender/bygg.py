@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import bpy  # noqa: E402
 
-from hytta import eksport, geo, hytte, kamera, platting, rapport, scene, terreng as terrengmod, vegetasjon  # noqa: E402
+from hytta import eksport, geo, hytte, inne, kamera, platting, rapport, scene, terreng as terrengmod, vegetasjon  # noqa: E402
 from hytta.params import ROT, Maal, les_aapninger, les_varianter  # noqa: E402
 
 
@@ -67,6 +67,7 @@ def main():
     landbit = terrengmod.bygg_landbit(terr, P, colls["10_TERRENG"], mats)
     hytte.bygg_hytte(P, aapninger, colls, mats, terr)
     dagens = hytte.bygg_dagens(P, aapninger, colls, mats, terr)
+    inne.bygg_inne(P, aapninger, colls, mats)
 
     tall, var_colls = [], {}
     for i, (navn, v) in enumerate(varianter.items()):
