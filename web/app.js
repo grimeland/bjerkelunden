@@ -120,6 +120,15 @@ const STOY = {
   bar: `float n = stoy(vVerden.xz * 1.6 + vVerden.y * 0.7) * 0.6 + stoy(vVerden.xy * 7.0 + vVerden.z * 5.0) * 0.4;
     diffuseColor.rgb = mix(diffuseColor.rgb * 0.78, diffuseColor.rgb * 1.30 + vec3(0.035, 0.045, 0.0), n);
     diffuseColor.rgb *= 0.90 + 0.20 * hsh(floor(vVerden.xy * 38.0) + floor(vVerden.z * 38.0));`,
+  // Terrassebord: svake fuger for hver 12,5 cm langs glassveggen, litt ulik tone fra bord til bord,
+  // og fine årer på langs. Bare på flater som vender opp.
+  dekke: `if (vVerdenN.y > 0.6) {
+      float b = vVerden.x / 0.125;
+      float nr = floor(b), fuge = abs(fract(b) - 0.5) * 2.0;
+      diffuseColor.rgb *= 0.955 + 0.09 * hsh(vec2(nr, floor(vVerden.z / 3.6 + hsh(vec2(nr, 7.0)))));
+      diffuseColor.rgb *= 0.965 + 0.07 * stoy(vec2(vVerden.x * 60.0, vVerden.z * 2.5));
+      diffuseColor.rgb *= 1.0 - 0.16 * smoothstep(0.90, 0.97, fuge);
+    }`,
   // Bark: loddrette striper.
   bark: `float n = stoy(vec2((vVerden.x + vVerden.z) * 26.0, vVerden.y * 2.2));
     diffuseColor.rgb *= 0.84 + 0.30 * n;`,
@@ -127,11 +136,12 @@ const STOY = {
 function leggStoy(m, type) {
   m.onBeforeCompile = (sk) => {
     sk.vertexShader = sk.vertexShader
-      .replace("#include <common>", "#include <common>\nvarying vec3 vVerden;")
-      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvVerden = (modelMatrix * vec4(position, 1.0)).xyz;");
+      .replace("#include <common>", "#include <common>\nvarying vec3 vVerden;\nvarying vec3 vVerdenN;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvVerden = (modelMatrix * vec4(position, 1.0)).xyz;\nvVerdenN = normalize(mat3(modelMatrix) * normal);");
     sk.fragmentShader = sk.fragmentShader
       .replace("#include <common>", `#include <common>
         varying vec3 vVerden;
+        varying vec3 vVerdenN;
         float hsh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
         float stoy(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
           return mix(mix(hsh(i), hsh(i + vec2(1, 0)), f.x), mix(hsh(i + vec2(0, 1)), hsh(i + vec2(1, 1)), f.x), f.y); }`)
@@ -151,7 +161,8 @@ function klargjor(navn, rot) {
       if (/sokkel/i.test(m.name)) { m.vertexColors = false; m.color.set(0xc9c5b8); }
       if (/^bakke/i.test(m.name)) leggStoy(m, "bakke");
       if (/^bar_/i.test(m.name)) leggStoy(m, "bar");
-      if (/^stamme_farger|^bark/i.test(m.name)) leggStoy(m, "bark");      // ren betonggrå sokkel
+      if (/^stamme_farger|^bark/i.test(m.name)) leggStoy(m, "bark");
+      if (/^terrasse/i.test(m.name)) leggStoy(m, "dekke");      // ren betonggrå sokkel
     }
   });
 }
