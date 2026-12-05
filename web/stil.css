@@ -96,20 +96,41 @@ h2 { font-size: 13px; font-weight: 500; margin: 22px 0 10px; }
   background: rgba(255, 255, 255, 0.9); font-size: 13px;
 }
 
-@media (max-width: 820px) {
-  /* Papirkorn over hele bildet, som på en trykt illustrasjon. */
-#korn {
-  position: fixed; inset: 0; pointer-events: none; opacity: 0.11; mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.33  0 0 0 0 0.28  0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
-}
+#tittel, #meny { display: none; }
 
-#panel { top: auto; left: 12px; right: 12px; bottom: 84px; width: auto; max-height: 38vh; padding: 18px 16px; border-radius: 22px; }
-  h1 { font-size: 20px; margin-bottom: 8px; }
-  #panel h2:first-of-type, .intro { display: none; }
-  #kort { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
-  .kort { min-width: 220px; }
-  #verktoy { left: 50%; bottom: 12px; flex-direction: column-reverse; }
-  #flak { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); }
+/* Mobil: tittel og verktøymeny øverst, alternativene som en rad nederst. */
+@media (max-width: 820px) {
+  #tittel {
+    display: block; position: fixed; top: 12px; left: 12px; padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); border-radius: 14px;
+    font-size: 16px; font-weight: 500; box-shadow: 0 4px 16px rgba(60, 50, 30, 0.10);
+  }
+  #panel {
+    top: auto; left: 0; right: 0; bottom: 0; width: auto; padding: 12px 12px 14px;
+    border-radius: 22px 22px 0 0; overflow: visible;
+  }
+  #panel h1, #panel h2, .intro { display: none; }
+  .varsel { margin: 0 0 10px; padding: 7px 10px; font-size: 11.5px; }
+  #kort { flex-direction: row; gap: 10px; overflow-x: auto; padding: 2px; scroll-snap-type: x proximity; }
+  .kort { flex: 0 0 132px; scroll-snap-align: start; border-radius: 14px; }
+  .kort img { aspect-ratio: 4 / 3; }
+  .kort .inn { padding: 8px 10px 9px; }
+  .kort .navn { font-size: 13.5px; }
+  .kort .ide, .tall { display: none; }
+
+  #verktoy { top: 12px; right: 12px; left: auto; bottom: auto; transform: none; align-items: flex-end; gap: 8px; }
+  #meny {
+    all: unset; display: block; order: 0; cursor: pointer; padding: 10px 16px; border-radius: 14px;
+    background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px);
+    font-size: 15px; font-weight: 500; box-shadow: 0 4px 16px rgba(60, 50, 30, 0.10);
+  }
+  #meny[aria-expanded="true"] { background: var(--kort-valgt); color: #fff; }
+  #meny:focus-visible { outline: 2px solid #7a7a7a; }
+  #knapper { display: none; order: 1; flex-direction: column; align-items: stretch; min-width: 150px; }
+  #verktoy.aapen #knapper { display: flex; }
+  #flak { order: 2; width: min(320px, calc(100vw - 24px)); }
+  #verktoy:not(.aapen) #flak { display: none; }
+  #laster { top: 64px; right: 12px; }
 }
 
 /* ?ren i adressen skjuler panelene. Brukes når småbildene til kortene lages. */
