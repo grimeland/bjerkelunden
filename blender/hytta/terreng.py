@@ -90,7 +90,7 @@ def bygg_landbit(terreng, P, coll, mats):
     ys = np.linspace(L / 2 - side / 2, L / 2 + side / 2, n)
     X, Y = np.meshgrid(xs, ys)
     Z = terreng.z(X, Y)
-    bunn = float(Z.min()) - 2.0
+    bunn = float(Z.min()) - P("utsnitt.sokkel")
 
     topp = np.column_stack([X.ravel(), Y.ravel(), Z.ravel()])
     idx = np.arange(n * n).reshape(n, n)

@@ -22,7 +22,7 @@ def _eksporter(objekter, fil):
         bpy.ops.export_scene.gltf(**felles)
 
 
-def eksporter_web(colls, var_colls, tall, terreng, P, vegetasjon):
+def eksporter_web(colls, var_colls, tall, terreng, P):
     ut = ROT / "web" / "modell"
     ut.mkdir(parents=True, exist_ok=True)
     alle = [colls[n] for n in colls] + list(var_colls.values())
@@ -49,7 +49,6 @@ def eksporter_web(colls, var_colls, tall, terreng, P, vegetasjon):
         "varianter": tall,
         "antatte_maal": len(P.alle_antatte()),
         "eiendom": {"gnr": P("eiendom.gnr"), "bnr": P("eiendom.bnr"), "fnr": P("eiendom.fnr"), "type": "punktfeste"},
-        "vegetasjon": vegetasjon,
     }
     (ut / "modell.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
     return storrelse

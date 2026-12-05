@@ -1,4 +1,4 @@
-"""Furuer, bjørk, lyng og bakke rundt hytta. Stilisert, lagt etter bilder fra stedet."""
+"""Trær og bakke rundt hytta. Enkle, modellerte trær i illustrasjonsstil, plassert etter bilder fra stedet."""
 import math
 import random
 import tomllib
@@ -15,7 +15,6 @@ from .params import ROT
 LETT = False
 
 # Materialindekser i treobjektet.
-BARK_NEDE, BARK_OPPE, FURUBAR, BJORKESTAMME, BJORKELAUV, TORR, GRANBAR = range(7)
 
 
 def les_vegetasjon():
@@ -103,27 +102,44 @@ def _stamme(bm, sti, r0, r_topp, skifte, mat_nede, mat_oppe):
 
 # Utklippene i web/modell/veg/. forhold = bredde/høyde, anker = hvor stammen går inn (0–1),
 # krone = hvor stor del av treets høyde bildet dekker.
-SPRITES = {
-    "furu": {"bilde": "storfuru", "forhold": 1.38, "anker": 0.36, "krone": 0.58, "krok": 0.012, "ved": BARK_NEDE},
-    "krokfuru": {"bilde": "krokfuru", "forhold": 1.52, "anker": 0.60, "krone": 0.42, "krok": 0.07, "ved": BARK_NEDE},
-    "torrfuru": {"bilde": "torrfuru", "forhold": 0.74, "anker": 0.36, "krone": 0.55, "krok": 0.02, "ved": TORR},
-}
-SKOGKANT_FORHOLD = 1.44
+STAMME, KRONE_A, KRONE_B, TORRVED = range(4)
+
+
+def _krone(bm, sti, hoyde, start, antall, bred, rng):
+    """Furukrone som noen få myke, flate skyer rundt toppen av stammen."""
+    v = rng.uniform(0, 2 * math.pi)
+    for i in range(antall):
+        t = start + (0.98 - start) * (i / max(1, antall - 1)) ** 0.85
+        avsmalning = 1.0 - 0.6 * ((t - start) / (1 - start)) ** 1.4
+        b = hoyde * rng.uniform(0.075, 0.105) * bred * (0.75 + 0.25 * avsmalning)
+        ut = hoyde * rng.uniform(0.02, 0.09) * avsmalning * bred
+        v += 2.4 + rng.uniform(-0.5, 0.5)
+        p = _langs(sti, t)
+        _kule(bm, (p.x + ut * math.cos(v), p.y + ut * math.sin(v), p.z),
+              (b, b * rng.uniform(0.85, 1.0), b * rng.uniform(0.40, 0.52)), 0.07, rng,
+              KRONE_A if rng.random() < 0.55 else KRONE_B, deling=3, frekvens=1.6)
 
 
 def _tre(bm, type_, x, y, z, hoyde, rng):
-    """Modellert stamme opp til kronen. Returnerer hvor fotokronen skal stå."""
-    sp = SPRITES[type_]
-    stamme_h = hoyde * (1 - sp["krone"]) + hoyde * sp["krone"] * 0.25
-    sti = _sti(x, y, z, stamme_h, sp["krok"], rng, ledd=4)
-    r0 = 0.011 * hoyde + rng.uniform(0.04, 0.07)
-    _stamme(bm, sti, r0, r0 * 0.6, 0.55 if sp["ved"] == BARK_NEDE else 1.0, sp["ved"],
-            BARK_OPPE if sp["ved"] == BARK_NEDE else TORR)
-    feste = _langs(sti, (hoyde * (1 - sp["krone"]) + 0.3) / (stamme_h + 0.3))
-    h = hoyde * sp["krone"]
-    return {"bilde": sp["bilde"], "x": round(feste.x, 3), "y": round(feste.y, 3), "z": round(feste.z, 3),
-            "hoyde": round(h, 3), "bredde": round(h * sp["forhold"], 3), "anker": sp["anker"],
-            "speil": rng.random() < 0.5}
+    """Enkelt, modellert tre: slank stamme og en rolig krone. Ingen foto."""
+    if type_ == "torrfuru":
+        sti = _sti(x, y, z, hoyde, 0.02, rng, ledd=4)
+        r0 = 0.016 * hoyde + 0.04
+        _stamme(bm, sti, r0, r0 * 0.3, 1.0, TORRVED, TORRVED)
+        for t in (0.55, 0.7, 0.85):
+            p = _langs(sti, t)
+            v = rng.uniform(0, 2 * math.pi)
+            lengde = hoyde * rng.uniform(0.07, 0.13)
+            _ror(bm, p, (p.x + lengde * math.cos(v), p.y + lengde * math.sin(v), p.z + lengde * 0.3), r0 * 0.3, r0 * 0.08, TORRVED, kanter=6)
+        return
+    krok = 0.07 if type_ == "krokfuru" else 0.012
+    sti = _sti(x, y, z, hoyde * 0.95, krok, rng, ledd=5)
+    r0 = 0.009 * hoyde + rng.uniform(0.04, 0.06)
+    _stamme(bm, sti, r0, r0 * 0.35, 1.0, STAMME, STAMME)
+    if type_ == "krokfuru":
+        _krone(bm, sti, hoyde, rng.uniform(0.55, 0.65), rng.randint(3, 4), 2.3, rng)
+    else:
+        _krone(bm, sti, hoyde, rng.uniform(0.55, 0.66), rng.randint(4, 6), 1.5, rng)
 
 
 # ---------- materialer ----------
@@ -258,14 +274,14 @@ def farg_terreng(landbit, V):
             sum_ += np.sin(k * (x * np.cos(v) + y * np.sin(v)) + fase)
         return np.clip(0.5 + sum_ / 6.0, 0, 1)
 
-    # Illustrasjonspalett: lyst, varmt berg og dempet salviegrønn lyng, med myke overganger.
+    # Illustrasjonspalett: lyst, varmt berg og frisk sommergrønn lyng, med myke overganger.
     grov, fin, flekk = ujevn(0.22, 1), ujevn(0.7, 2), ujevn(0.45, 3)
-    berg = np.outer(1 - grov, (0.80, 0.78, 0.74)) + np.outer(grov, (0.86, 0.84, 0.80))
-    stro = np.array((0.74, 0.74, 0.62))
+    berg = np.outer(1 - grov, (0.84, 0.81, 0.75)) + np.outer(grov, (0.90, 0.88, 0.83))
+    stro = np.array((0.74, 0.80, 0.52))
     andel = np.clip((flekk - 0.60) / 0.25, 0, 1)[:, None] * 0.7
     foran = berg * (1 - andel) + stro * andel
-    lyng = np.outer(1 - fin, (0.60, 0.68, 0.50)) + np.outer(fin, (0.68, 0.73, 0.56))
-    lyng = lyng * (1 - 0.25 * flekk[:, None]) + np.outer(0.25 * flekk, (0.70, 0.66, 0.60))
+    lyng = np.outer(1 - fin, (0.46, 0.68, 0.32)) + np.outer(fin, (0.60, 0.77, 0.38))
+    lyng = lyng * (1 - 0.22 * flekk[:, None]) + np.outer(0.22 * flekk, (0.78, 0.62, 0.72))     # et drag av lyngrosa
     w = np.clip((f - 0.25) / 0.5, 0, 1)[:, None]
     rgb = foran * (1 - w) + lyng * w
     sider = co[:, 2] < co[:, 2].min() + 1e-6
@@ -281,66 +297,15 @@ def farg_terreng(landbit, V):
     me.materials[1] = _mat("sokkel_nett", (0.66, 0.66, 0.63))
 
 
-# ---------- bildeplater ----------
-
-def _bildemateriale(navn):
-    """Foto med gjennomsiktighet. Lyser med egne farger, så det ser likt ut fra alle kanter."""
-    m = bpy.data.materials.new(f"foto_{navn}")
-    m.use_nodes = True
-    nt = m.node_tree
-    bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
-    tex = nt.nodes.new("ShaderNodeTexImage")
-    tex.image = bpy.data.images.load(str(ROT / "web" / "modell" / "veg" / f"{navn}.png"), check_existing=True)
-    tex.extension = "CLIP"
-    bsdf.inputs["Base Color"].default_value = (0, 0, 0, 1)
-    bsdf.inputs["Roughness"].default_value = 1.0
-    for n in ("Emission Color", "Emission"):
-        if n in bsdf.inputs:
-            nt.links.new(tex.outputs["Color"], bsdf.inputs[n])
-            break
-    if "Emission Strength" in bsdf.inputs:
-        bsdf.inputs["Emission Strength"].default_value = 1.0
-    nt.links.new(tex.outputs["Alpha"], bsdf.inputs["Alpha"])
-    if hasattr(m, "blend_method"):
-        m.blend_method = "CLIP"
-    return m
-
-
-def _plate(navn, coll, mat, bredde, hoyde, anker, speil):
-    """Stående plate i XZ som vender mot +Y. Origo er der stammen går inn, nederst."""
-    if speil:
-        anker = 1 - anker       # bildet speilvendes, så stammen går inn på motsatt side
-    x0, x1 = -anker * bredde, (1 - anker) * bredde
-    me = bpy.data.meshes.new(navn)
-    me.from_pydata([(x0, 0, 0), (x1, 0, 0), (x1, 0, hoyde), (x0, 0, hoyde)], [], [(0, 1, 2, 3)])
-    u0, u1 = (1, 0) if speil else (0, 1)
-    uv = me.uv_layers.new(name="UVMap")
-    for i, (u, v) in enumerate([(u0, 0), (u1, 0), (u1, 1), (u0, 1)]):
-        uv.data[i].uv = (u, v)
-    me.materials.append(mat)
-    ob = bpy.data.objects.new(navn, me)
-    coll.objects.link(ob)
-    return ob
-
-
-def vend_mot(kamera, plater, kulisser):
-    """Snur kronene mot kameraet, og skjuler kulisser som ellers ville stått i veien."""
-    cx, cy = kamera.location.x, kamera.location.y
-    for ob in plater:
-        ob.rotation_euler = (0, 0, math.atan2(-(cx - ob.location.x), cy - ob.location.y))
-    for ob, (nx, ny) in kulisser:
-        ob.hide_render = (cx - ob.location.x) * nx + (cy - ob.location.y) * ny < 0
-
-
 # ---------- plassering ----------
 
 def bygg_vegetasjon(P, V, coll, terreng, fotavtrykk, sperrer, siktlinjer):
-    """Bygger stammer, fotokroner og skogkulisser.
+    """Bygger trærne: modellerte stammer og kroner.
 
     fotavtrykk: (x0, y0, x1, y1) for hytta med dagens platting. Avstander måles herfra.
     sperrer: polygoner (hytte, plattinger, bod) der ingenting skal stå.
     siktlinjer: (fra, til) i XY som holdes fri for strødde trær.
-    Returnerer (antall, plater, kulisser, beskrivelse til nettvisningen).
+    Returnerer antall trær per type.
     """
     S = V["strodd"]
     rng = random.Random(S["fro"])
@@ -370,11 +335,11 @@ def bygg_vegetasjon(P, V, coll, terreng, fotavtrykk, sperrer, siktlinjer):
         return False
 
     bm = bmesh.new()
-    kroner, stammer = [], []
+    stammer = []
     antall = {"fra_bilde": 0}
     for t in V.get("tre", []):
         x, y = t["x"] / 100, t["y"] / 100
-        kroner.append(_tre(bm, t["type"], x, y, float(terreng.z(x, y)), t["hoyde"] / 100, rng))
+        _tre(bm, t["type"], x, y, float(terreng.z(x, y)), t["hoyde"] / 100, rng)
         stammer.append((x, y))
         antall["fra_bilde"] += 1
 
@@ -387,57 +352,18 @@ def bygg_vegetasjon(P, V, coll, terreng, fotavtrykk, sperrer, siktlinjer):
                 continue
             if any(math.hypot(x - a, y - b) < S["min_avstand"] / 100 for a, b in stammer):
                 continue
-            kroner.append(_tre(bm, type_, x, y, float(terreng.z(x, y)), rng.uniform(hoyde_min, hoyde_maks), rng))
+            _tre(bm, type_, x, y, float(terreng.z(x, y)), rng.uniform(hoyde_min, hoyde_maks), rng)
             stammer.append((x, y))
             satt += 1
         antall[type_] = satt
 
     i_lyng = lambda x, y: float(lyngmaske(x, y, V)) > 0.6
     bak_eller_side = lambda x, y: i_lyng(x, y) and (x > B or y > L + 2 or y < -4)
-    # Nettvisningen er en illustrasjon uten kulisser. Der står skogen som enkelttrær rundt kanten.
-    hoye = S.get("nett_hoye_furuer", S["hoye_furuer"]) if LETT else S["hoye_furuer"]
-    lave = S.get("nett_lave_furuer", S["lave_furuer"]) if LETT else S["lave_furuer"]
-    stro("furu", hoye, S["hoye_fri_sone"] / 100, 6.0, 9.5, i_lyng)
-    stro("krokfuru", lave, S["lave_fri_sone"] / 100, 3.5, 5.5, bak_eller_side)
-    _til_objekt(bm, "Stammer", coll, [
-        _flekket("bark_nede", (0.15, 0.12, 0.11), (0.22, 0.18, 0.15), 6.0),
-        _flekket("bark_oppe", (0.36, 0.18, 0.09), (0.44, 0.25, 0.13), 6.0),
-        _mat("ubrukt_a", (0.1, 0.1, 0.1)), _mat("ubrukt_b", (0.1, 0.1, 0.1)), _mat("ubrukt_c", (0.1, 0.1, 0.1)),
-        _flekket("torr_ved", (0.30, 0.30, 0.29), (0.22, 0.22, 0.21), 5.0)])
-
-    # Skogkulisser langs kanten, vendt innover.
-    K = V["kulisser"]
-    kh, inn = K["hoyde"] / 100, K["innrykk"] / 100
-    kb = kh * SKOGKANT_FORHOLD
-    antall_per_side = max(2, math.ceil(side / (kb * 0.85)))
-    kulisser = []
-    for nx, ny in ((1, 0), (-1, 0), (0, 1), (0, -1)):      # normal innover
-        for i in range(antall_per_side):
-            t = (i + 0.5) / antall_per_side
-            if nx:
-                px = x0 + inn if nx > 0 else x1 - inn
-                py = y0 + side * t
-            else:
-                px = x0 + side * t
-                py = y0 + inn if ny > 0 else y1 - inn
-            kulisser.append({"bilde": "skogkant", "x": round(px, 3), "y": round(py, 3),
-                             "z": round(float(terreng.z(px, py)) - 0.4, 3), "hoyde": kh,
-                             "bredde": round(kb * rng.uniform(0.95, 1.1), 3), "anker": 0.5,
-                             "speil": (i % 2 == 1), "nx": nx, "ny": ny})
-    if LETT:
-        kulisser = []
-    antall["kulisser"] = len(kulisser)
-
-    plater, kulisseobjekter = [], []
-    if not LETT:
-        mats = {}
-        for k in kroner + kulisser:
-            mat = mats.setdefault(k["bilde"], _bildemateriale(k["bilde"]))
-            ob = _plate(f"Foto_{k['bilde']}", coll, mat, k["bredde"], k["hoyde"], k["anker"], k["speil"])
-            ob.location = (k["x"], k["y"], k["z"])
-            if "nx" in k:
-                ob.rotation_euler = (0, 0, math.atan2(-k["nx"], k["ny"]))
-                kulisseobjekter.append((ob, (k["nx"], k["ny"])))
-            else:
-                plater.append(ob)
-    return antall, plater, kulisseobjekter, {"kroner": kroner, "kulisser": kulisser}
+    stro("furu", S["hoye_furuer"], S["hoye_fri_sone"] / 100, 6.0, 9.5, i_lyng)
+    stro("krokfuru", S["lave_furuer"], S["lave_fri_sone"] / 100, 3.5, 5.5, bak_eller_side)
+    _til_objekt(bm, "Traer", coll, [
+        _mat("stamme", (0.62, 0.40, 0.26)),
+        _mat("krone_lys", (0.44, 0.68, 0.30)),
+        _mat("krone_mork", (0.30, 0.56, 0.27)),
+        _mat("torr_ved", (0.62, 0.60, 0.56))])
+    return antall

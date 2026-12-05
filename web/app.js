@@ -16,10 +16,10 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.NoToneMapping;        // flate, lyse farger som i en illustrasjon
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xf4f1e8);      // varmt papir
+scene.background = new THREE.Color(0xf7f4ea);      // lyst, varmt papir
 // Varmt sollys og kjølig himmellys gir lune flater og blålige skygger.
-scene.add(new THREE.HemisphereLight(0xdfe9f5, 0xe9dcc4, 1.75));
-const sol = new THREE.DirectionalLight(0xffe3b8, 2.2);
+scene.add(new THREE.HemisphereLight(0xcfe4ff, 0xf1e2c2, 1.9));     // klar sommerhimmel
+const sol = new THREE.DirectionalLight(0xffedc9, 2.6);
 sol.shadow.radius = 5;
 sol.castShadow = true;
 sol.shadow.mapSize.set(2048, 2048);
@@ -41,7 +41,7 @@ styring.maxDistance = 120;
 
 let midt = new THREE.Vector3(2.55, 0.3, -3.61);
 const UTSYN = {
-  akso: { sted: [-38, 34, 40], mot: [2.5, -1.5, -3.6], akso: 21 },
+  akso: { sted: [-38, 34, 40], mot: [2.5, -3.0, -3.6], akso: 22.5 },
   oversikt: { sted: [-24, 17, 19], mot: [1.5, 0.3, -2.9] },
   glassvegg: { sted: [-14, 1.4, 5.5], mot: [0, 0.8, -3.2] },
   bak: { sted: [16, 1.2, 6.5], mot: [5.1, 0.6, -3.6] },
@@ -82,7 +82,7 @@ function klargjor(navn, rot) {
     for (const m of [].concat(o.material)) {
       m.side = THREE.DoubleSide;
       if (/glass/i.test(m.name)) { m.metalness = 0.2; m.roughness = 0.15; }
-      if (/sokkel/i.test(m.name)) { m.vertexColors = false; m.color.set(0xb9b7ae); }      // ren betonggrå sokkel
+      if (/sokkel/i.test(m.name)) { m.vertexColors = false; m.color.set(0xc9c5b8); }      // ren betonggrå sokkel
     }
   });
 }
@@ -96,50 +96,7 @@ async function lastModell() {
     grupper[navn] = gltf.scene;
     scene.add(gltf.scene);
   }));
-  byggVegetasjon(meta.vegetasjon);
   return meta;
-}
-
-// Vegetasjon som bilder: fotograferte trekroner som alltid vender mot kameraet,
-// og skogkulisser langs kanten av landbiten.
-const kroner = [], kulisser = [];
-function byggVegetasjon(v) {
-  if (!v) return;
-  const bilder = new THREE.TextureLoader();
-  const materialer = {};
-  const materiale = (navn) => materialer[navn] ??= (() => {
-    const t = bilder.load(`modell/veg/ill_${navn}.png`);
-    t.colorSpace = THREE.SRGBColorSpace;
-    return new THREE.MeshBasicMaterial({ map: t, alphaTest: 0.5, side: THREE.DoubleSide });
-  })();
-  const plate = (k) => {
-    const g = new THREE.PlaneGeometry(k.bredde, k.hoyde);
-    g.translate((0.5 - k.anker) * k.bredde, k.hoyde / 2, 0);      // origo der stammen går inn
-    const m = new THREE.Mesh(g, materiale(k.bilde));
-    m.position.set(k.x, k.z, -k.y);
-    if (k.speil) m.scale.x = -1;
-    grupper.vegetasjon.add(m);
-    return m;
-  };
-  for (const k of v.kroner) { const m = plate(k); m.castShadow = true; kroner.push(m); }
-  for (const k of v.kulisser) {
-    const m = plate(k);
-    m.rotation.y = Math.atan2(k.nx, -k.ny);
-    kulisser.push({ m, n: new THREE.Vector3(k.nx, 0, -k.ny) });
-  }
-}
-const _v = new THREE.Vector3();
-function vendVegetasjon() {
-  const p = kamera.position;
-  // Sett rett ovenfra blir fotoplatene bare streker, så da skjules kronene.
-  const ovenfra = kamera !== orto && Math.atan2(p.y - styring.target.y, Math.hypot(p.x - styring.target.x, p.z - styring.target.z)) > 1.1;
-  for (const m of kroner) {
-    m.visible = !ovenfra;
-    m.rotation.y = Math.atan2(p.x - m.position.x, p.z - m.position.z);
-  }
-  for (const m of figurer) m.rotation.y = Math.atan2(p.x - m.position.x, p.z - m.position.z);
-  // Kulisser som står mellom kameraet og hytta skjules.
-  for (const { m, n } of kulisser) m.visible = _v.subVectors(p, m.position).dot(n) > 0 && kamera !== orto;
 }
 
 // ---------- høydekurver ----------
@@ -177,37 +134,8 @@ function byggKoter() {
   scene.add(grupper.koter);
 }
 
-// ---------- figurer og målestokk ----------
-// Svarte silhuetter gir målestokk. De står på terrenget eller på plattingen som vises.
-const figurer = [];
-const FIGURSTEDER = [[-3.6, 1.2, 1.78], [-4.4, 1.7, 1.66], [-10.5, 5.5, 1.75], [11.5, 2.0, 1.72], [7.2, 5.0, 1.2]];   // x, y i modellen, høyde
-function figurbilde() {
-  const c = document.createElement("canvas"); c.width = 96; c.height = 256;
-  const k = c.getContext("2d"); k.fillStyle = "#1b1b1b";
-  k.beginPath(); k.ellipse(48, 22, 15, 18, 0, 0, 7); k.fill();                    // hode
-  k.beginPath(); k.moveTo(24, 50); k.quadraticCurveTo(48, 38, 72, 50); k.lineTo(76, 132); k.lineTo(63, 134);
-  k.lineTo(60, 250); k.lineTo(49, 250); k.lineTo(48, 150); k.lineTo(45, 250); k.lineTo(34, 250); k.lineTo(33, 134); k.lineTo(20, 132); k.closePath(); k.fill();
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-}
-function byggFigurer() {
-  const mat = new THREE.MeshBasicMaterial({ map: figurbilde(), alphaTest: 0.5, side: THREE.DoubleSide });
-  grupper.figurer = new THREE.Group();
-  for (const [x, y, h] of FIGURSTEDER) {
-    const g = new THREE.PlaneGeometry(h * 0.375, h); g.translate(0, h / 2, 0);
-    const m = new THREE.Mesh(g, mat); m.position.set(x, 0, -y); m.castShadow = true;
-    figurer.push(m); grupper.figurer.add(m);
-  }
-  scene.add(grupper.figurer);
-}
+// ---------- målestokk ----------
 const straale = new THREE.Raycaster();
-function plasserFigurer() {
-  const flater = [grupper.terreng, grupper[valgt]];
-  for (const m of figurer) {
-    straale.set(new THREE.Vector3(m.position.x, 30, m.position.z), new THREE.Vector3(0, -1, 0));
-    const treff = straale.intersectObjects(flater, true)[0];
-    if (treff) m.position.y = treff.point.y;
-  }
-}
 function byggMaalestokk() {
   // 5 m, delt i meter, lagt på berget foran hytta.
   const g = new THREE.Group();
@@ -231,7 +159,6 @@ function velg(navn) {
   valgt = navn;
   for (const n of ["dagens"].concat(varianter)) grupper[n].visible = n === navn;
   document.querySelectorAll(".kort").forEach((k) => k.setAttribute("aria-pressed", k.dataset.navn === navn));
-  plasserFigurer();
 }
 
 function lagKort(meta) {
@@ -300,7 +227,7 @@ function slaaAvRettPaa() {
 }
 
 // ---------- sol ----------
-const solvalg = { dag: 172, time: 18.5 };     // lav kveldssol gir lange, myke skygger
+const solvalg = { dag: 172, time: 16.5 };     // sommerettermiddag: klart lys og tydelige skygger
 function solposisjon(dag, time) {
   // time er norsk sommertid. Forenklet beregning, god nok til å sammenligne skygger.
   const utc = time - 2;
@@ -322,7 +249,7 @@ function oppdaterSol() {
   const mot = new THREE.Vector3(Math.sin(a) * Math.cos(h), Math.sin(h), -Math.cos(a) * Math.cos(h));
   sol.target.position.copy(midt);
   sol.position.copy(midt).addScaledVector(mot, 70);
-  sol.intensity = s.hoyde > 0 ? 0.8 + 1.5 * Math.min(1, s.hoyde / 25) : 0;
+  sol.intensity = s.hoyde > 0 ? 0.9 + 1.9 * Math.min(1, s.hoyde / 25) : 0;
   // Varmere lys når sola står lavt.
   sol.color.setHSL(0.09, 0.9, 0.80 + 0.12 * Math.min(1, Math.max(0, s.hoyde) / 40));
   return s;
@@ -384,7 +311,6 @@ const FLAK = {
       <label><input type="checkbox" data-g="vegetasjon"> Trær og lyng</label>
       <label><input type="checkbox" data-g="terreng"> Terreng</label>
       <label><input type="checkbox" data-g="koter"> Høydekurver (25 cm)</label>
-      <label><input type="checkbox" data-g="figurer"> Personer</label>
       <label><input type="checkbox" data-g="eiendom"> Festepunkt (rød ring)</label>
       <label><input type="checkbox" id="v-skygge"> Skygger</label>
       <p class="merk">Eiendommen er et punktfeste (gnr. 63, bnr. 4, fnr. 125). Den røde ringen er kartsymbolet rundt festepunktet. Den er ikke en tomtegrense.</p>`;
@@ -421,7 +347,7 @@ function tilpass() {
   const halv = 5.2;
   Object.assign(orto, { left: -halv * b / h, right: halv * b / h, top: halv, bottom: -halv });
   orto.updateProjectionMatrix();
-  const ha = (akso.userData.halv || 21) * (b < 820 ? 1.5 : 1);
+  const ha = (akso.userData.halv || 22.5) * (b < 820 ? 1.5 : 1);
   const bredde = (b > 820 ? b + 344 : b) / h;
   Object.assign(akso, { left: -ha * bredde, right: ha * bredde, top: ha, bottom: -ha });
   akso.updateProjectionMatrix();
@@ -431,7 +357,6 @@ window.addEventListener("resize", tilpass);
 lastModell().then((meta) => {
   lagKort(meta);
   byggKoter();
-  byggFigurer();
   byggMaalestokk();
   grupper.eiendom.visible = false;        // kan slås på under Vis
   // Lysere, mer illustrasjonsaktige flater.
@@ -442,7 +367,7 @@ lastModell().then((meta) => {
   tilpass();
   document.getElementById("laster").remove();
   window.__klar = true;
-  renderer.setAnimationLoop(() => { styring.update(); vendVegetasjon(); renderer.render(scene, kamera); });
+  renderer.setAnimationLoop(() => { styring.update(); renderer.render(scene, kamera); });
 }).catch((feil) => {
   document.getElementById("laster").textContent = "Klarte ikke å laste modellen: " + feil.message;
   console.error(feil);

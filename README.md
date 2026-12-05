@@ -28,11 +28,11 @@ Hytta står på et punktfeste: gnr. 63, bnr. 4, fnr. 125 i Fredrikstad. Matrikke
 
 Vegetasjonen skal gi en følelse av stedet, ikke være en modell av hver busk:
 
-- Bakken er farget etter bilder: åpent svaberg foran glassveggen, lyng bak og på sidene.
-- Skogen rundt vises som kulisser: fotoutklipp av furuskogen langs kanten av landbiten.
-- De nære trærne er en modellert stamme med en fotografert krone som alltid vender mot kameraet.
+- Bakken er farget: åpent svaberg foran glassveggen, lyng bak og på sidene.
+- Trærne er enkle, modellerte furuer: slank stamme og en rolig krone.
+- De nære trærne står omtrent der bildene fra stedet viser. Resten er strødd rundt kanten.
 
-Utklippene lages av `tools/lag_tresprites.py` fra egne foto. Himmelen fjernes automatisk etter farge, så kantene er grove. Vil du ha penere trær, kan du legge egne PNG-filer med gjennomsiktig bakgrunn i `web/modell/veg/` med samme navn. Fotoene selv ligger ikke i repoet.
+Bildene fra Blender i `renders/` og `rapport/` er ikke laget på nytt etter at trærne ble lagt om, og viser fortsatt en eldre utgave med fotoutklipp.
 
 ## Prinsipp
 
@@ -89,7 +89,7 @@ Før dette gir riktig resultat, må `georef` i `maal.toml` rettes: koordinaten f
 |---|---|
 | `params/` | Mål og varianter |
 | `blender/` | Skriptene som bygger modellen |
-| `tools/` | Kontroll av mål, omgjøring av terreng, sammenligningsark, treutklipp |
+| `tools/` | Kontroll av mål, omgjøring av terreng, sammenligningsark, småbilder til nettvisningen |
 | `rapport/` | Talltabell og sammenligningsark. Lages av skriptene |
 | `renders/` | Bilder. Lages av skriptene |
 | `ref/` | Tegninger og skisser |
