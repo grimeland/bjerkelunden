@@ -1,18 +1,43 @@
 # Varianter av platting og veranda. Forslag, ikke besluttet.
 # Hytte, terreng og omgivelser er felles. Bare plattingen byttes.
+#
+# Nivå er overkant dekke, og skrives slik:
+#   "dagens"     samme høyde som dagens platting
+#   "gulv"       terskelfritt, 2 cm under gulvet
+#   "dagens-48"  48 cm lavere enn dagens platting
+# bak = "felt" er hele feltet på 400 x 872 bak hytta.
+# bak = "repos" er bare et repos med trapp ved kjøkkendøra.
 
 [A]
-ide = "Tegningen slik den er, ett nivaa paa dagens plattinghoeyde"
+ide = "Tegningen slik den er, ett nivå på dagens plattinghøyde"
 tester = "Utgangspunktet"
+venstre = "dagens"
+foran = "dagens"
+bak = "felt"
+bak_nivaa = "dagens"
 
 [B]
-ide = "Samme omriss, loeftet til gulvhoeyde"
-tester = "Terskelfri overgang, men stoerre hoeyde bak"
+ide = "Samme omriss, løftet til gulvhøyde"
+tester = "Terskelfri overgang, men større høyde bak"
+venstre = "gulv"
+foran = "gulv"
+bak = "felt"
+bak_nivaa = "gulv"
 
 [C]
-ide = "To nivaaer: lavt mot svaberget, trapp ned eller lavere nivaa bak"
-tester = "Mindre hoeyde og rekkverk bak"
+ide = "To nivåer: lavt mot svaberget, eget lavere nivå bak"
+tester = "Mindre høyde og rekkverk bak"
+venstre = "dagens"
+foran = "dagens"
+bak = "felt"
+bak_nivaa = "dagens-48"
 
 [D]
-ide = "Redusert bak: smalere felt eller bare repos og trapp ved kjoekkendoera"
-tester = "Enkleste loesning, holder krypkjelleren aapen"
+ide = "Redusert bak: bare repos og trapp ved kjøkkendøra"
+tester = "Enkleste løsning, holder krypkjelleren åpen"
+venstre = "dagens"
+foran = "dagens"
+bak = "repos"
+bak_nivaa = "dagens"
+repos_bredde = 180
+repos_dybde = 120

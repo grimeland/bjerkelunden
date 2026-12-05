@@ -1,0 +1,68 @@
+"""Tom scene, enheter, collections og materialer."""
+import bpy
+
+COLLECTIONS = [
+    "00_REF", "10_TERRENG", "20_HYTTE_UTE", "21_HYTTE_INNE",
+    "30_EKSISTERENDE", "32_BOD", "40_VEGETASJON", "90_KAMERA_SOL",
+]
+
+# navn: (farge RGB, ruhet, ekstra)
+MATERIALER = {
+    "kledning_svart":   ((0.025, 0.025, 0.028), 0.75, {}),
+    "karm_hvit":        ((0.85, 0.85, 0.83), 0.5, {}),
+    "takpapp":          ((0.20, 0.21, 0.22), 0.9, {}),
+    "bodtak":           ((0.30, 0.26, 0.18), 0.95, {}),
+    "pipe_naturstein":  ((0.30, 0.28, 0.26), 0.95, {}),
+    "glass":            ((0.55, 0.68, 0.75), 0.05, {"metallisk": 0.6}),
+    "terrasse_graanet": ((0.42, 0.41, 0.39), 0.8, {}),
+    "terrasse_ny":      ((0.62, 0.45, 0.27), 0.7, {}),
+    "rekkverk":         ((0.55, 0.40, 0.25), 0.7, {}),
+    "sokkel_mur":       ((0.55, 0.54, 0.52), 0.9, {}),
+    "pilar":            ((0.50, 0.50, 0.50), 0.9, {}),
+    "svaberg_antatt":   ((0.36, 0.34, 0.33), 0.85, {}),
+    "sokkel_landbit":   ((0.16, 0.14, 0.13), 0.9, {}),
+}
+
+
+def ny_scene():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc = bpy.context.scene
+    sc.unit_settings.system = "METRIC"
+    sc.unit_settings.scale_length = 1.0
+    sc.unit_settings.length_unit = "METERS"
+    return sc
+
+
+def collection(navn, forelder=None):
+    c = bpy.data.collections.get(navn)
+    if c is None:
+        c = bpy.data.collections.new(navn)
+        (forelder or bpy.context.scene.collection).children.link(c)
+    return c
+
+
+def lag_collections():
+    return {n: collection(n) for n in COLLECTIONS}
+
+
+def _sett(bsdf, navn_liste, verdi):
+    for n in navn_liste:
+        if n in bsdf.inputs:
+            bsdf.inputs[n].default_value = verdi
+            return
+
+
+def lag_materialer():
+    ut = {}
+    for navn, (farge, ruhet, ekstra) in MATERIALER.items():
+        m = bpy.data.materials.new(navn)
+        m.use_nodes = True
+        m.diffuse_color = (*farge, 1.0)
+        bsdf = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if bsdf:
+            _sett(bsdf, ["Base Color"], (*farge, 1.0))
+            _sett(bsdf, ["Roughness"], ruhet)
+            if "metallisk" in ekstra:
+                _sett(bsdf, ["Metallic"], ekstra["metallisk"])
+        ut[navn] = m
+    return ut

@@ -1,0 +1,400 @@
+{
+ "terreng": "antatt",
+ "hytte": {
+  "bredde": 5.1,
+  "lengde": 7.22
+ },
+ "varianter": [
+  {
+   "variant": "A",
+   "ide": "Tegningen slik den er, ett nivå på dagens plattinghøyde",
+   "felt": [
+    {
+     "navn": "venstre",
+     "areal": 39.6198,
+     "topp": -0.18,
+     "maks_hoyde": 0.6171996381833429,
+     "utstikk": 6.0,
+     "rekkverk": 8.25,
+     "areal_over_05": 13.248459270998415,
+     "regel": "Søknadspliktig"
+    },
+    {
+     "navn": "foran",
+     "areal": 7.6499999999999995,
+     "topp": -0.18,
+     "maks_hoyde": 0.8057683697100329,
+     "utstikk": 1.5,
+     "rekkverk": 5.1,
+     "areal_over_05": 6.566249999999999,
+     "regel": "0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad"
+    },
+    {
+     "navn": "bak",
+     "areal": 34.88,
+     "topp": -0.18,
+     "maks_hoyde": 1.1405886542613368,
+     "utstikk": 4.0,
+     "rekkverk": 16.72,
+     "areal_over_05": 34.88,
+     "regel": "Søknadspliktig"
+    }
+   ],
+   "areal": 82.1498,
+   "rekkverk": 30.07,
+   "maks_hoyde": 1.1405886542613368,
+   "areal_over_05": 54.694709270998416
+  },
+  {
+   "variant": "B",
+   "ide": "Samme omriss, løftet til gulvhøyde",
+   "felt": [
+    {
+     "navn": "venstre",
+     "areal": 39.6198,
+     "topp": -0.02,
+     "maks_hoyde": 0.7771996381833428,
+     "utstikk": 6.0,
+     "rekkverk": 12.216167863678201,
+     "areal_over_05": 31.14329762282092,
+     "regel": "Søknadspliktig"
+    },
+    {
+     "navn": "foran",
+     "areal": 7.6499999999999995,
+     "topp": -0.02,
+     "maks_hoyde": 0.9657683697100329,
+     "utstikk": 1.5,
+     "rekkverk": 5.1,
+     "areal_over_05": 7.6499999999999995,
+     "regel": "0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad"
+    },
+    {
+     "navn": "bak",
+     "areal": 34.88,
+     "topp": -0.02,
+     "maks_hoyde": 1.3005886542613367,
+     "utstikk": 4.0,
+     "rekkverk": 16.72,
+     "areal_over_05": 34.88,
+     "regel": "Søknadspliktig"
+    }
+   ],
+   "areal": 82.1498,
+   "rekkverk": 34.0361678636782,
+   "maks_hoyde": 1.3005886542613367,
+   "areal_over_05": 73.67329762282093
+  },
+  {
+   "variant": "C",
+   "ide": "To nivåer: lavt mot svaberget, eget lavere nivå bak",
+   "felt": [
+    {
+     "navn": "venstre",
+     "areal": 39.6198,
+     "topp": -0.18,
+     "maks_hoyde": 0.6171996381833429,
+     "utstikk": 6.0,
+     "rekkverk": 8.25,
+     "areal_over_05": 13.248459270998415,
+     "regel": "Søknadspliktig"
+    },
+    {
+     "navn": "foran",
+     "areal": 7.6499999999999995,
+     "topp": -0.18,
+     "maks_hoyde": 0.8057683697100329,
+     "utstikk": 1.5,
+     "rekkverk": 5.1,
+     "areal_over_05": 6.566249999999999,
+     "regel": "0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad"
+    },
+    {
+     "navn": "bak",
+     "areal": 34.88,
+     "topp": -0.6599999999999999,
+     "maks_hoyde": 0.6605886542613368,
+     "utstikk": 4.0,
+     "rekkverk": 12.219999999999999,
+     "areal_over_05": 15.882857142857146,
+     "regel": "0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad"
+    }
+   ],
+   "areal": 82.1498,
+   "rekkverk": 25.57,
+   "maks_hoyde": 0.8057683697100329,
+   "areal_over_05": 35.69756641385556
+  },
+  {
+   "variant": "D",
+   "ide": "Redusert bak: bare repos og trapp ved kjøkkendøra",
+   "felt": [
+    {
+     "navn": "venstre",
+     "areal": 39.6198,
+     "topp": -0.18,
+     "maks_hoyde": 0.6171996381833429,
+     "utstikk": 6.0,
+     "rekkverk": 8.25,
+     "areal_over_05": 13.248459270998415,
+     "regel": "Søknadspliktig"
+    },
+    {
+     "navn": "foran",
+     "areal": 7.6499999999999995,
+     "topp": -0.18,
+     "maks_hoyde": 0.8057683697100329,
+     "utstikk": 1.5,
+     "rekkverk": 6.6,
+     "areal_over_05": 6.566249999999999,
+     "regel": "0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad"
+    },
+    {
+     "navn": "repos",
+     "areal": 2.16,
+     "topp": -0.18,
+     "maks_hoyde": 0.9432262435713739,
+     "utstikk": 2.55,
+     "rekkverk": 3.3000000000000007,
+     "areal_over_05": 2.16,
+     "regel": "0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad"
+    }
+   ],
+   "areal": 49.4298,
+   "rekkverk": 18.15,
+   "maks_hoyde": 0.9432262435713739,
+   "areal_over_05": 21.974709270998414
+  }
+ ],
+ "antatte_maal": 31,
+ "vegetasjon": {
+  "kroner": [
+   {
+    "bilde": "storfuru",
+    "x": 0.63,
+    "y": -3.694,
+    "z": 2.975,
+    "hoyde": 9.36,
+    "bredde": 12.917,
+    "anker": 0.36,
+    "speil": false
+   },
+   {
+    "bilde": "torrfuru",
+    "x": 10.546,
+    "y": 1.472,
+    "z": 2.026,
+    "hoyde": 4.125,
+    "bredde": 3.052,
+    "anker": 0.36,
+    "speil": false
+   },
+   {
+    "bilde": "krokfuru",
+    "x": 15.33,
+    "y": 5.808,
+    "z": 1.876,
+    "hoyde": 2.604,
+    "bredde": 3.958,
+    "anker": 0.6,
+    "speil": false
+   },
+   {
+    "bilde": "krokfuru",
+    "x": 17.556,
+    "y": 0.287,
+    "z": 1.298,
+    "hoyde": 2.352,
+    "bredde": 3.575,
+    "anker": 0.6,
+    "speil": false
+   },
+   {
+    "bilde": "krokfuru",
+    "x": 13.806,
+    "y": -10.804,
+    "z": 2.349,
+    "hoyde": 2.856,
+    "bredde": 4.341,
+    "anker": 0.6,
+    "speil": false
+   },
+   {
+    "bilde": "krokfuru",
+    "x": -12.41,
+    "y": 12.344,
+    "z": 4.271,
+    "hoyde": 3.36,
+    "bredde": 5.107,
+    "anker": 0.6,
+    "speil": true
+   },
+   {
+    "bilde": "krokfuru",
+    "x": 18.09,
+    "y": 12.342,
+    "z": 0.586,
+    "hoyde": 1.829,
+    "bredde": 2.78,
+    "anker": 0.6,
+    "speil": true
+   },
+   {
+    "bilde": "krokfuru",
+    "x": -5.379,
+    "y": 19.834,
+    "z": 3.467,
+    "hoyde": 2.692,
+    "bredde": 4.092,
+    "anker": 0.6,
+    "speil": true
+   }
+  ],
+  "kulisser": [
+   {
+    "bilde": "skogkant",
+    "x": -16.85,
+    "y": -9.723,
+    "z": -1.395,
+    "hoyde": 14.0,
+    "bredde": 21.489,
+    "anker": 0.5,
+    "speil": false,
+    "nx": 1,
+    "ny": 0
+   },
+   {
+    "bilde": "skogkant",
+    "x": -16.85,
+    "y": 3.61,
+    "z": -1.099,
+    "hoyde": 14.0,
+    "bredde": 20.147,
+    "anker": 0.5,
+    "speil": true,
+    "nx": 1,
+    "ny": 0
+   },
+   {
+    "bilde": "skogkant",
+    "x": -16.85,
+    "y": 16.943,
+    "z": -0.927,
+    "hoyde": 14.0,
+    "bredde": 20.048,
+    "anker": 0.5,
+    "speil": false,
+    "nx": 1,
+    "ny": 0
+   },
+   {
+    "bilde": "skogkant",
+    "x": 21.95,
+    "y": -9.723,
+    "z": -2.659,
+    "hoyde": 14.0,
+    "bredde": 19.374,
+    "anker": 0.5,
+    "speil": false,
+    "nx": -1,
+    "ny": 0
+   },
+   {
+    "bilde": "skogkant",
+    "x": 21.95,
+    "y": 3.61,
+    "z": -2.719,
+    "hoyde": 14.0,
+    "bredde": 19.425,
+    "anker": 0.5,
+    "speil": true,
+    "nx": -1,
+    "ny": 0
+   },
+   {
+    "bilde": "skogkant",
+    "x": 21.95,
+    "y": 16.943,
+    "z": -2.669,
+    "hoyde": 14.0,
+    "bredde": 20.914,
+    "anker": 0.5,
+    "speil": false,
+    "nx": -1,
+    "ny": 0
+   },
+   {
+    "bilde": "skogkant",
+    "x": -10.783,
+    "y": -15.79,
+    "z": -1.306,
+    "hoyde": 14.0,
+    "bredde": 19.887,
+    "anker": 0.5,
+    "speil": false,
+    "nx": 0,
+    "ny": 1
+   },
+   {
+    "bilde": "skogkant",
+    "x": 2.55,
+    "y": -15.79,
+    "z": -1.251,
+    "hoyde": 14.0,
+    "bredde": 20.97,
+    "anker": 0.5,
+    "speil": true,
+    "nx": 0,
+    "ny": 1
+   },
+   {
+    "bilde": "skogkant",
+    "x": 15.883,
+    "y": -15.79,
+    "z": -2.201,
+    "hoyde": 14.0,
+    "bredde": 20.276,
+    "anker": 0.5,
+    "speil": false,
+    "nx": 0,
+    "ny": 1
+   },
+   {
+    "bilde": "skogkant",
+    "x": -10.783,
+    "y": 23.01,
+    "z": -0.786,
+    "hoyde": 14.0,
+    "bredde": 20.523,
+    "anker": 0.5,
+    "speil": false,
+    "nx": 0,
+    "ny": -1
+   },
+   {
+    "bilde": "skogkant",
+    "x": 2.55,
+    "y": 23.01,
+    "z": -0.985,
+    "hoyde": 14.0,
+    "bredde": 22.052,
+    "anker": 0.5,
+    "speil": true,
+    "nx": 0,
+    "ny": -1
+   },
+   {
+    "bilde": "skogkant",
+    "x": 15.883,
+    "y": 23.01,
+    "z": -2.222,
+    "hoyde": 14.0,
+    "bredde": 20.615,
+    "anker": 0.5,
+    "speil": false,
+    "nx": 0,
+    "ny": -1
+   }
+  ]
+ }
+}

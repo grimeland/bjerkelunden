@@ -1,0 +1,150 @@
+# Varianter: tall fra modellen
+
+Laget automatisk av `blender/bygg.py`. Ikke rediger for hånd.
+
+> **Terrenget er antatt.** Alle høyder over terreng, rekkverkslengder og regelvurderinger
+> under bygger på anslag, ikke på målinger. De viser hvordan sammenligningen virker,
+> ikke hva som blir riktig svar. Legg inn laserdata (se `data/README.md`) og mål
+> høydene i plattingens hjørner før tallene brukes.
+
+## Sammenligning
+
+| Variant | Dekke (m²) | Største høyde over terreng (m) | Rekkverk (m) | Areal over 0,5 m (m²) |
+|---|---|---|---|---|
+| A | 82,1 | 1,14 | 30,1 | 54,7 |
+| B | 82,1 | 1,30 | 34,0 | 73,7 |
+| C | 82,1 | 0,81 | 25,6 | 35,7 |
+| D | 49,4 | 0,94 | 18,1 | 22,0 |
+
+Areal over 0,5 m er den delen som regnes med i bebygd areal (BYA).
+
+## Per felt
+
+### Variant A
+
+Tegningen slik den er, ett nivå på dagens plattinghøyde
+
+| Felt | Areal (m²) | Overkant (m fra gulv) | Største høyde (m) | Ut fra vegg (m) | Rekkverk (m) | Regel |
+|---|---|---|---|---|---|---|
+| venstre | 39,6 | -0,18 | 0,62 | 6,00 | 8,2 | Søknadspliktig |
+| foran | 7,6 | -0,18 | 0,81 | 1,50 | 5,1 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
+| bak | 34,9 | -0,18 | 1,14 | 4,00 | 16,7 | Søknadspliktig |
+
+### Variant B
+
+Samme omriss, løftet til gulvhøyde
+
+| Felt | Areal (m²) | Overkant (m fra gulv) | Største høyde (m) | Ut fra vegg (m) | Rekkverk (m) | Regel |
+|---|---|---|---|---|---|---|
+| venstre | 39,6 | -0,02 | 0,78 | 6,00 | 12,2 | Søknadspliktig |
+| foran | 7,6 | -0,02 | 0,97 | 1,50 | 5,1 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
+| bak | 34,9 | -0,02 | 1,30 | 4,00 | 16,7 | Søknadspliktig |
+
+### Variant C
+
+To nivåer: lavt mot svaberget, eget lavere nivå bak
+
+| Felt | Areal (m²) | Overkant (m fra gulv) | Største høyde (m) | Ut fra vegg (m) | Rekkverk (m) | Regel |
+|---|---|---|---|---|---|---|
+| venstre | 39,6 | -0,18 | 0,62 | 6,00 | 8,2 | Søknadspliktig |
+| foran | 7,6 | -0,18 | 0,81 | 1,50 | 5,1 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
+| bak | 34,9 | -0,66 | 0,66 | 4,00 | 12,2 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
+
+### Variant D
+
+Redusert bak: bare repos og trapp ved kjøkkendøra
+
+| Felt | Areal (m²) | Overkant (m fra gulv) | Største høyde (m) | Ut fra vegg (m) | Rekkverk (m) | Regel |
+|---|---|---|---|---|---|---|
+| venstre | 39,6 | -0,18 | 0,62 | 6,00 | 8,2 | Søknadspliktig |
+| foran | 7,6 | -0,18 | 0,81 | 1,50 | 6,6 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
+| repos | 2,2 | -0,18 | 0,94 | 2,55 | 3,3 | 0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad |
+
+Regelkolonnen følger de generelle reglene i plandokumentet. Lokal plan og strandsonen
+i Fredrikstad kan være strengere, og må avklares før bygging.
+
+## Kontroll av låste mål
+
+| Kontroll | I modellen | Skal være | |
+|---|---|---|---|
+| Hyttas bredde (m) | 5,10 | 5,10 | OK |
+| Hyttas lengde (m) | 7,22 | 7,22 | OK |
+| Platting A, total lengde (m) | 15,10 | 15,10 | OK |
+| Platting A, total bredde (m) | 8,72 | 8,72 | OK |
+| Skråkant venstre felt (m) | 4,43 | 4,43 | OK |
+| Dekkeareal A (m²), plan sier ca. 82 | 82,15 | 82,15 | OK |
+
+## Sol i bildene
+
+Tidspunkt (UTC): 2027-06-21T13:00:00+00:00. Solhøyde 50,0°, retning 217,9°.
+Hyttas himmelretning er antatt (`georef.rotasjon`), så skyggene er ikke riktige ennå.
+
+## Bilder
+
+- `renders/A_landbit.jpg`
+- `renders/A_oversikt_bak.jpg`
+- `renders/A_oversikt_glass.jpg`
+- `renders/A_oye_bak.jpg`
+- `renders/A_oye_glass.jpg`
+- `renders/A_plan.jpg`
+- `renders/B_oversikt_bak.jpg`
+- `renders/B_oversikt_glass.jpg`
+- `renders/B_oye_bak.jpg`
+- `renders/B_oye_glass.jpg`
+- `renders/B_plan.jpg`
+- `renders/C_oversikt_bak.jpg`
+- `renders/C_oversikt_glass.jpg`
+- `renders/C_oye_bak.jpg`
+- `renders/C_oye_glass.jpg`
+- `renders/C_plan.jpg`
+- `renders/D_oversikt_bak.jpg`
+- `renders/D_oversikt_glass.jpg`
+- `renders/D_oye_bak.jpg`
+- `renders/D_oye_glass.jpg`
+- `renders/D_plan.jpg`
+- `renders/dagens_landbit.jpg`
+- `renders/dagens_oversikt_bak.jpg`
+- `renders/dagens_oversikt_glass.jpg`
+- `renders/dagens_oye_bak.jpg`
+- `renders/dagens_oye_glass.jpg`
+- `renders/dagens_plan.jpg`
+
+## Antatte mål
+
+Disse må bekreftes. Listen skal være tom før variantene vurderes.
+
+| Mål | Verdi | Kilde |
+|---|---|---|
+| `hytte.veggtykkelse` | 15 cm | maales i en doeraapning |
+| `hytte.gulvtykkelse` | 25 cm | bjelkelag og gulv, anslag |
+| `hytte.hoyde_gulv_til_raft` | 240 cm | overkant vegg ved langside, anslag |
+| `hytte.takvinkel` | 20 grader | lav takvinkel i bilder |
+| `hytte.taktykkelse` | 20 cm | anslag |
+| `hytte.takutstikk_langside` | 40 cm | anslag fra bilder |
+| `hytte.takutstikk_gavl` | 30 cm | anslag fra bilder |
+| `pipe.dybde` | 45 cm | hvor langt pipa stikker ut fra gavlen |
+| `pipe.over_mone` | 70 cm | anslag |
+| `dagens_platting.lengde` | 870 cm | fra bilde: gaar langs hele glassveggen og ca. 1,5 m forbi soveromsgavlen. Maalet 520 paa skissen passer ikke |
+| `dagens_platting.start_fra_pipegavl` | 0 cm | fra bilde: starter omtrent ved hjoernet mot pipegavlen |
+| `dagens_platting.gulv_til_overkant` | 18 cm | ett trinn ned fra gulvet |
+| `platting_a.dekketykkelse` | 25 cm | bjelkelag og bord, anslag |
+| `orientering.pipegavl_mot_forkant` | 1 ja/nei | de 150 cm foran pipegavlen ligger ved forkanten der 600+510+400 er maalt |
+| `orientering.venstre_felt_ved_glassvegg` | 1 ja/nei | venstre felt stikker 6 m ut fra glassveggen |
+| `terreng_antatt.gulv_over_terreng_glassvegg` | 65 cm | fra bilde: ved pipegavlen ligger plattingen ca. 45 cm over berget |
+| `terreng_antatt.gulv_over_terreng_glassvegg_soveromsende` | 35 cm | fra bilde: berget moeter plattingen i enden mot soveromsgavlen |
+| `terreng_antatt.gulv_over_terreng_bak` | 100 cm | anslag fra bilder |
+| `terreng_antatt.fall_bak_per_meter` | 7.5 cm | anslag, terrenget faller bak hytta |
+| `bod.x` | 1380 cm | fra bilde, maa maales fra to hyttehjoerner |
+| `bod.y` | 1100 cm | fra bilde, maa maales fra to hyttehjoerner |
+| `bod.lengde` | 300 cm | fra bilde |
+| `bod.bredde` | 240 cm | fra bilde |
+| `bod.hoyde` | 215 cm | fra bilde |
+| `bod.rotasjon` | 25 grader | fra bilde |
+| `georef.ost` | 604289 m | adressepunkt, ikke kontrollert |
+| `georef.nord` | 6562702 m | adressepunkt, ikke kontrollert |
+| `georef.gulv_nn2000` | 0 m | 0 = ukjent. Regnes da fra terrengmodellen og gulv_over_terreng_bak |
+| `georef.rotasjon` | 0 grader | leses av ortofoto |
+| `georef.breddegrad` | 59.1906 grader | adressepunkt |
+| `georef.lengdegrad` | 10.8255 grader | adressepunkt |
+
+I tillegg er alle dører og vinduer i `params/aapninger.toml` plassert etter bilder.

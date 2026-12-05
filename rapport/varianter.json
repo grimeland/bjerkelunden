@@ -1,0 +1,170 @@
+{
+  "terreng": "antatt",
+  "varianter": [
+    {
+      "variant": "A",
+      "ide": "Tegningen slik den er, ett nivå på dagens plattinghøyde",
+      "felt": [
+        {
+          "navn": "venstre",
+          "areal": 39.6198,
+          "topp": -0.18,
+          "maks_hoyde": 0.6171996381833429,
+          "utstikk": 6.0,
+          "rekkverk": 8.25,
+          "areal_over_05": 13.248459270998415,
+          "regel": "Søknadspliktig"
+        },
+        {
+          "navn": "foran",
+          "areal": 7.6499999999999995,
+          "topp": -0.18,
+          "maks_hoyde": 0.8057683697100329,
+          "utstikk": 1.5,
+          "rekkverk": 5.1,
+          "areal_over_05": 6.566249999999999,
+          "regel": "0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad"
+        },
+        {
+          "navn": "bak",
+          "areal": 34.88,
+          "topp": -0.18,
+          "maks_hoyde": 1.1405886542613368,
+          "utstikk": 4.0,
+          "rekkverk": 16.72,
+          "areal_over_05": 34.88,
+          "regel": "Søknadspliktig"
+        }
+      ],
+      "areal": 82.1498,
+      "rekkverk": 30.07,
+      "maks_hoyde": 1.1405886542613368,
+      "areal_over_05": 54.694709270998416
+    },
+    {
+      "variant": "B",
+      "ide": "Samme omriss, løftet til gulvhøyde",
+      "felt": [
+        {
+          "navn": "venstre",
+          "areal": 39.6198,
+          "topp": -0.02,
+          "maks_hoyde": 0.7771996381833428,
+          "utstikk": 6.0,
+          "rekkverk": 12.216167863678201,
+          "areal_over_05": 31.14329762282092,
+          "regel": "Søknadspliktig"
+        },
+        {
+          "navn": "foran",
+          "areal": 7.6499999999999995,
+          "topp": -0.02,
+          "maks_hoyde": 0.9657683697100329,
+          "utstikk": 1.5,
+          "rekkverk": 5.1,
+          "areal_over_05": 7.6499999999999995,
+          "regel": "0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad"
+        },
+        {
+          "navn": "bak",
+          "areal": 34.88,
+          "topp": -0.02,
+          "maks_hoyde": 1.3005886542613367,
+          "utstikk": 4.0,
+          "rekkverk": 16.72,
+          "areal_over_05": 34.88,
+          "regel": "Søknadspliktig"
+        }
+      ],
+      "areal": 82.1498,
+      "rekkverk": 34.0361678636782,
+      "maks_hoyde": 1.3005886542613367,
+      "areal_over_05": 73.67329762282093
+    },
+    {
+      "variant": "C",
+      "ide": "To nivåer: lavt mot svaberget, eget lavere nivå bak",
+      "felt": [
+        {
+          "navn": "venstre",
+          "areal": 39.6198,
+          "topp": -0.18,
+          "maks_hoyde": 0.6171996381833429,
+          "utstikk": 6.0,
+          "rekkverk": 8.25,
+          "areal_over_05": 13.248459270998415,
+          "regel": "Søknadspliktig"
+        },
+        {
+          "navn": "foran",
+          "areal": 7.6499999999999995,
+          "topp": -0.18,
+          "maks_hoyde": 0.8057683697100329,
+          "utstikk": 1.5,
+          "rekkverk": 5.1,
+          "areal_over_05": 6.566249999999999,
+          "regel": "0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad"
+        },
+        {
+          "navn": "bak",
+          "areal": 34.88,
+          "topp": -0.6599999999999999,
+          "maks_hoyde": 0.6605886542613368,
+          "utstikk": 4.0,
+          "rekkverk": 12.219999999999999,
+          "areal_over_05": 15.882857142857146,
+          "regel": "0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad"
+        }
+      ],
+      "areal": 82.1498,
+      "rekkverk": 25.57,
+      "maks_hoyde": 0.8057683697100329,
+      "areal_over_05": 35.69756641385556
+    },
+    {
+      "variant": "D",
+      "ide": "Redusert bak: bare repos og trapp ved kjøkkendøra",
+      "felt": [
+        {
+          "navn": "venstre",
+          "areal": 39.6198,
+          "topp": -0.18,
+          "maks_hoyde": 0.6171996381833429,
+          "utstikk": 6.0,
+          "rekkverk": 8.25,
+          "areal_over_05": 13.248459270998415,
+          "regel": "Søknadspliktig"
+        },
+        {
+          "navn": "foran",
+          "areal": 7.6499999999999995,
+          "topp": -0.18,
+          "maks_hoyde": 0.8057683697100329,
+          "utstikk": 1.5,
+          "rekkverk": 6.6,
+          "areal_over_05": 6.566249999999999,
+          "regel": "0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad"
+        },
+        {
+          "navn": "repos",
+          "areal": 2.16,
+          "topp": -0.18,
+          "maks_hoyde": 0.9432262435713739,
+          "utstikk": 2.55,
+          "rekkverk": 3.3000000000000007,
+          "areal_over_05": 2.16,
+          "regel": "0,5–1,0 m og høyst 4,0 m ut: kan være unntatt søknad"
+        }
+      ],
+      "areal": 49.4298,
+      "rekkverk": 18.15,
+      "maks_hoyde": 0.9432262435713739,
+      "areal_over_05": 21.974709270998414
+    }
+  ],
+  "sol": {
+    "tid_utc": "2027-06-21T13:00:00+00:00",
+    "solhoyde": 49.991783003829255,
+    "solretning": 217.888371123172
+  }
+}
