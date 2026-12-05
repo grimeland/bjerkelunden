@@ -106,7 +106,7 @@ function settUtsyn(navn) {
 // ---------- modell ----------
 const grupper = {};
 const laster = new GLTFLoader();
-const FASTE = ["terreng", "hytte", "vegetasjon", "eiendom", "dagens"];
+const FASTE = ["terreng", "hytte", "inne", "vegetasjon", "eiendom", "dagens"];
 let varianter = [];
 
 // Litt uro i fargene, så flatene ikke blir helt jevne. Regnes ut i skyggeleggeren fra posisjonen,
@@ -157,7 +157,7 @@ function klargjor(navn, rot) {
     o.receiveShadow = true;
     for (const m of [].concat(o.material)) {
       m.side = THREE.DoubleSide;
-      if (/glass/i.test(m.name)) { m.metalness = 0.2; m.roughness = 0.15; }
+      if (/glass/i.test(m.name)) { m.metalness = 0.1; m.roughness = 0.1; m.transparent = true; m.opacity = 0.3; m.depthWrite = false; }
       if (/sokkel/i.test(m.name)) { m.vertexColors = false; m.color.set(0xc9c5b8); }
       if (/^bakke/i.test(m.name)) leggStoy(m, "bakke");
       if (/^bar_/i.test(m.name)) leggStoy(m, "bar");
@@ -384,6 +384,7 @@ const FLAK = {
   },
   vis() {
     flak.innerHTML = `<h3>Vis</h3>
+      <label><input type="checkbox" data-g="inne"> Innsiden</label>
       <label><input type="checkbox" data-g="vegetasjon"> Trær og lyng</label>
       <label><input type="checkbox" data-g="terreng"> Terreng</label>
       <label><input type="checkbox" data-g="koter"> Høydekurver (25 cm)</label>

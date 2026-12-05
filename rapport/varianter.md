@@ -140,6 +140,8 @@ Hyttas himmelretning er antatt (`georef.rotasjon`), så skyggene er ikke riktige
 - `renders/E_oye_bak.jpg`
 - `renders/E_oye_glass.jpg`
 - `renders/E_plan.jpg`
+- `renders/dagens_inne_stue.jpg`
+- `renders/dagens_kikk_inn.jpg`
 - `renders/dagens_landbit.jpg`
 - `renders/dagens_oversikt_bak.jpg`
 - `renders/dagens_oversikt_glass.jpg`
@@ -196,5 +198,41 @@ Disse må bekreftes. Listen skal være tom før variantene vurderes.
 | `kledning.listbredde` | 9.5 cm | anslag fra samme bilde: sidebord ved vinduet |
 | `kledning.hjornebord` | 9.5 cm | anslag fra samme bilde |
 | `kledning.rund_list` | 7 cm | valgt: rund list rundt det runde vinduet |
+| `plan.skillevegg_fra_pipegavl` | 450 cm | avstand fra utvendig pipegavl til stuesiden av skilleveggen. Anslag fra hvor vinduene sitter |
+| `plan.skillevegg_tykkelse` | 10 cm | lett innervegg, anslag |
+| `plan.bad_bredde` | 165 cm | badet ligger paa bakveggsiden, under badevinduet. Innvendig bredde, anslag |
+| `plan.dor_bredde` | 80 cm | innerdoerer, anslag |
+| `plan.dor_hoyde` | 200 cm | anslag |
+| `plan.veggplate_tykkelse` | 1.2 cm | bjoerkefiner innvendig, anslag |
+| `plan.gulvbord_tykkelse` | 2 cm | furugulv oppaa bjelkelaget. Gulvtykkelse ellers i maal.toml |
+| `hems.gulv_over_stuegulv` | 210 cm | overkant hemsgulv, anslag |
+| `hems.gulvtykkelse` | 12 cm | bjelker og bord, anslag |
+| `hems.utstikk_over_stue` | 60 cm | hvor langt hemsen gaar forbi skilleveggen, anslag |
+| `hems.front_hoyde` | 80 cm | brystning/rekkverk i hemsfronten, anslag |
+| `bjelker.antall` | 3 cm | tre doble bjelker paa tvers i stua, fra bilder |
+| `bjelker.bredde` | 5 cm | hver av de to bjelkene i paret |
+| `bjelker.hoyde` | 20 cm | anslag |
+| `bjelker.mellomrom` | 5 cm | luft mellom de to i paret |
+| `bjelker.underkant_over_gulv` | 225 cm | anslag, litt under raftet |
+| `peis.bredde` | 100 cm | hvit peis mot pipegavlen, anslag |
+| `peis.dybde` | 55 cm | anslag |
+| `peis.hoyde` | 110 cm | anslag |
+| `peis.pipevegg_bredde` | 130 cm | graa pipevegg bak peisen, anslag |
+| `kjokken.benk_dybde` | 60 cm | standard |
+| `kjokken.benk_hoyde` | 90 cm | standard |
+| `kjokken.overskap_dybde` | 35 cm | standard |
+| `kjokken.overskap_underkant` | 145 cm | standard |
+| `kjokken.overskap_hoyde` | 70 cm | standard |
+| `kjokken.langs_bakvegg_fra` | 40 cm | benken langs bakveggen starter her, maalt fra pipegavlen. Slutter ved kjoekkendoera |
+| `kjokken.langs_pipegavl_til` | 330 cm | benken langs pipegavlen gaar fra bakveggen hit, maalt fra glassveggen |
+| `benk.lengde` | 180 cm | sittebenk under det hoeye vinduet paa pipegavlen |
+| `benk.dybde` | 55 cm | anslag |
+| `benk.hoyde` | 45 cm | anslag |
+| `seng.bredde` | 160 cm | plassbygd seng, anslag |
+| `seng.lengde` | 200 cm | anslag |
+| `seng.hoyde` | 50 cm | ramme, anslag |
+| `spisebord.lengde` | 160 cm | loest moebel, bare volum |
+| `spisebord.bredde` | 80 cm |  |
+| `spisebord.hoyde` | 75 cm |  |
 
 I tillegg er alle dører og vinduer i `params/aapninger.toml` plassert etter bilder.

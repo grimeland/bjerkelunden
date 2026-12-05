@@ -20,7 +20,21 @@ MATERIALER = {
     "stein":            ((0.52, 0.50, 0.46), 0.9, {}),    # trinnsteinen, lysere enn berget
     "bodtak":           ((0.30, 0.26, 0.18), 0.95, {}),
     "pipe_naturstein":  ((0.30, 0.28, 0.26), 0.95, {}),
-    "glass":            ((0.55, 0.68, 0.75), 0.05, {"metallisk": 0.6}),
+    "glass":            ((0.70, 0.80, 0.85), 0.05, {"metallisk": 0.2, "alpha": 0.35}),
+    # Innvendig (fase 9). Flate farger etter bildene; fototeksturer kommer i fase 10.
+    "furugulv":         ((0.72, 0.60, 0.42), 0.6, {}),
+    "finer_hvit":       ((0.86, 0.83, 0.76), 0.7, {}),
+    "panel_hvit":       ((0.90, 0.90, 0.88), 0.6, {}),
+    "himling_hvit":     ((0.92, 0.92, 0.90), 0.7, {}),
+    "gjenbruk_mork":    ((0.22, 0.17, 0.13), 0.8, {}),
+    "bjelke_tre":       ((0.48, 0.38, 0.26), 0.7, {}),
+    "peis_hvit":        ((0.93, 0.93, 0.92), 0.5, {}),
+    "pipevegg_graa":    ((0.42, 0.42, 0.41), 0.9, {}),
+    "kjokken_front":    ((0.20, 0.26, 0.31), 0.5, {}),
+    "benkeplate_tre":   ((0.60, 0.48, 0.32), 0.5, {}),
+    "madrass_hvit":     ((0.95, 0.95, 0.93), 0.9, {}),
+    "sanitaer_hvit":    ((0.96, 0.96, 0.96), 0.2, {}),
+    "dor_hvit":         ((0.88, 0.88, 0.86), 0.5, {}),
     "terrasse_graanet": ((0.42, 0.41, 0.39), 0.8, {}),
     "terrasse_ny":      ((0.78, 0.58, 0.34), 0.7, {}),
     "rekkverk":         ((0.72, 0.53, 0.31), 0.7, {}),
@@ -73,5 +87,13 @@ def lag_materialer():
             _sett(bsdf, ["Roughness"], ruhet)
             if "metallisk" in ekstra:
                 _sett(bsdf, ["Metallic"], ekstra["metallisk"])
+            if "alpha" in ekstra:
+                _sett(bsdf, ["Alpha"], ekstra["alpha"])
+                m.diffuse_color = (*farge, ekstra["alpha"])
+                for attr, verdi in (("blend_method", "BLEND"), ("surface_render_method", "BLENDED")):
+                    try:
+                        setattr(m, attr, verdi)
+                    except Exception:
+                        pass
         ut[navn] = m
     return ut

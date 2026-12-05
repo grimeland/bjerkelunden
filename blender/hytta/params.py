@@ -13,6 +13,12 @@ class Maal:
         sti = Path(sti) if sti else ROT / "params" / "maal.toml"
         with open(sti, "rb") as f:
             self.data = tomllib.load(f)
+        # rom.toml (innvendig) leses inn i samme oppslag, så antatte mål samles ett sted.
+        rom = sti.parent / "rom.toml"
+        if rom.exists():
+            with open(rom, "rb") as f:
+                for gruppe, felt in tomllib.load(f).items():
+                    self.data.setdefault(gruppe, {}).update(felt)
         self.brukt_antatt = {}
 
     def _felt(self, nokkel):

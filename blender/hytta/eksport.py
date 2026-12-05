@@ -31,6 +31,7 @@ def eksporter_web(colls, var_colls, tall, terreng, P):
     grupper = {
         "terreng": list(colls["10_TERRENG"].objects),
         "hytte": list(colls["20_HYTTE_UTE"].objects) + list(colls["32_BOD"].objects),
+        "inne": list(colls["21_HYTTE_INNE"].objects),
         "vegetasjon": list(colls["40_VEGETASJON"].objects),
         "dagens": list(colls["30_EKSISTERENDE"].objects),
         "eiendom": list(colls["15_EIENDOM"].objects),
