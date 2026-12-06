@@ -39,9 +39,9 @@ gulv_til_overkant = { verdi = 18,  status = "antatt", kilde = "ett trinn ned fra
 [trinnstein]
 x        = { verdi = -325, status = "antatt", kilde = "midt i steinen, lest av skjermbilde 06.12.2026" }
 y        = { verdi = 610,  status = "antatt", kilde = "midt i steinen, lest av skjermbilde 06.12.2026" }
-lengde   = { verdi = 100,  status = "antatt", kilde = "anslag fra markeringen" }
-bredde   = { verdi = 80,   status = "antatt", kilde = "anslag fra markeringen" }
-hoyde    = { verdi = 25,   status = "antatt", kilde = "synlig over berget, anslag" }
+lengde   = { verdi = 120,  status = "antatt", kilde = "Erlend 06.12: litt stoerre og flatere. Anslag" }
+bredde   = { verdi = 95,   status = "antatt", kilde = "anslag" }
+hoyde    = { verdi = 18,   status = "antatt", kilde = "synlig over berget, flat stein. Anslag" }
 rotasjon = { verdi = 20, enhet = "grader", status = "antatt", kilde = "lengderetning i forhold til X-aksen" }
 
 # Variant A: tegningen slik den er.
