@@ -150,9 +150,56 @@ function leggStoy(m, type) {
   m.customProgramCacheKey = () => "stoy-" + type;
 }
 
-function klargjor(navn, rot) {
+// ---------- lokk på snittflater ----------
+// Uten lokk ser man rett inn i hule vegger når snittet er på. Hver lukkede kropp får to usynlige
+// kopier som teller for- og baksider i stensilbufferet; der tellingen ikke går opp, ligger snittet,
+// og der tegnes et mørkt lokk (samme prinsipp som three.js' clipping_stencil-eksempel).
+const LOKK_GRUPPER = /^(hytte|inne|dagens|terreng|var_)/;
+const lokkMat = new THREE.MeshBasicMaterial({
+  color: 0x4a4744, stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc,
+  stencilFail: THREE.ReplaceStencilOp, stencilZFail: THREE.ReplaceStencilOp, stencilZPass: THREE.ReplaceStencilOp,
+});
+const lokk = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), lokkMat);
+lokk.renderOrder = 1.1;
+lokk.visible = false;
+scene.add(lokk);
+function stensilKopi(mesh, side, op) {
+  const m = new THREE.MeshBasicMaterial({
+    side, depthWrite: false, depthTest: false, colorWrite: false, stencilWrite: true,
+    stencilFunc: THREE.AlwaysStencilFunc, stencilFail: op, stencilZFail: op, stencilZPass: op,
+  });
+  const k = new THREE.Mesh(mesh.geometry, m);
+  k.renderOrder = 1;
+  k.matrixAutoUpdate = false;
+  k.matrix.copy(mesh.matrix);
+  k.userData.stensil = true;
+  return k;
+}
+function leggStensil(navn, rot) {
+  if (!LOKK_GRUPPER.test(navn)) return;
+  const nye = [];
   rot.traverse((o) => {
-    if (!o.isMesh) return;
+    if (!o.isMesh || o.userData.stensil) return;
+    if ([].concat(o.material).some((m) => m.transparent)) return;   // glass får ikke lokk
+    nye.push([o, stensilKopi(o, THREE.BackSide, THREE.IncrementWrapStencilOp)]);
+    nye.push([o, stensilKopi(o, THREE.FrontSide, THREE.DecrementWrapStencilOp)]);
+  });
+  for (const [o, k] of nye) o.parent.add(k);
+}
+function oppdaterLokk() {
+  const paa = snitt.retning !== "av";
+  lokk.visible = paa;
+  if (!paa) return;
+  const n = plan.normal.clone();
+  plan.coplanarPoint(lokk.position);
+  lokk.position.addScaledVector(n, 0.003);          // en hårsbredde inn på den siden som beholdes
+  lokk.lookAt(lokk.position.clone().add(n));
+}
+
+function klargjor(navn, rot) {
+  leggStensil(navn, rot);
+  rot.traverse((o) => {
+    if (!o.isMesh || o.userData.stensil) return;
     o.castShadow = navn !== "terreng";
     o.receiveShadow = true;
     for (const m of [].concat(o.material)) {
@@ -279,6 +326,7 @@ const plan = new THREE.Plane();
 function oppdaterSnitt() {
   if (snitt.retning === "av") {
     renderer.clippingPlanes = [];
+    oppdaterLokk();
     slaaAvRettPaa();
     return;
   }
@@ -286,6 +334,7 @@ function oppdaterSnitt() {
   if (snitt.retning === "tvers") plan.set(new THREE.Vector3(0, 0, -1), -snitt.pos);
   else plan.set(new THREE.Vector3(1, 0, 0), -snitt.pos);
   renderer.clippingPlanes = [plan];
+  oppdaterLokk();
   if (snitt.rettPaa) seRettPaa();
 }
 function seRettPaa() {

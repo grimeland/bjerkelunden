@@ -35,7 +35,8 @@ def bygg_inne(P, aapninger, colls, mats):
     tak_z = lambda x: he + (B / 2 - abs(x - B / 2)) * math.tan(a)   # underkant tak over punkt x
 
     # Innvendige mål.
-    x0, x1 = t, B - t                      # innvendig bredde
+    x0, x1 = t + 0.003, B - t - 0.003      # innvendig, med 3 mm luft mot veggkroppen (mot z-fighting i snitt)
+    e = 0.003
     ys = P("plan.skillevegg_fra_pipegavl")  # stuesiden av skilleveggen
     st = P("plan.skillevegg_tykkelse")
     y_bak = ys + st                         # soverom/bad starter her
@@ -45,24 +46,24 @@ def bygg_inne(P, aapninger, colls, mats):
 
     # Gulv og veggplater.
     gb = P("plan.gulvbord_tykkelse")
-    geo.boks("Gulv", x0, x1, t, y1, 0, gb, inne, mats["furugulv"])
+    geo.boks("Gulv", x0, x1, t + e, y1, e, gb, inne, mats["furugulv"])
     plater = [
         ("Veggplate_glassvegg", "glassvegg", (x0, x0 + pt, t, y1), "gjenbruk_mork"),
         ("Veggplate_bakvegg", "bakvegg", (x1 - pt, x1, t, y1), "finer_hvit"),
-        ("Veggplate_pipegavl", "pipegavl", (x0, x1, t, t + pt), "finer_hvit"),
-        ("Veggplate_soveromsgavl", "soveromsgavl", (x0, x1, y1 - pt, y1), "panel_hvit"),
+        ("Veggplate_pipegavl", "pipegavl", (x0, x1, t + e, t + e + pt), "finer_hvit"),
+        ("Veggplate_soveromsgavl", "soveromsgavl", (x0, x1, y1 - e - pt, y1 - e), "panel_hvit"),
     ]
     for navn, vegg, (ax0, ax1, ay0, ay1), mat in plater:
         if vegg in ("glassvegg", "bakvegg"):
-            ob = geo.prisme_xz(navn, [(ax0, gb), (ax1, gb), (ax1, tak_z(ax1)), (ax0, tak_z(ax0))], ay0, ay1, inne, mats[mat])
+            ob = geo.prisme_xz(navn, [(ax0, gb), (ax1, gb), (ax1, tak_z(ax1) - 0.03), (ax0, tak_z(ax0) - 0.03)], ay0, ay1, inne, mats[mat])
         else:
-            ob = geo.prisme_xz(navn, [(ax0, gb), (ax1, gb), (ax1, tak_z(ax1)), (B / 2, hr), (ax0, tak_z(ax0))],
+            ob = geo.prisme_xz(navn, [(ax0, gb), (ax1, gb), (ax1, tak_z(ax1) - 0.03), (B / 2, hr - 0.03), (ax0, tak_z(ax0) - 0.03)],
                                ay0, ay1, inne, mats[mat])
         geo.trekk_fra(ob, _kutt_aapninger(vegg, aapninger, B, L, t, inne))
 
     # Himling: hvitt paneltak som følger takflaten, 2 cm tykt.
-    geo.prisme_xz("Himling", [(x0, tak_z(x0) - 0.02), (B / 2, hr - 0.02), (x1, tak_z(x1) - 0.02),
-                              (x1, tak_z(x1)), (B / 2, hr), (x0, tak_z(x0))], t, y1, inne, mats["himling_hvit"])
+    geo.prisme_xz("Himling", [(x0, tak_z(x0) - 0.025), (B / 2, hr - 0.025), (x1, tak_z(x1) - 0.025),
+                              (x1, tak_z(x1) - e), (B / 2, hr - e), (x0, tak_z(x0) - e)], t + e, y1 - e, inne, mats["himling_hvit"])
 
     # Hems over soverom og bad, med utstikk inn i stua.
     hz = P("hems.gulv_over_stuegulv")
@@ -70,7 +71,7 @@ def bygg_inne(P, aapninger, colls, mats):
     # Hemskanten står i flukt med stuesiden av skilleveggen: 90 grader fra hems og rett ned veggen.
     # Ingen front eller rekkverk foran hemsen (Erlend 06.12.2026).
     y_hems = ys
-    geo.boks("Hemsgulv", x0, x1, y_hems, y1, hz - ht, hz, inne, mats["furugulv"])
+    geo.boks("Hemsgulv", x0, x1, y_hems + 0.02, y1 - e, hz - ht, hz, inne, mats["furugulv"])
     geo.boks("Hemskant", x0, x1, y_hems, y_hems + 0.02, hz - ht, hz, inne, mats["bjelke_tre"])
 
     # Skillevegg stue / soverom+bad, opp til hemsgulvet. Dør til soverommet mot glassveggen,
