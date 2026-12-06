@@ -166,10 +166,10 @@ def bygg_inne(P, aapninger, colls, mats):
         s.bjelke((bx - 0.01, cy - 0.17), (bx - 0.01, cy + 0.17), 0.02, 0.35, 0.37)     # tverrsprosse
     s.ferdig("Bordbukker", inne, mats["dor_hvit"])
     s = geo.Samler()
-    for k in range(3):                                      # tre stoler på hver langside
-        xx = cx - sl / 2 + sl * (k + 0.5) / 3
+    for k in range(2):                                      # fire stoler: to på hver langside (Erlend 06.12.2026)
+        xx = cx - sl / 2 + sl * (k + 0.5) / 2
         for side in (-1, 1):
-            yy = cy + side * (sb / 2 + 0.30)
+            yy = cy + side * (sb / 2 + 0.06)                # trukket inn, så setet står halvveis under bordplata
             s.bjelke((xx, yy - 0.2), (xx, yy + 0.2), 0.40, 0.42, 0.46)                           # sete
             s.bjelke((xx, yy + side * 0.18), (xx, yy + side * 0.21), 0.40, 0.46, 0.90)             # rygg
     s.ferdig("Stoler", inne, mats["mobel_tre"])
