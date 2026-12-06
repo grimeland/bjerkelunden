@@ -35,7 +35,7 @@ MATERIALER = {
     "madrass_hvit":     ((0.95, 0.95, 0.93), 0.9, {}),
     "sanitaer_hvit":    ((0.96, 0.96, 0.96), 0.2, {}),
     "dor_hvit":         ((0.88, 0.88, 0.86), 0.5, {}),
-    "papir_lampe":      ((0.98, 0.95, 0.88), 0.9, {"lys": 1.4}),   # Akari: papiret lyser selv
+    "papir_lampe":      ((0.98, 0.95, 0.88), 0.9, {"lys": 0.8}),   # Akari: papiret lyser selv
     "terrasse_graanet": ((0.42, 0.41, 0.39), 0.8, {}),
     "terrasse_ny":      ((0.78, 0.58, 0.34), 0.7, {}),
     "rekkverk":         ((0.72, 0.53, 0.31), 0.7, {}),

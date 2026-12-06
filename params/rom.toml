@@ -18,10 +18,9 @@ utstikk_over_stue  = { verdi = 60,  status = "antatt", kilde = "hvor langt hemse
 front_hoyde        = { verdi = 80,  status = "antatt", kilde = "brystning/rekkverk i hemsfronten, anslag" }
 
 [bjelker]
-antall   = { verdi = 3,  status = "antatt", kilde = "tre doble bjelker paa tvers i stua, fra bilder" }
-bredde   = { verdi = 5,  status = "antatt", kilde = "hver av de to bjelkene i paret" }
+antall   = { verdi = 3,  status = "antatt", kilde = "tre enkle bjelker paa tvers i stua, foto fra soverommet 06.12.2026" }
+bredde   = { verdi = 5,  status = "antatt", kilde = "hoeykant, anslag" }
 hoyde    = { verdi = 20, status = "antatt", kilde = "anslag" }
-mellomrom = { verdi = 5, status = "antatt", kilde = "luft mellom de to i paret" }
 underkant_over_gulv = { verdi = 225, status = "antatt", kilde = "anslag, litt under raftet" }
 
 [peis]

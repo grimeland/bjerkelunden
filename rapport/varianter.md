@@ -209,10 +209,9 @@ Disse må bekreftes. Listen skal være tom før variantene vurderes.
 | `hems.gulvtykkelse` | 12 cm | bjelker og bord, anslag |
 | `hems.utstikk_over_stue` | 60 cm | hvor langt hemsen gaar forbi skilleveggen, anslag |
 | `hems.front_hoyde` | 80 cm | brystning/rekkverk i hemsfronten, anslag |
-| `bjelker.antall` | 3 cm | tre doble bjelker paa tvers i stua, fra bilder |
-| `bjelker.bredde` | 5 cm | hver av de to bjelkene i paret |
+| `bjelker.antall` | 3 cm | tre enkle bjelker paa tvers i stua, foto fra soverommet 06.12.2026 |
+| `bjelker.bredde` | 5 cm | hoeykant, anslag |
 | `bjelker.hoyde` | 20 cm | anslag |
-| `bjelker.mellomrom` | 5 cm | luft mellom de to i paret |
 | `bjelker.underkant_over_gulv` | 225 cm | anslag, litt under raftet |
 | `peis.bredde` | 100 cm | hvit peis mot pipegavlen, anslag |
 | `peis.dybde` | 55 cm | anslag |
