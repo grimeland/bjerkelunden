@@ -67,10 +67,11 @@ def bygg_inne(P, aapninger, colls, mats):
     # Hems over soverom og bad, med utstikk inn i stua.
     hz = P("hems.gulv_over_stuegulv")
     ht = P("hems.gulvtykkelse")
-    hu = P("hems.utstikk_over_stue")
-    y_hems = ys - hu
+    # Hemskanten står i flukt med stuesiden av skilleveggen: 90 grader fra hems og rett ned veggen.
+    # Ingen front eller rekkverk foran hemsen (Erlend 06.12.2026).
+    y_hems = ys
     geo.boks("Hemsgulv", x0, x1, y_hems, y1, hz - ht, hz, inne, mats["furugulv"])
-    geo.boks("Hemsfront", x0, x1, y_hems, y_hems + 0.03, hz, hz + P("hems.front_hoyde"), inne, mats["panel_hvit"])
+    geo.boks("Hemskant", x0, x1, y_hems, y_hems + 0.02, hz - ht, hz, inne, mats["bjelke_tre"])
 
     # Skillevegg stue / soverom+bad, opp til hemsgulvet. Dør til soverommet mot glassveggen,
     # dør til badet mot bakveggen.

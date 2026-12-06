@@ -14,8 +14,7 @@ gulvbord_tykkelse       = { verdi = 2,   status = "antatt", kilde = "furugulv op
 [hems]
 gulv_over_stuegulv = { verdi = 210, status = "antatt", kilde = "overkant hemsgulv, anslag" }
 gulvtykkelse       = { verdi = 12,  status = "antatt", kilde = "bjelker og bord, anslag" }
-utstikk_over_stue  = { verdi = 60,  status = "antatt", kilde = "hvor langt hemsen gaar forbi skilleveggen, anslag" }
-front_hoyde        = { verdi = 80,  status = "antatt", kilde = "brystning/rekkverk i hemsfronten, anslag" }
+# Ingen utstikk og ingen front: hemskanten er i flukt med skilleveggen (Erlend 06.12.2026).
 
 [bjelker]
 antall   = { verdi = 3,  status = "antatt", kilde = "tre enkle bjelker paa tvers i stua, foto fra soverommet 06.12.2026" }
