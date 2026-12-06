@@ -9,7 +9,7 @@ const tall = (x, d = 1) => x.toFixed(d).replace(".", ",");
 
 // ---------- scene ----------
 const lerret = document.getElementById("scene");
-const renderer = new THREE.WebGLRenderer({ canvas: lerret, antialias: true });
+const renderer = new THREE.WebGLRenderer({ canvas: lerret, antialias: true, stencil: true });   // stencil trengs for lokk på snittflatene
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
