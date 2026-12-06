@@ -187,6 +187,27 @@ class Samler:
             bm.faces.new((nede[i], nede[j], oppe[j], oppe[i]))
         self.antall += 1
 
+    def stav(self, p0, p1, bredde, tykkelse):
+        """Rett stav mellom to punkter i rommet, også på skrå. bredde er vannrett på tvers."""
+        from mathutils import Vector
+        a, b = Vector(p0), Vector(p1)
+        retning = b - a
+        if retning.length < 1e-9:
+            return
+        retning.normalize()
+        u = Vector((-retning.y, retning.x, 0))
+        u = Vector((1, 0, 0)) if u.length < 1e-6 else u.normalized()
+        v = retning.cross(u).normalized()
+        u, v = u * bredde / 2, v * tykkelse / 2
+        bm = self.bm
+        ender = [[bm.verts.new(e + k) for k in (-u - v, u - v, u + v, -u + v)] for e in (a, b)]
+        bm.faces.new(ender[0][::-1])
+        bm.faces.new(ender[1])
+        for i in range(4):
+            j = (i + 1) % 4
+            bm.faces.new((ender[0][i], ender[0][j], ender[1][j], ender[1][i]))
+        self.antall += 1
+
     def stolpe(self, p, side, z0, z1):
         self.bjelke((p[0] - side / 2, p[1]), (p[0] + side / 2, p[1]), side, z0, z1)
 

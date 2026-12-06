@@ -105,12 +105,8 @@ def bygg_inne(P, aapninger, colls, mats):
     topp = min(hz + 0.5, tak_z(sx) - 0.10)
     fot_y, topp_y = y_hems - 0.50, y_hems - 0.03
     s = geo.Samler()
-    seg = 10
-    for dx in (0, 0.40):
-        for k in range(seg):
-            za, zb = gb + (topp - gb) * k / seg, gb + (topp - gb) * (k + 1) / seg
-            ya = fot_y + (topp_y - fot_y) * (k + 0.5) / seg
-            s.bjelke((sx + dx, ya - 0.025), (sx + dx, ya + 0.025), 0.04, za, zb)
+    for dx in (0, 0.40):                                   # vangene: rette staver på skrå
+        s.stav((sx + dx, fot_y, gb), (sx + dx, topp_y, topp), 0.04, 0.06)
     for k in range(1, 8):
         z = gb + k * (hz - gb) / 8
         yk = fot_y + (topp_y - fot_y) * (z - gb) / (topp - gb)
@@ -165,13 +161,8 @@ def bygg_inne(P, aapninger, colls, mats):
     for bx in (cx - sl / 2 + 0.3, cx + sl / 2 - 0.3):
         s.bjelke((bx - 0.015, cy), (bx + 0.015, cy), 0.05, sh - 0.05, sh - 0.02)       # toppstokk
         for dy in (-1, 1):
-            # Skrått bein som stolpe i trinn: fra toppen ut til 30 cm ved gulvet.
-            trinn = 6
-            for k in range(trinn):
-                z0_ = gb + (sh - 0.05 - gb) * k / trinn
-                z1_ = gb + (sh - 0.05 - gb) * (k + 1) / trinn
-                yk = cy + dy * (0.30 - 0.28 * (k + 0.5) / trinn)
-                s.bjelke((bx - 0.01, yk), (bx + 0.01, yk), 0.02, z0_, z1_)
+            # Skrått bein: rett stav fra toppstokken og ut til 30 cm ved gulvet.
+            s.stav((bx, cy + dy * 0.30, gb), (bx, cy + dy * 0.02, sh - 0.05), 0.02, 0.02)
         s.bjelke((bx - 0.01, cy - 0.17), (bx - 0.01, cy + 0.17), 0.02, 0.35, 0.37)     # tverrsprosse
     s.ferdig("Bordbukker", inne, mats["dor_hvit"])
     s = geo.Samler()
