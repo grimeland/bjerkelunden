@@ -74,26 +74,28 @@ def bygg_inne(P, aapninger, colls, mats):
 
     # Skillevegg stue / soverom+bad, opp til hemsgulvet. Dør til soverommet mot glassveggen,
     # dør til badet mot bakveggen.
-    skille = geo.boks("Skillevegg", x0, x1, ys, y_bak, gb, hz - ht, inne, mats["finer_hvit"])
-    geo.trekk_fra(skille, [
-        geo.boks("kutt_dor_soverom", x0 + 0.25, x0 + 0.25 + db, ys - 0.1, y_bak + 0.1, gb, dh, inne),
-        geo.boks("kutt_dor_bad", x1 - 0.25 - db, x1 - 0.25, ys - 0.1, y_bak + 0.1, gb, dh, inne),
-    ])
-    # Dørblad, vist åpne 90 grader inn i rommene.
-    geo.boks("Dor_soverom", x0 + 0.25, x0 + 0.25 + 0.04, y_bak, y_bak + db, gb, dh, inne, mats["dor_hvit"])
+    # Stuesiden er finer, soveromssiden hvitmalt stående panel (foto 06.12.2026).
+    skille = geo.boks("Skillevegg", x0, x1, ys, y_bak - 0.015, gb, hz - ht, inne, mats["finer_hvit"])
+    panel = geo.boks("Skillevegg_panel", x0, xb, y_bak - 0.015, y_bak, gb, hz - ht, inne, mats["panel_hvit"])
+    skille_bad = geo.boks("Skillevegg_badside", xb, x1, y_bak - 0.015, y_bak, gb, hz - ht, inne, mats["finer_hvit"])
+    kutt_sov = geo.boks("kutt_dor_soverom", x0 + 0.25, x0 + 0.25 + db + 0.1, ys - 0.1, y_bak + 0.1, gb, dh, inne)
+    kutt_bad = geo.boks("kutt_dor_bad", x1 - 0.25 - db, x1 - 0.25, ys - 0.1, y_bak + 0.1, gb, dh, inne)
+    geo.trekk_fra(skille, [kutt_sov, kutt_bad])
+    geo.trekk_fra(panel, [geo.boks("kutt_dor_soverom2", x0 + 0.25, x0 + 0.25 + db + 0.1, ys - 0.1, y_bak + 0.1, gb, dh, inne)])
+    geo.trekk_fra(skille_bad, [geo.boks("kutt_dor_bad2", x1 - 0.25 - db, x1 - 0.25, ys - 0.1, y_bak + 0.1, gb, dh, inne)])
+    # Soveromsdøra er en åpning uten dørblad. Badet har dør, vist åpen inn i rommet.
     geo.boks("Dor_bad", x1 - 0.25 - 0.04, x1 - 0.25, y_bak, y_bak + db, gb, dh, inne, mats["dor_hvit"])
     # Vegg mellom soverom og bad.
     geo.boks("Vegg_soverom_bad", xb, xb + st, y_bak, y1, gb, hz - ht, inne, mats["finer_hvit"])
 
-    # Bjelker på tvers i stua: doble, med luft mellom.
+    # Tre enkle bjelker på tvers i stua, høykant (foto fra soverommet 06.12.2026).
     n = int(P("bjelker.antall"))
-    bb, bh, bm = P("bjelker.bredde"), P("bjelker.hoyde"), P("bjelker.mellomrom")
+    bb, bh = P("bjelker.bredde"), P("bjelker.hoyde")
     bz = P("bjelker.underkant_over_gulv")
     s = geo.Samler()
     for i in range(n):
         yc = t + (y_hems - t) * (i + 1) / (n + 1)
-        for dy in (-(bm / 2 + bb), bm / 2):
-            s.bjelke((x0, yc + dy + bb / 2), (x1, yc + dy + bb / 2), bb, bz, bz + bh)
+        s.bjelke((x0, yc), (x1, yc), bb, bz, bz + bh)
     s.ferdig("Bjelker", inne, mats["bjelke_tre"])
 
     # Stige til hemsen, inntil bakveggen ved hemsfronten.
@@ -149,13 +151,20 @@ def bygg_inne(P, aapninger, colls, mats):
     sl, sb, sh = P("spisebord.lengde"), P("spisebord.bredde"), P("spisebord.hoyde")
     cx, cy = (x0 + x1) / 2 - 0.1, (t + y_hems) / 2 + 0.3
     geo.boks("Spisebord", cx - sl / 2, cx + sl / 2, cy - sb / 2, cy + sb / 2, sh - 0.02, sh, inne, mats["finer_hvit"])
+    # Spinkle hvite A-bukker: 2 cm bein som spriker, toppstokk og tverrsprosse (foto 06.12.2026).
     s = geo.Samler()
-    for bx in (cx - sl / 2 + 0.3, cx + sl / 2 - 0.3):      # to bukker
-        s.bjelke((bx - 0.025, cy), (bx + 0.025, cy), 0.08, sh - 0.08, sh - 0.02)   # toppstokk
+    for bx in (cx - sl / 2 + 0.3, cx + sl / 2 - 0.3):
+        s.bjelke((bx - 0.015, cy), (bx + 0.015, cy), 0.05, sh - 0.05, sh - 0.02)       # toppstokk
         for dy in (-1, 1):
-            for dz_x in (-1, 1):
-                s.bjelke((bx + dz_x * 0.015, cy + dy * 0.02), (bx + dz_x * 0.015, cy + dy * 0.34), 0.03, gb, sh - 0.08)   # bein, spriker utover
-    s.ferdig("Bordbukker", inne, mats["bjelke_tre"])
+            # Skrått bein som stolpe i trinn: fra toppen ut til 30 cm ved gulvet.
+            trinn = 6
+            for k in range(trinn):
+                z0_ = gb + (sh - 0.05 - gb) * k / trinn
+                z1_ = gb + (sh - 0.05 - gb) * (k + 1) / trinn
+                yk = cy + dy * (0.30 - 0.28 * (k + 0.5) / trinn)
+                s.bjelke((bx - 0.01, yk), (bx + 0.01, yk), 0.02, z0_, z1_)
+        s.bjelke((bx - 0.01, cy - 0.17), (bx - 0.01, cy + 0.17), 0.02, 0.35, 0.37)     # tverrsprosse
+    s.ferdig("Bordbukker", inne, mats["dor_hvit"])
     s = geo.Samler()
     for k in range(3):                                      # tre stoler på hver langside
         xx = cx - sl / 2 + sl * (k + 0.5) / 3
