@@ -185,9 +185,11 @@ def bygg_inne(P, aapninger, colls, mats):
     sbr, sle, shh = P("seng.bredde"), P("seng.lengde"), P("seng.hoyde")
     # Senga står inntil veggen mot badet, så glassdøra mot plattingen er fri.
     sx0 = xb - sbr
-    geo.boks("Seng", sx0, xb, y1 - pt - sle, y1 - pt, gb, shh, inne, mats["mobel_tre"])
-    geo.boks("Madrass", sx0 + 0.05, xb - 0.05, y1 - pt - sle + 0.05, y1 - pt - 0.05, shh, shh + 0.18, inne, mats["madrass_hvit"])
-    geo.boks("Dyne", sx0 + 0.08, xb - 0.08, y1 - pt - sle + 0.6, y1 - pt - 0.1, shh + 0.18, shh + 0.30, inne, mats["mobel_pute"])
+    # Plassbygd: senga går fra vegg til vegg, fra skilleveggen mot stua til soveromsgavlen (Erlend 06.12.2026).
+    sy0, sy1 = y_bak, y1 - pt
+    geo.boks("Seng", sx0, xb, sy0, sy1, gb, shh, inne, mats["mobel_tre"])
+    geo.boks("Madrass", sx0 + 0.05, xb - 0.05, sy0 + 0.03, sy1 - 0.03, shh, shh + 0.18, inne, mats["madrass_hvit"])
+    geo.boks("Dyne", sx0 + 0.08, xb - 0.08, sy0 + 0.25, sy1 - 0.65, shh + 0.18, shh + 0.30, inne, mats["mobel_pute"])
 
     # Bad: dusj i hjørnet mot gavlen, servant ved skilleveggen, toalett mellom. Bare volumer.
     bx0, bx1 = xb + st, x1 - pt

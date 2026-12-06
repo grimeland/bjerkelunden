@@ -48,7 +48,7 @@ hoyde  = { verdi = 45,  status = "antatt", kilde = "anslag" }
 
 [seng]
 bredde = { verdi = 160, status = "antatt", kilde = "plassbygd seng, anslag" }
-lengde = { verdi = 200, status = "antatt", kilde = "anslag" }
+lengde = { verdi = 200, status = "antatt", kilde = "brukes ikke lenger: senga er plassbygd fra vegg til vegg (Erlend 06.12.2026)" }
 hoyde  = { verdi = 50,  status = "antatt", kilde = "ramme, anslag" }
 
 [spisebord]
