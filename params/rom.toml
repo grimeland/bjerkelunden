@@ -34,6 +34,10 @@ benk_hoyde   = { verdi = 90,  status = "antatt", kilde = "standard" }
 overskap_dybde = { verdi = 35, status = "antatt", kilde = "standard" }
 overskap_underkant = { verdi = 145, status = "antatt", kilde = "standard" }
 overskap_hoyde = { verdi = 70, status = "antatt", kilde = "standard" }
+hylle_lengde = { verdi = 60,  status = "antatt", kilde = "to korte hyller paa bakveggen i hjoernet mot pipegavlen (Erlend 06.12.2026). Maalene er anslag" }
+hylle_dybde  = { verdi = 20,  status = "antatt", kilde = "anslag" }
+hylle_nedre  = { verdi = 145, status = "antatt", kilde = "overkant-hoeyde over gulv, anslag" }
+hylle_ovre   = { verdi = 180, status = "antatt", kilde = "anslag" }
 langs_bakvegg_fra = { verdi = 40, status = "antatt", kilde = "benken langs bakveggen starter her, maalt fra pipegavlen. Slutter ved kjoekkendoera" }
 langs_pipegavl_til = { verdi = 330, status = "antatt", kilde = "benken langs pipegavlen gaar fra bakveggen hit, maalt fra glassveggen" }
 

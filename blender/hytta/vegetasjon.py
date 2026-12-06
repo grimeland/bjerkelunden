@@ -76,7 +76,7 @@ def _ror(bm, a, b, r0, r1, mat, kanter=8):
 
 def _sti(x, y, z, hoyde, krok, rng, ledd=6):
     """Stammens midtlinje. krok = hvor mye den svinger, som andel av høyden."""
-    punkter = [Vector((x, y, z - 0.3))]
+    punkter = [Vector((x, y, z - 0.06))]
     dx = dy = 0.0
     for i in range(1, ledd + 1):
         dx += rng.uniform(-1, 1) * krok * hoyde / ledd * 2.2
@@ -235,7 +235,7 @@ def _bonsaifuru(bm, stammer, x, y, z, hoyde, rng):
     v0 = rng.uniform(0, 2 * math.pi)                            # retningen stammen heller
     ux, uy = math.cos(v0), math.sin(v0)
     sving = [0.0, 0.10, 0.20, 0.13, 0.02, 0.06, 0.16]           # S-form, som andel av høyden
-    punkter = [Vector((x, y, z - 0.3))]
+    punkter = [Vector((x, y, z - 0.06))]
     for i in range(1, len(sving)):
         s_ = sving[i] * hoyde
         t_ = rng.uniform(-0.03, 0.03) * hoyde

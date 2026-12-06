@@ -144,16 +144,17 @@ def bygg_inne(P, aapninger, colls, mats):
     # Overskap bare utenom kjøkkenvinduet.
     kv = next(å for å in aapninger if å["navn"] == "kjokkenvindu")
     kv0, kv1 = kv["fra"] / 100 - 0.05, (kv["fra"] + kv["bredde"]) / 100 + 0.05
-    if kv0 > ky0 + 0.3:
-        geo.boks("Overskap_bakvegg_a", x1 - pt - od, x1 - pt, ky0, kv0, ou, ou + oh, inne, mats["kjokken_front"])
+    # I hjørnet mot pipegavlen: to korte, små hyller på veggen, ikke overskap (Erlend 06.12.2026).
+    hl, hd = P("kjokken.hylle_lengde"), P("kjokken.hylle_dybde")
+    for hz_ in (P("kjokken.hylle_nedre"), P("kjokken.hylle_ovre")):
+        geo.boks(f"Hylle_{int(hz_ * 100)}", x1 - pt - hd, x1 - pt, t + pt, t + pt + hl, hz_, hz_ + 0.03, inne, mats["benkeplate_tre"])
     if y_dor - 0.6 > kv1 + 0.3:
         geo.boks("Overskap_bakvegg_b", x1 - pt - od, x1 - pt, kv1, y_dor - 0.6, ou, ou + oh, inne, mats["kjokken_front"])
     # Benk langs pipegavlen, fra hjørnet mot bakveggen.
     geo.boks("Kjokken_pipegavl", kx_til, x1 - pt - kd, t + pt + 0.02, t + pt + kd, gb, kh - bp, inne, mats["kjokken_front"])
     geo.boks("Benkeplate_pipegavl", kx_til, x1 - pt - kd - 0.02, t + pt, t + pt + kd + 0.02, kh - bp, kh, inne, mats["benkeplate_tre"])
     # Komfyr/vask markeres ikke. Overskap langs gavlen bare under det runde vinduet hvis plass.
-    # Kjøleskap i hjørnet mot døra.
-    geo.boks("Kjoleskap", x1 - pt - kd, x1 - pt - 0.02, y_dor - 0.60, y_dor, gb, 1.80, inne, mats["kjokken_front"])
+    # Ikke noe høyskap ved kjøkkendøra (Erlend 06.12.2026).
 
     # Spisebord: hvit finerplate på to bukker, med lengderetning på tvers av hytta (Erlend 05.12.2026).
     sl, sb, sh = P("spisebord.lengde"), P("spisebord.bredde"), P("spisebord.hoyde")
