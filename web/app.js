@@ -9,7 +9,7 @@ const tall = (x, d = 1) => x.toFixed(d).replace(".", ",");
 
 // ---------- scene ----------
 const lerret = document.getElementById("scene");
-const renderer = new THREE.WebGLRenderer({ canvas: lerret, antialias: true, stencil: true });   // stencil trengs for lokk på snittflatene
+const renderer = new THREE.WebGLRenderer({ canvas: lerret, antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -150,56 +150,31 @@ function leggStoy(m, type) {
   m.customProgramCacheKey = () => "stoy-" + type;
 }
 
-// ---------- lokk på snittflater ----------
-// Uten lokk ser man rett inn i hule vegger når snittet er på. Hver lukkede kropp får to usynlige
-// kopier som teller for- og baksider i stensilbufferet; der tellingen ikke går opp, ligger snittet,
-// og der tegnes et mørkt lokk (samme prinsipp som three.js' clipping_stencil-eksempel).
-const LOKK_GRUPPER = /^(hytte|inne|dagens|terreng|var_)/;
-const lokkMat = new THREE.MeshBasicMaterial({
-  color: 0x4a4744, stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc,
-  stencilFail: THREE.ReplaceStencilOp, stencilZFail: THREE.ReplaceStencilOp, stencilZPass: THREE.ReplaceStencilOp,
-});
-const lokk = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), lokkMat);
-lokk.renderOrder = 1.1;
-lokk.visible = false;
-scene.add(lokk);
-function stensilKopi(mesh, side, op) {
-  const m = new THREE.MeshBasicMaterial({
-    side, depthWrite: false, depthTest: false, colorWrite: false, stencilWrite: true,
-    stencilFunc: THREE.AlwaysStencilFunc, stencilFail: op, stencilZFail: op, stencilZPass: op,
-  });
-  const k = new THREE.Mesh(mesh.geometry, m);
-  k.renderOrder = 1;
-  k.matrixAutoUpdate = false;
-  k.matrix.copy(mesh.matrix);
-  k.userData.stensil = true;
-  return k;
+// ---------- fylte snittflater ----------
+// Når snittet er på, ser man inn i det som er skåret over. Alle kropper i modellen er lukkede,
+// så det eneste stedet en bakside kan synes, er gjennom et snitt. Baksidene tegnes derfor i én
+// flat, mørk farge. Da ser vegger, gulv og terreng massive ut, med riktig godstykkelse,
+// og det er ingenting som kan flimre mot snittplanet.
+const snittPaa = { value: 0 };
+const SNITTFARGE = { bygg: new THREE.Color(0x4a4643).convertLinearToSRGB(), grunn: new THREE.Color(0x9c978c).convertLinearToSRGB() };
+function leggSnittfyll(m, farge) {
+  const forrige = m.onBeforeCompile;
+  const nokkel = m.customProgramCacheKey ? m.customProgramCacheKey() : "";
+  m.onBeforeCompile = (sk, r) => {
+    forrige.call(m, sk, r);
+    sk.uniforms.snittPaa = snittPaa;
+    sk.uniforms.snittFarge = { value: farge };
+    sk.fragmentShader = sk.fragmentShader
+      .replace("#include <common>", "#include <common>\nuniform float snittPaa;\nuniform vec3 snittFarge;")
+      .replace("#include <dithering_fragment>", "#include <dithering_fragment>\nif (snittPaa > 0.5 && !gl_FrontFacing) gl_FragColor = vec4(snittFarge, 1.0);");
+  };
+  m.customProgramCacheKey = () => nokkel + "|snittfyll";
 }
-function leggStensil(navn, rot) {
-  if (!LOKK_GRUPPER.test(navn)) return;
-  const nye = [];
-  rot.traverse((o) => {
-    if (!o.isMesh || o.userData.stensil) return;
-    if ([].concat(o.material).some((m) => m.transparent)) return;   // glass får ikke lokk
-    nye.push([o, stensilKopi(o, THREE.BackSide, THREE.IncrementWrapStencilOp)]);
-    nye.push([o, stensilKopi(o, THREE.FrontSide, THREE.DecrementWrapStencilOp)]);
-  });
-  for (const [o, k] of nye) o.parent.add(k);
-}
-function oppdaterLokk() {
-  const paa = snitt.retning !== "av";
-  lokk.visible = paa;
-  if (!paa) return;
-  const n = plan.normal.clone();
-  plan.coplanarPoint(lokk.position);
-  lokk.position.addScaledVector(n, 0.003);          // en hårsbredde inn på den siden som beholdes
-  lokk.lookAt(lokk.position.clone().add(n));
-}
+function oppdaterLokk() { snittPaa.value = snitt.retning !== "av" ? 1 : 0; }
 
 function klargjor(navn, rot) {
-  leggStensil(navn, rot);
   rot.traverse((o) => {
-    if (!o.isMesh || o.userData.stensil) return;
+    if (!o.isMesh) return;
     o.castShadow = navn !== "terreng";
     o.receiveShadow = true;
     for (const m of [].concat(o.material)) {
@@ -209,7 +184,11 @@ function klargjor(navn, rot) {
       if (/^bakke/i.test(m.name)) leggStoy(m, "bakke");
       if (/^bar_/i.test(m.name)) leggStoy(m, "bar");
       if (/^stamme_farger|^bark/i.test(m.name)) leggStoy(m, "bark");
-      if (/^terrasse/i.test(m.name)) leggStoy(m, "dekke");      // ren betonggrå sokkel
+      if (/^terrasse/i.test(m.name)) leggStoy(m, "dekke");
+      if (!m.transparent && !m.userData.snittfyll && navn !== "vegetasjon") {
+        m.userData.snittfyll = true;
+        leggSnittfyll(m, navn === "terreng" ? SNITTFARGE.grunn : SNITTFARGE.bygg);
+      }
     }
   });
 }

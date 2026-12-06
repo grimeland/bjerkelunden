@@ -106,7 +106,7 @@ def bygg_landbit(terreng, P, coll, mats):
     for i in range(m):
         j = (i + 1) % m
         flater.append((int(kant[j]), int(kant[i]), n * n + i, n * n + j))
-    flater.append(tuple(n * n + i for i in range(m)))
+    flater.append(tuple(n * n + i for i in reversed(range(m))))      # bunnen skal vende ned
 
     me = bpy.data.meshes.new("Landbit")
     me.from_pydata(verts.tolist(), [], flater)
