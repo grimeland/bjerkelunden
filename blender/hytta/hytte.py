@@ -147,7 +147,7 @@ def bygg_kledning(P, aapninger, coll, mats):
                     else:
                         _stykke(bord, til, nede, oppe, za, zb, f(za), f(zb))
             z = z1
-    s.ferdig("Listverk", coll, mats["karm_hvit"])
+    s.ferdig("Listverk", coll, mats["kledning_svart"])   # svart listverk og hjørnebord, bare karmen er hvit (Erlend 06.12.2026)
     bord.ferdig("Kledning", coll, mats["kledning_bord"])
     skygge.ferdig("Kledning_skygge", coll, mats["kledning_skygge"])
 
