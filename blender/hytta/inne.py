@@ -99,15 +99,21 @@ def bygg_inne(P, aapninger, colls, mats):
         s.bjelke((x0, yc), (x1, yc), bb, bz, bz + bh)
     s.ferdig("Bjelker", inne, mats["bjelke_tre"])
 
-    # Stige til hemsen, inntil bakveggen ved hemsfronten.
+    # Stige til hemsen: midt mellom soveromsåpningen og baddøra, lent mot hemskanten (Erlend 06.12.2026).
+    sx = ((x0 + 0.35 + db) + (x1 - 0.25 - db)) / 2 - 0.20     # venstre vange; stigen er 40 cm bred
+    topp = min(hz + 0.5, tak_z(sx) - 0.10)
+    fot_y, topp_y = y_hems - 0.50, y_hems - 0.03
     s = geo.Samler()
-    sx = x1 - 0.5
-    sy = y_hems - 0.30
+    seg = 10
     for dx in (0, 0.40):
-        s.bjelke((sx + dx, sy - 0.02), (sx + dx, sy + 0.02), 0.04, gb, hz + 0.9)
+        for k in range(seg):
+            za, zb = gb + (topp - gb) * k / seg, gb + (topp - gb) * (k + 1) / seg
+            ya = fot_y + (topp_y - fot_y) * (k + 0.5) / seg
+            s.bjelke((sx + dx, ya - 0.025), (sx + dx, ya + 0.025), 0.04, za, zb)
     for k in range(1, 8):
         z = gb + k * (hz - gb) / 8
-        s.bjelke((sx + 0.02, sy), (sx + 0.38, sy), 0.035, z, z + 0.03)
+        yk = fot_y + (topp_y - fot_y) * (z - gb) / (topp - gb)
+        s.bjelke((sx + 0.02, yk), (sx + 0.38, yk), 0.035, z, z + 0.03)
     s.ferdig("Hemsstige", inne, mats["bjelke_tre"])
 
     # Peis mot pipegavlen, med grå pipevegg bak. Pipa står utvendig; peisen står rett innenfor.
