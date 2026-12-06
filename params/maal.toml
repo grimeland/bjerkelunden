@@ -33,16 +33,16 @@ lengde            = { verdi = 722, status = "antatt", kilde = "Erlend 05.12.2026
 start_fra_pipegavl = { verdi = 0,  status = "antatt", kilde = "fra bilde: starter omtrent ved hjoernet mot pipegavlen" }
 gulv_til_overkant = { verdi = 18,  status = "antatt", kilde = "ett trinn ned fra gulvet" }
 
-# Oval stein paa berget ved ytterhjoernet av dagens platting, brukt som trinn ned.
-# Erlend 05.12.2026: gjenkjennelig detalj som skal med. Hjoernet er antatt aa vaere
-# enden mot pipegavlen, der plattingen ligger hoeyest over berget. Alle maal er anslag.
+# Oval stein paa berget utenfor dagens platting, brukt som trinn ned.
+# Erlend 06.12.2026 (markert paa skjermbilde ovenfra): ca. 0,9 m utenfor plattingkanten, ved
+# soveromsenden, omtrent 1,1 m fra enden av plattingen. Stoerrelsen er anslaatt fra markeringen.
 [trinnstein]
-x        = { verdi = -260, status = "antatt", kilde = "midt i steinen, 25 cm utenfor plattingkanten" }
-y        = { verdi = -20,  status = "antatt", kilde = "midt i steinen, like utenfor enden mot pipegavlen" }
-lengde   = { verdi = 70,   status = "antatt", kilde = "anslag" }
-bredde   = { verdi = 45,   status = "antatt", kilde = "anslag" }
-hoyde    = { verdi = 22,   status = "antatt", kilde = "synlig over berget, anslag. Om lag halvveis opp til plattingen" }
-rotasjon = { verdi = 30, enhet = "grader", status = "antatt", kilde = "lengderetning i forhold til X-aksen" }
+x        = { verdi = -325, status = "antatt", kilde = "midt i steinen, lest av skjermbilde 06.12.2026" }
+y        = { verdi = 610,  status = "antatt", kilde = "midt i steinen, lest av skjermbilde 06.12.2026" }
+lengde   = { verdi = 100,  status = "antatt", kilde = "anslag fra markeringen" }
+bredde   = { verdi = 80,   status = "antatt", kilde = "anslag fra markeringen" }
+hoyde    = { verdi = 25,   status = "antatt", kilde = "synlig over berget, anslag" }
+rotasjon = { verdi = 20, enhet = "grader", status = "antatt", kilde = "lengderetning i forhold til X-aksen" }
 
 # Variant A: tegningen slik den er.
 [platting_a]
